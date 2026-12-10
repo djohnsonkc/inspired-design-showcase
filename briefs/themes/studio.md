@@ -38,7 +38,7 @@ This is one of five themes of the same home page. Each theme is built separately
 - Mode: Create
 - Deliverable: production implementation
 - Options: one direction
-- Technical constraints: plain HTML, CSS and JavaScript with no build step, served by GitHub Pages. No network requests at runtime; fonts, scripts and images live in `themes/studio/assets/` with a `LICENSES.md`. Supplied licensed imagery is in `themes/studio/assets/`, recorded in its `LICENSES.md`; use it where it serves the page, and any other imagery is created for this page. Follow the theme switcher contract in `themes/README.md`, supplied with this brief, exactly.
+- Technical constraints: plain HTML, CSS and JavaScript with no build step, served by GitHub Pages. No network requests at runtime; fonts, scripts and images live in `themes/studio/assets/` with a `LICENSES.md`. Any imagery is created for this page or openly licensed and recorded. Follow the theme switcher contract in `themes/README.md`, supplied with this brief, exactly.
 - Visual character and density: comfortable, persuasive pacing.
 - What must remain unchanged: the content and the switcher contract.
 

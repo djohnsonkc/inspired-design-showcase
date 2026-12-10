@@ -9,21 +9,21 @@ Use the inspired-design skill.
 - Accessibility needs beyond WCAG 2.2 AA, if any: all product information available without motion; images described.
 
 ## What
-- Product or feature: the launch of the Tessel Arc, over-ear wireless headphones from Tessel Audio (a fictional brand).
+- Product or feature: the launch of the Tessel Arc, on-ear wireless headphones from Tessel Audio (a fictional brand).
 - Surfaces in scope: one launch page.
 - * Single most important job, per surface: make visitors want the Tessel Arc and pre-order it.
 - * Real content and data (fictional product, stated on the page as a design example):
   - Name: Tessel Arc. Tagline: "Hear the room disappear."
   - Price: $349. Pre-order now, shipping March 2027.
-  - Finishes: Slate, Sand, Moss.
+  - Finish: Chalk (matte white), the finish shown in every supplied photo.
   - Battery: up to 38 hours with noise cancelling on; 10 minutes of charging gives 5 hours.
   - Noise cancelling: adaptive, with a transparency mode.
   - Drivers: 40 mm. Weight: 254 g. Connection: Bluetooth 5.3, USB-C audio, 3.5 mm cable included.
   - Comfort: memory foam ear cushions, replaceable.
   - In the box: headphones, case, USB-C cable, 3.5 mm cable.
-  - Supplied photos in `assets/photos/` (see the asset plan).
-- Primary tasks and flows: discover the product; explore finishes; read specifications; start a pre-order (the page shows the action; checkout itself is out of scope).
-- States that matter: first load and entrance; reduced motion; slow network or images not yet loaded; mobile at 390 px; finish selection.
+  - Supplied media in `assets/photos/`, described in `assets/LICENSES.md`: ten photos of the product from one studio series (front, three-quarter, side profile, overhead, ear cushion detail, folded in its carry case, around a row of books, and three photos of people wearing or holding it), and one 20-second abstract sound-wave mood clip with no audio (`mood-sound-waves.mp4`), which is not the product.
+- Primary tasks and flows: discover the product; see it from every angle; read specifications; start a pre-order (the page shows the action; checkout itself is out of scope).
+- States that matter: first load and entrance; reduced motion; slow network or images not yet loaded; mobile at 390 px; video unavailable or paused.
 
 ## Why
 - Problem being solved, and what people do today without this: launch pages look alike and blur together.
@@ -61,4 +61,4 @@ Use the inspired-design skill.
 
 ## Asset plan (showcase note, Phase 2)
 
-Supplied assets: reuse the licensed headphone photographs and their `LICENSES.md` from the owner's skill-test folder, `round6/assets/` (path to be confirmed by the owner). Do not search for new ones. Copy them into `assets/photos/` and `assets/LICENSES.md` before the build, and credit any images whose license requires it on the page. If the reused photos do not fit this brief (for example, a visible real brand), stop and report before building.
+Supplied assets: reused from the owner's skill-test folder, `round6/assets/launch/`, with its `LICENSES.md` (Pexels License; no attribution required). No new search. The photos show one white pair with compact, on-ear cushions, so this brief describes an on-ear product in one finish. No real brand is visible in any photo, per the asset record.
