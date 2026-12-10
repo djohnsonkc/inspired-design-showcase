@@ -45,9 +45,10 @@ Behavior when a reader chooses a theme (JavaScript enhancement on top of the lin
 
 Remembering the choice:
 
-- The root page (`index.html`, Editorial) reads the stored id as early as possible. If it names another valid theme, it replaces the location with that theme's page, keeping any fragment. Choosing Editorial stores `editorial`, so this never loops.
-- Theme pages never redirect; visiting one directly shows that theme.
-- An unknown or missing stored value is ignored.
+- No page redirects. The root page (`index.html`) always opens as Editorial, and each theme page always shows its own theme.
+- Arriving on a theme page by any route (switcher, link or address bar) stores that theme's id, so the stored value is always the last theme the visitor saw.
+- The stored id is used only by the back links on the examples index and the comparison landing page, so they return the visitor to the theme they came from. Those links point to the site root by default and are rewritten by script to the stored theme's page.
+- An unknown or missing stored value is ignored, and the back link stays on the site root.
 
 ## Transitions
 

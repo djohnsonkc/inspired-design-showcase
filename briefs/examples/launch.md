@@ -61,4 +61,4 @@ Use the inspired-design skill.
 
 ## Asset plan (showcase note, Phase 2)
 
-Supplied assets, fetched before the build: four to six photographs of over-ear headphones, from Wikimedia Commons or Openverse, licensed CC0 or CC BY (no NC or ND licenses; avoid CC BY-SA unless the page credits and shares alike). Selection criteria: no visible real brand names or logos, high enough resolution for a full-width image, and a consistent enough look to plausibly be one product. Record each file's source URL, author, license and any edits in `assets/LICENSES.md`, and credit CC BY images on the page. If suitable photos cannot be found, stop and report before building.
+Supplied assets: reuse the licensed headphone photographs and their `LICENSES.md` from the owner's skill-test folder, `round6/assets/` (path to be confirmed by the owner). Do not search for new ones. Copy them into `assets/photos/` and `assets/LICENSES.md` before the build, and credit any images whose license requires it on the page. If the reused photos do not fit this brief (for example, a visible real brand), stop and report before building.

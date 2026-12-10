@@ -21,11 +21,12 @@ Executed once the accepted skill commit is given. Main branch only, no tags. Com
 
 ## Order
 
-1. **Assets.** Fetch the supplied assets listed in each example brief's asset plan, record `LICENSES.md`, and check the exhibition facts against the sources. Stop and report if suitable assets cannot be found.
+0. **Refresh the content.** Update `content/site-content.md` from the skill's README.md and SKILL.md at the accepted commit. Keep every section id; change only what the skill's text changed. Commit before any build.
+1. **Assets.** For the launch and exhibition examples and the Studio theme, copy the licensed assets and their `LICENSES.md` files from the owner's skill-test folder, `round6/assets/` (path to be confirmed by the owner), instead of searching again. Fetch any other supplied assets listed in the briefs' asset plans (the editorial essay text) and record `LICENSES.md`. Check the exhibition facts against the asset records. Stop and report if the reused assets do not fit a brief.
 2. **Examples.** Six builds into `examples/<slug>/`, each with `index.html`, `BRIEF.md` (a copy of the brief), `PLAN.md`, `assets/` with `LICENSES.md`.
 3. **Comparison.** Two builds of the booking brief into `comparisons/booking/no-skill/` and `comparisons/booking/with-skill/`.
 4. **Themes.** Five builds: Editorial to `index.html` (assets in `themes/editorial/assets/`), the others to `themes/<id>/`. Plans and records in `themes/<id>/`.
-5. **Examples index and comparison landing.** Plain, accessible, hand-written pages at `examples/index.html` and `comparisons/booking/index.html`, labeled as not skill output.
+5. **Examples index and comparison landing.** Plain, accessible, hand-written pages at `examples/index.html` and `comparisons/booking/index.html`, labeled as not skill output. Each has a back link to the home page that returns to the visitor's remembered theme, per `themes/README.md`.
 
 ## Checks
 
@@ -38,7 +39,7 @@ For every page:
 For themes:
 
 - Every section id from `content/site-content.md` present once, with its content (a script compares section ids and list and table items).
-- Keyboard check of the switcher: first control after the skip link, five names in order, current marked, section kept across a switch, remembered choice honored by the root page, works with storage blocked.
+- Keyboard check of the switcher: first control after the skip link, five names in order, current marked, section kept across a switch, no redirect on the root page, choice stored and used by the back links on the examples index and comparison landing, works with storage blocked.
 - Links to the examples index, the comparison and the skill repo.
 
 Fails are reported, not patched by hand. A page that fails is rebuilt, or its record says what failed.

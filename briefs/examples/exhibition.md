@@ -59,4 +59,4 @@ Use the inspired-design skill.
 
 ## Asset plan (showcase note, Phase 2)
 
-Supplied assets, fetched before the build: one public-domain scan of each map above, preferring the Library of Congress Geography and Map Division where it holds the item (for example the 1507 Waldseemuller map and the 1570 Ortelius), and Wikimedia Commons files marked public domain (PD-Art or PD-old) otherwise. Avoid sources whose images carry NC licenses. Record each file's source URL, holding institution, date and public-domain status in `assets/LICENSES.md`. Before the build, check the facts in this brief against the sources and correct the brief if any are wrong.
+Supplied assets: reuse the licensed map scans and their `LICENSES.md` from the owner's skill-test folder, `round6/assets/` (path to be confirmed by the owner). Do not search for new ones. Copy them into `assets/maps/` and `assets/LICENSES.md` before the build. If the reused set differs from the maps listed above, update the list in this brief to match the assets before the build. Check the facts in this brief against the asset records and correct the brief if any are wrong.
