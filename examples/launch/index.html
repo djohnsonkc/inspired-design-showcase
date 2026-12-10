@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessel Arc: on-ear wireless headphones (design example)</title>
+<meta name="description" content="Tessel Arc, on-ear wireless headphones in Chalk. Adaptive noise cancelling, up to 38 hours of battery, $349. Pre-order now, shipping March 2027. A fictional product shown as a design example.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="assets/fonts/BricolageGrotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Tessel Audio, back to top">Tessel Audio</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li class="nav-wide"><a href="#look">Look</a></li>
+        <li class="nav-wide"><a href="#quiet">Quiet</a></li>
+        <li class="nav-wide"><a href="#comfort">Comfort</a></li>
+        <li class="nav-wide"><a href="#battery">Battery</a></li>
+        <li><a href="#specs">Specs</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small" href="#preorder">Pre-order <span class="btn-price">$349</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-name">Tessel Arc</span>
+        <span class="hero-tag">Hear the room disappear.</span>
+      </h1>
+      <figure class="hero-photo">
+        <picture>
+          <source type="image/webp" srcset="assets/img/hero-three-quarter-crop-800.webp 800w, assets/img/hero-three-quarter-crop-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw">
+          <img src="assets/img/hero-three-quarter-crop-800.jpg" srcset="assets/img/hero-three-quarter-crop-800.jpg 800w, assets/img/hero-three-quarter-crop-1600.jpg 1600w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="636" fetchpriority="high" alt="Tessel Arc in Chalk, a matte white on-ear headphone, seen at a three-quarter angle: the smooth face of one ear cup and the cushion of the other.">
+        </picture>
+      </figure>
+    </div>
+
+    <div class="hush" aria-hidden="true">
+      <canvas class="hush-canvas"></canvas>
+    </div>
+
+    <div class="wrap hero-buy">
+      <p class="price"><span class="visually-hidden">Price: </span>$349</p>
+      <a class="btn" href="#preorder">Pre-order</a>
+      <p class="hero-meta">On-ear wireless headphones in Chalk. Ships March&nbsp;2027.<br>
+        <span class="muted">Fictional product, shown as a design example.</span></p>
+    </div>
+  </section>
+
+  <!-- Look -->
+  <section class="look" id="look" aria-labelledby="look-title">
+    <div class="wrap look-grid">
+      <div class="look-text">
+        <h2 id="look-title">Every side of it, in Chalk.</h2>
+        <p>One finish: matte white, with no logo on the cups. Choose a view.</p>
+        <div class="angles" role="group" aria-label="Choose a view" data-angles>
+          <button type="button" class="angle" aria-pressed="true" aria-controls="viewer-stage" data-shot="front">
+            <img src="assets/img/hero-front-white-800.webp" width="800" height="800" alt="" loading="lazy">
+            <span>Front</span>
+          </button>
+          <button type="button" class="angle" aria-pressed="false" aria-controls="viewer-stage" data-shot="angle">
+            <img src="assets/img/hero-three-quarter-800.webp" width="800" height="534" alt="" loading="lazy">
+            <span>Angle</span>
+          </button>
+          <button type="button" class="angle" aria-pressed="false" aria-controls="viewer-stage" data-shot="side">
+            <img src="assets/img/profile-side-folded-800.webp" width="800" height="800" alt="" loading="lazy">
+            <span>Side</span>
+          </button>
+          <button type="button" class="angle" aria-pressed="false" aria-controls="viewer-stage" data-shot="above">
+            <img src="assets/img/overhead-angle-800.webp" width="800" height="800" alt="" loading="lazy">
+            <span>Above</span>
+          </button>
+          <button type="button" class="angle" aria-pressed="false" aria-controls="viewer-stage" data-shot="cushion">
+            <img src="assets/img/detail-ear-cushion-800.webp" width="800" height="800" alt="" loading="lazy">
+            <span>Cushion</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage" id="viewer-stage" aria-live="polite">
+        <figure class="shot is-current" data-shot="front">
+          <picture>
+            <source type="image/webp" srcset="assets/img/hero-front-white-800.webp 800w, assets/img/hero-front-white-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 92vw">
+            <img src="assets/img/hero-front-white-800.jpg" srcset="assets/img/hero-front-white-800.jpg 800w, assets/img/hero-front-white-1600.jpg 1600w" sizes="(min-width: 900px) 56vw, 92vw" width="800" height="800" loading="lazy" alt="Tessel Arc from the front: a slim white headband arching over two round on-ear cups.">
+          </picture>
+          <figcaption>Front. A slim band, two round cups.</figcaption>
+        </figure>
+        <figure class="shot" data-shot="angle">
+          <picture>
+            <source type="image/webp" srcset="assets/img/hero-three-quarter-800.webp 800w, assets/img/hero-three-quarter-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 92vw">
+            <img src="assets/img/hero-three-quarter-800.jpg" srcset="assets/img/hero-three-quarter-800.jpg 800w, assets/img/hero-three-quarter-1600.jpg 1600w" sizes="(min-width: 900px) 56vw, 92vw" width="800" height="534" loading="lazy" alt="Tessel Arc at a three-quarter angle, showing the smooth outer face of one cup and the inner cushion of the other.">
+          </picture>
+          <figcaption>Angle. The outer face of the cup is smooth and unmarked.</figcaption>
+        </figure>
+        <figure class="shot" data-shot="side">
+          <picture>
+            <source type="image/webp" srcset="assets/img/profile-side-folded-800.webp 800w, assets/img/profile-side-folded-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 92vw">
+            <img src="assets/img/profile-side-folded-800.jpg" srcset="assets/img/profile-side-folded-800.jpg 800w, assets/img/profile-side-folded-1600.jpg 1600w" sizes="(min-width: 900px) 56vw, 92vw" width="800" height="800" loading="lazy" alt="Side profile of Tessel Arc: one ear cup and the headband slider above it.">
+          </picture>
+          <figcaption>Side. The slider lengthens the band to fit.</figcaption>
+        </figure>
+        <figure class="shot" data-shot="above">
+          <picture>
+            <source type="image/webp" srcset="assets/img/overhead-angle-800.webp 800w, assets/img/overhead-angle-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 92vw">
+            <img src="assets/img/overhead-angle-800.jpg" srcset="assets/img/overhead-angle-800.jpg 800w, assets/img/overhead-angle-1600.jpg 1600w" sizes="(min-width: 900px) 56vw, 92vw" width="800" height="800" loading="lazy" alt="Tessel Arc seen from above, lying on a white surface with the band curved and the cups turned.">
+          </picture>
+          <figcaption>Above. How it lies when you set it down.</figcaption>
+        </figure>
+        <figure class="shot" data-shot="cushion">
+          <picture>
+            <source type="image/webp" srcset="assets/img/detail-ear-cushion-800.webp 800w, assets/img/detail-ear-cushion-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 92vw">
+            <img src="assets/img/detail-ear-cushion-800.jpg" srcset="assets/img/detail-ear-cushion-800.jpg 800w, assets/img/detail-ear-cushion-1600.jpg 1600w" sizes="(min-width: 900px) 56vw, 92vw" width="800" height="800" loading="lazy" alt="Close-up of a memory foam ear cushion and the hinge that joins the cup to the band.">
+          </picture>
+          <figcaption>Cushion. Memory foam, and it comes off to be replaced.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiet -->
+  <section class="quiet" id="quiet" aria-labelledby="quiet-title" data-mode="off">
+    <div class="wrap quiet-head">
+      <h2 id="quiet-title">Turn the room down.</h2>
+      <div class="quiet-copy">
+        <p>Adaptive noise cancelling listens to the room around you and adjusts as it changes. Transparency mode lets voices and announcements back in, without taking the headphones off.</p>
+      </div>
+    </div>
+
+    <div class="room" data-room>
+      <div class="room-stage">
+        <video class="room-video" muted loop playsinline preload="none" poster="assets/img/mood-sound-waves-poster.jpg" aria-hidden="true" tabindex="-1">
+          <source src="assets/img/mood-sound-waves-720.mp4" type="video/mp4">
+        </video>
+        <span class="room-line" aria-hidden="true"></span>
+        <button type="button" class="room-pause" data-room-toggle aria-pressed="false" hidden>Pause the room</button>
+        <p class="room-note" data-room-note hidden>The moving clip could not play here, so a still frame stands in. The modes still work.</p>
+      </div>
+      <fieldset class="modes" data-modes>
+        <legend>Try a mode</legend>
+        <div class="modes-row">
+          <label class="mode"><input type="radio" name="mode" value="off" checked><span>Off</span></label>
+          <label class="mode"><input type="radio" name="mode" value="transparency"><span>Transparency</span></label>
+          <label class="mode"><input type="radio" name="mode" value="anc"><span>Noise cancelling</span></label>
+        </div>
+        <p class="mode-says" aria-live="polite" data-mode-says>Off. The whole room comes through.</p>
+        <p class="muted small">The moving lines stand for the room: an illustration of the modes, not a measurement.</p>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- Comfort -->
+  <section class="comfort" id="comfort" aria-labelledby="comfort-title">
+    <div class="wrap comfort-grid">
+      <figure class="comfort-main">
+        <picture>
+          <source type="image/webp" srcset="assets/img/in-use-hands-woman-800.webp 800w, assets/img/in-use-hands-woman-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw">
+          <img src="assets/img/in-use-hands-woman-800.jpg" srcset="assets/img/in-use-hands-woman-800.jpg 800w, assets/img/in-use-hands-woman-1600.jpg 1600w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1198" loading="lazy" alt="A smiling woman holding both ear cups of Tessel Arc against her ears.">
+        </picture>
+      </figure>
+      <div class="comfort-text">
+        <h2 id="comfort-title">Light on the head, soft on the ear.</h2>
+        <dl class="facts">
+          <div><dt>Weight</dt><dd><span class="figure">254&nbsp;g</span></dd></div>
+          <div><dt>Fit</dt><dd>On-ear. The cushions rest on the ear rather than around it, so the pair stays small.</dd></div>
+          <div><dt>Ear cushions</dt><dd>Memory foam. When they wear, replace the cushions, not the headphones.</dd></div>
+        </dl>
+        <figure class="comfort-second">
+          <picture>
+            <source type="image/webp" srcset="assets/img/in-use-portrait-man-800.webp 800w, assets/img/in-use-portrait-man-1600.webp 1600w" sizes="(min-width: 900px) 22vw, 60vw">
+            <img src="assets/img/in-use-portrait-man-800.jpg" srcset="assets/img/in-use-portrait-man-800.jpg 800w, assets/img/in-use-portrait-man-1600.jpg 1600w" sizes="(min-width: 900px) 22vw, 60vw" width="800" height="800" loading="lazy" alt="A man wearing Tessel Arc, the white cups sitting on his ears.">
+          </picture>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Battery -->
+  <section class="battery" id="battery" aria-labelledby="battery-title">
+    <div class="wrap battery-grid">
+      <div class="battery-text">
+        <h2 id="battery-title"><span class="big-figure">38&nbsp;hours</span> <span class="battery-sub">with noise cancelling on.</span></h2>
+        <p>Up to 38 hours on a full charge, with noise cancelling running the whole time. Short on time? Ten minutes on USB-C gives you five hours.</p>
+        <div class="charge" aria-hidden="true">
+          <div class="charge-track"><span class="charge-fast"></span></div>
+          <div class="charge-labels">
+            <span class="charge-fast-label">5&nbsp;h from a 10-minute charge</span>
+            <span class="charge-end">38&nbsp;h</span>
+          </div>
+        </div>
+      </div>
+      <figure class="battery-photo">
+        <picture>
+          <source type="image/webp" srcset="assets/img/lifestyle-books-concept-800.webp 800w, assets/img/lifestyle-books-concept-1600.webp 1600w" sizes="(min-width: 900px) 38vw, 92vw">
+          <img src="assets/img/lifestyle-books-concept-800.jpg" srcset="assets/img/lifestyle-books-concept-800.jpg 800w, assets/img/lifestyle-books-concept-1600.jpg 1600w" sizes="(min-width: 900px) 38vw, 92vw" width="800" height="800" loading="lazy" alt="Tessel Arc wrapped around a row of four standing books, as if the books were wearing it.">
+        </picture>
+        <figcaption>Thirty-eight hours is a long book, or several.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- In the box -->
+  <section class="box" id="box" aria-labelledby="box-title">
+    <div class="wrap box-grid">
+      <figure class="box-photo">
+        <picture>
+          <source type="image/webp" srcset="assets/img/detail-carry-case-800.webp 800w, assets/img/detail-carry-case-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw">
+          <img src="assets/img/detail-carry-case-800.jpg" srcset="assets/img/detail-carry-case-800.jpg 800w, assets/img/detail-carry-case-1600.jpg 1600w" sizes="(min-width: 900px) 46vw, 92vw" width="800" height="800" loading="lazy" alt="Tessel Arc folded inside its open black zip case.">
+        </picture>
+      </figure>
+      <div class="box-text">
+        <h2 id="box-title">In the box</h2>
+        <p>The cups fold in so the pair fits its zip case.</p>
+        <ul class="box-list">
+          <li>Tessel Arc headphones</li>
+          <li>Carry case</li>
+          <li>USB-C cable</li>
+          <li>3.5&nbsp;mm audio cable</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs -->
+  <section class="specs" id="specs" aria-labelledby="specs-title">
+    <div class="wrap specs-grid">
+      <h2 id="specs-title">Specifications</h2>
+      <table class="spec-table">
+        <caption class="visually-hidden">Tessel Arc specifications</caption>
+        <tbody>
+          <tr><th scope="row">Price</th><td><span class="num">$349</span></td></tr>
+          <tr><th scope="row">Availability</th><td>Pre-order now. Ships March&nbsp;2027.</td></tr>
+          <tr><th scope="row">Finish</th><td>Chalk (matte white)</td></tr>
+          <tr><th scope="row">Fit</th><td>On-ear</td></tr>
+          <tr><th scope="row">Battery</th><td>Up to <span class="num">38</span>&nbsp;hours with noise cancelling on</td></tr>
+          <tr><th scope="row">Fast charging</th><td><span class="num">10</span>&nbsp;minutes of charging gives <span class="num">5</span>&nbsp;hours</td></tr>
+          <tr><th scope="row">Noise cancelling</th><td>Adaptive, with a transparency mode</td></tr>
+          <tr><th scope="row">Drivers</th><td><span class="num">40</span>&nbsp;mm</td></tr>
+          <tr><th scope="row">Weight</th><td><span class="num">254</span>&nbsp;g</td></tr>
+          <tr><th scope="row">Connection</th><td>Bluetooth 5.3, USB-C audio, 3.5&nbsp;mm cable (included)</td></tr>
+          <tr><th scope="row">Ear cushions</th><td>Memory foam, replaceable</td></tr>
+          <tr><th scope="row">In the box</th><td>Headphones, carry case, USB-C cable, 3.5&nbsp;mm cable</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Pre-order -->
+  <section class="preorder" id="preorder" aria-labelledby="preorder-title">
+    <div class="wrap preorder-grid">
+      <figure class="preorder-photo">
+        <picture>
+          <source type="image/webp" srcset="assets/img/hero-front-white-800.webp 800w, assets/img/hero-front-white-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 70vw">
+          <img src="assets/img/hero-front-white-800.jpg" srcset="assets/img/hero-front-white-800.jpg 800w, assets/img/hero-front-white-1600.jpg 1600w" sizes="(min-width: 900px) 34vw, 70vw" width="800" height="800" loading="lazy" alt="" >
+        </picture>
+      </figure>
+      <div class="preorder-text">
+        <h2 id="preorder-title">Pre-order Tessel Arc</h2>
+        <dl class="summary">
+          <div><dt>Finish</dt><dd>Chalk</dd></div>
+          <div><dt>Ships</dt><dd>March 2027</dd></div>
+          <div><dt>Price</dt><dd class="num">$349</dd></div>
+        </dl>
+        <button type="button" class="btn btn-large" data-open-checkout>Pre-order for $349</button>
+        <p class="muted small">Tessel Audio and Tessel Arc are fictional. This page is a design example, so checkout is not part of it.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p><strong>Tessel Audio</strong> is a fictional brand. This launch page is a design example; no product is for sale.</p>
+    <p class="muted">Photos: Sound On, via Pexels. Sound-wave clip: Chandresh Uike, via Pexels. Type: Bricolage Grotesque, SIL Open Font License.</p>
+  </div>
+</footer>
+
+<dialog class="checkout" id="checkout" aria-labelledby="checkout-title" aria-describedby="checkout-desc">
+  <h2 id="checkout-title">Checkout is not part of this example</h2>
+  <p id="checkout-desc">Tessel Arc is a fictional product, so nothing has been ordered and no payment was taken. On a real launch, this is where checkout would open with the order below.</p>
+  <dl class="summary">
+    <div><dt>Item</dt><dd>Tessel Arc, Chalk</dd></div>
+    <div><dt>Ships</dt><dd>March 2027</dd></div>
+    <div><dt>Price</dt><dd class="num">$349</dd></div>
+  </dl>
+  <form method="dialog">
+    <button class="btn" type="submit" value="close">Back to the page</button>
+  </form>
+</dialog>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

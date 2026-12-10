@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a repair: Halfwheel Bike Repair</title>
+<meta name="description" content="Book a drop-off repair at Halfwheel Bike Repair, 412 Linden Street. Prices and turnaround up front, no phone call needed.">
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22a13 13 0 0 1 26 0' fill='none' stroke='%23B5441A' stroke-width='4'/%3E%3Ccircle cx='16' cy='22' r='3' fill='%231F2420'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to booking</a>
+
+<header class="shop">
+  <div class="shop__inner">
+    <a class="brand" href="#main" aria-label="Halfwheel Bike Repair, booking">
+      <svg class="brand__mark" viewBox="0 0 64 36" aria-hidden="true" focusable="false">
+        <path d="M4 34a28 28 0 0 1 56 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <g stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round">
+          <line x1="32" y1="34" x2="32" y2="9"/>
+          <line x1="32" y1="34" x2="14.3" y2="16.3"/>
+          <line x1="32" y1="34" x2="49.7" y2="16.3"/>
+          <line x1="32" y1="34" x2="8.9" y2="24.4"/>
+          <line x1="32" y1="34" x2="55.1" y2="24.4"/>
+        </g>
+        <circle cx="32" cy="34" r="4.5" fill="var(--ink)"/>
+      </svg>
+      <span class="brand__name">Halfwheel <span>Bike Repair</span></span>
+    </a>
+    <p class="shop__facts">
+      <span>412 Linden Street</span>
+      <span>Open Tue to Sat, 8:00 to 18:00</span>
+    </p>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="layout" id="layout">
+    <section class="flow" aria-labelledby="page-title">
+      <div class="intro" id="intro">
+        <h1 id="page-title">Book a drop-off repair</h1>
+        <p class="intro__lede">No need to call. Tell us what is wrong, pick a morning to drop the bike off, and we will call you when it is ready. It takes about a minute.</p>
+      </div>
+
+      <nav class="progress" id="progress" aria-label="Booking steps">
+        <ol>
+          <li data-step="1"><span class="progress__num" aria-hidden="true">1</span><span class="progress__label">Repair</span></li>
+          <li data-step="2"><span class="progress__num" aria-hidden="true">2</span><span class="progress__label">Drop-off</span></li>
+          <li data-step="3"><span class="progress__num" aria-hidden="true">3</span><span class="progress__label">Your details</span></li>
+          <li data-step="4"><span class="progress__num" aria-hidden="true">4</span><span class="progress__label">Check and book</span></li>
+        </ol>
+      </nav>
+
+      <!-- Step 1: service -->
+      <form class="step" id="step-1" data-step="1" novalidate aria-labelledby="h-1">
+        <p class="step__count">Step 1 of 4</p>
+        <h2 id="h-1" tabindex="-1">What is going on with the bike?</h2>
+        <div class="errors" id="errors-1" tabindex="-1" hidden></div>
+        <p class="mechanic">
+          <span class="mechanic__who">From the bench:</span>
+          Not sure what it needs? That is most people.
+          <button type="button" class="linkish" id="pick-unsure">Choose Not sure</button>
+          and we will look it over when you drop it off. Inspection is free.
+        </p>
+        <fieldset class="services" id="services" aria-describedby="services-hint">
+          <legend class="sr-only">Repair</legend>
+          <p class="hint" id="services-hint">Prices are for the work listed. Turnaround is counted from drop-off.</p>
+          <div class="services__list" id="services-list"></div>
+        </fieldset>
+        <div class="unsure-box" id="unsure-box" hidden>
+          <label for="unsure-text">What is it doing? <span class="opt">Optional</span></label>
+          <p class="hint" id="unsure-hint">A few words is plenty. For example: clicks when I pedal hard, or the back wheel wobbles.</p>
+          <textarea id="unsure-text" name="unsure" rows="3" aria-describedby="unsure-hint"></textarea>
+        </div>
+        <div class="actions">
+          <p class="actions__sum" id="sum-1" aria-hidden="true"></p>
+          <button class="btn btn--go" type="submit">Next: drop-off time</button>
+        </div>
+      </form>
+
+      <!-- Step 2: day and time -->
+      <form class="step" id="step-2" data-step="2" novalidate aria-labelledby="h-2" hidden>
+        <p class="step__count">Step 2 of 4</p>
+        <h2 id="h-2" tabindex="-1">When can you drop it off?</h2>
+        <div class="errors" id="errors-2" tabindex="-1" hidden></div>
+        <p class="mechanic">
+          <span class="mechanic__who">From the bench:</span>
+          Drop-off is in the morning, 8:00 to 11:00. Up to three bikes per half hour, so the bench never backs up.
+        </p>
+        <fieldset class="days">
+          <legend>Day</legend>
+          <div class="days__grid" id="days"></div>
+        </fieldset>
+        <div class="day-full" id="day-full" hidden></div>
+        <fieldset class="slots" id="slots-set">
+          <legend id="slots-legend">Time</legend>
+          <div class="slots__grid" id="slots"></div>
+        </fieldset>
+        <div class="actions">
+          <button class="btn btn--back" type="button" data-back>Back</button>
+          <p class="actions__sum" id="sum-2" aria-hidden="true"></p>
+          <button class="btn btn--go" type="submit">Next: your details</button>
+        </div>
+      </form>
+
+      <!-- Step 3: details -->
+      <form class="step" id="step-3" data-step="3" novalidate aria-labelledby="h-3" hidden>
+        <p class="step__count">Step 3 of 4</p>
+        <h2 id="h-3" tabindex="-1">Who are we calling?</h2>
+        <div class="errors" id="errors-3" tabindex="-1" hidden></div>
+        <p class="mechanic">
+          <span class="mechanic__who">From the bench:</span>
+          Just a name and a number we can call when the bike is ready. No account, no password.
+        </p>
+        <div class="field" id="f-name">
+          <label for="name">Your name</label>
+          <p class="field__error" id="name-error" hidden></p>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">Phone number</label>
+          <p class="hint" id="phone-hint">We call this number when it is ready.</p>
+          <p class="field__error" id="phone-error" hidden></p>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-hint">
+        </div>
+        <div class="field" id="f-email">
+          <label for="email">Email <span class="opt">Optional</span></label>
+          <p class="hint" id="email-hint">Only for a copy of this booking.</p>
+          <p class="field__error" id="email-error" hidden></p>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-hint">
+        </div>
+        <fieldset class="field bikes" id="f-bike" aria-describedby="bike-error">
+          <legend>Type of bike</legend>
+          <p class="field__error" id="bike-error" hidden></p>
+          <div class="bikes__grid" id="bikes"></div>
+        </fieldset>
+        <div class="field" id="f-note">
+          <label for="note">Anything we should know? <span class="opt">Optional</span></label>
+          <p class="hint" id="note-hint">Make of bike, a noise it makes, when you need it back.</p>
+          <textarea id="note" name="note" rows="3" aria-describedby="note-hint"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn btn--back" type="button" data-back>Back</button>
+          <p class="actions__sum" id="sum-3" aria-hidden="true"></p>
+          <button class="btn btn--go" type="submit">Next: check and book</button>
+        </div>
+      </form>
+
+      <!-- Step 4: review -->
+      <form class="step" id="step-4" data-step="4" novalidate aria-labelledby="h-4" hidden>
+        <p class="step__count">Step 4 of 4</p>
+        <h2 id="h-4" tabindex="-1">Check it over, then book</h2>
+        <div class="errors" id="errors-4" tabindex="-1" hidden></div>
+        <p class="mechanic">
+          <span class="mechanic__who">From the bench:</span>
+          Nothing is booked until you press Book drop-off. Nothing to pay now.
+        </p>
+        <div class="review" id="review"></div>
+        <div class="actions actions--review">
+          <button class="btn btn--back" type="button" data-back>Back</button>
+          <button class="btn btn--go btn--book" type="submit">Book drop-off</button>
+        </div>
+        <div class="cancel">
+          <button type="button" class="linkish" id="cancel-open" aria-expanded="false" aria-controls="cancel-panel">Cancel and start over</button>
+          <div class="cancel__panel" id="cancel-panel" hidden>
+            <p id="cancel-q">Clear everything you entered and start again?</p>
+            <div class="cancel__btns">
+              <button type="button" class="btn btn--quiet" id="cancel-yes">Yes, clear it</button>
+              <button type="button" class="btn btn--quiet" id="cancel-no">No, keep my booking</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Done -->
+      <section class="step done" id="step-5" data-step="5" aria-labelledby="h-5" hidden>
+        <h2 id="h-5" tabindex="-1">You are booked.</h2>
+        <p class="done__line" id="done-line"></p>
+        <div class="done__tag" id="done-tag"></div>
+        <h3>On the day</h3>
+        <ul class="done__list" id="done-list"></ul>
+        <div class="done__actions">
+          <button type="button" class="btn btn--quiet" id="book-another">Book another bike</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="ticket" id="ticket" aria-labelledby="ticket-title">
+      <div class="tag">
+        <span class="tag__hole" aria-hidden="true"></span>
+        <h2 class="tag__title" id="ticket-title">Your repair tag</h2>
+        <dl class="tag__rows" id="ticket-rows"></dl>
+        <p class="tag__foot">Halfwheel Bike Repair<br>412 Linden Street</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <p><strong>This is a prototype.</strong> No booking is made and nothing is sent. Halfwheel Bike Repair is a fictional shop.</p>
+    <details class="proto">
+      <summary>Prototype controls</summary>
+      <p>Use these to see states that are hard to reach by chance.</p>
+      <label class="check"><input type="checkbox" id="sim-fill"> When I press Book drop-off, my slot fills first</label>
+    </details>
+  </div>
+</footer>
+
+<div class="sr-only" aria-live="polite" id="live"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

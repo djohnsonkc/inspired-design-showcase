@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>With and without the skill: Inspired Design showcase</title>
+<meta name="description" content="One booking brief built twice: once with no skill and once with the inspired-design skill.">
+<style>
+  :root { color-scheme: light dark; --fg: #1a1a1a; --muted: #555; --bg: #fff; --rule: #ddd; --link: #0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --muted: #b5b5b5; --bg: #121212; --rule: #333; --link: #8ab4f8; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  a { color: var(--link); text-underline-offset: 0.15em; }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; padding: 0; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 1.5rem 0 0.5rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+  .note { color: var(--muted); }
+  .builds { list-style: none; padding: 0; margin: 2rem 0; }
+  .builds > li { border-top: 1px solid var(--rule); padding: 1.25rem 0; }
+  .builds p { margin: 0.25rem 0 0.5rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav aria-label="Site"><ul><li><a id="back" href="../../">Back to the home page</a></li><li><a href="../../examples/">All examples</a></li></ul></nav>
+<main id="main">
+<h1>With and without the skill</h1>
+<p>One brief, a booking flow for a small bike repair shop, built twice in separate fresh sessions on the same model. The only difference: one build was given the <a href="https://github.com/djohnsonkc/inspired-design-skill">inspired-design skill</a>, the other was not. The no-skill build received the same brief without its first line, "Use the inspired-design skill."</p>
+<p class="note">This is a plain, hand-written page. It is not output of the skill.</p>
+<ol class="builds">
+<li>
+  <h2><a href="no-skill/">Without the skill</a></h2>
+  <p>Built from the brief alone.</p>
+</li>
+<li>
+  <h2><a href="with-skill/">With the skill</a></h2>
+  <p>Built from the brief with the skill. Its plan: <a href="with-skill/PLAN.md">PLAN.md</a>.</p>
+</li>
+</ol>
+<p><a href="BRIEF.md">The brief</a> and <a href="ABOUT.md">what was built, how it was checked, and the differences observed</a>.</p>
+</main>
+</div>
+<script>
+  (function () {
+    var pages = { editorial: '../../', systems: '../../themes/systems/', studio: '../../themes/studio/', launch: '../../themes/launch/', exhibit: '../../themes/exhibit/' };
+    try {
+      var id = localStorage.getItem('inspired-design-showcase.theme');
+      if (id && pages[id]) document.getElementById('back').setAttribute('href', pages[id]);
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>

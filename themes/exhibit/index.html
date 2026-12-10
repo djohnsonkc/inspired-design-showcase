@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspired Design: the hands-on exhibit</title>
+<meta name="description" content="Inspired Design, an AI design skill, presented as a hands-on exhibit: operate its ideas, read the placard, then visit the examples.">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/exhibit.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the exhibit</a>
+
+<header class="bar">
+  <div class="bar-inner">
+    <nav class="switcher" aria-label="Theme">
+      <button type="button" class="bar-btn" id="theme-btn" aria-expanded="false" aria-controls="theme-list">
+        <span class="bar-btn-label">Theme:</span> Exhibit<span class="caret" aria-hidden="true"></span>
+      </button>
+      <ul class="drop" id="theme-list">
+        <li><a href="../../" data-theme="editorial">Editorial</a></li>
+        <li><a href="../systems/" data-theme="systems">Systems</a></li>
+        <li><a href="../studio/" data-theme="studio">Studio</a></li>
+        <li><a href="../launch/" data-theme="launch">Launch</a></li>
+        <li><a href="../exhibit/" data-theme="exhibit" aria-current="page">Exhibit <span class="here-tag">current theme</span></a></li>
+      </ul>
+    </nav>
+
+    <p class="whereami" aria-live="off"><span class="whereami-label">You are in</span> <span class="whereami-room" id="whereami-room">the entrance</span></p>
+
+    <nav class="planner" aria-label="Rooms">
+      <button type="button" class="bar-btn" id="plan-btn" aria-expanded="false" aria-controls="plan-list">Plan<span class="bar-btn-extra"> of the hall</span><span class="caret" aria-hidden="true"></span></button>
+      <ol class="drop drop-plan" id="plan-list">
+        <li data-wing="entrance"><a href="#introduction" data-room="introduction">Entrance: Inspired Design <span class="tried-tag">no control</span></a></li>
+        <li data-wing="ideas"><a href="#what-it-is" data-room="what-it-is">What it is <span class="tried-tag">placard only</span></a></li>
+        <li data-wing="ideas"><a href="#philosophy" data-room="philosophy">Judgment, not taste <span class="tried-tag" data-tried-for="philosophy">not tried</span></a></li>
+        <li data-wing="process"><a href="#how-it-works" data-room="how-it-works">How it works <span class="tried-tag" data-tried-for="how-it-works">not tried</span></a></li>
+        <li data-wing="process"><a href="#ambition" data-room="ambition">Ambition <span class="tried-tag" data-tried-for="ambition">not tried</span></a></li>
+        <li data-wing="process"><a href="#modes" data-room="modes">Design modes <span class="tried-tag" data-tried-for="modes">not tried</span></a></li>
+        <li data-wing="process"><a href="#design-systems" data-room="design-systems">Design systems <span class="tried-tag" data-tried-for="design-systems">not tried</span></a></li>
+        <li data-wing="process"><a href="#quality" data-room="quality">Quality and verification <span class="tried-tag" data-tried-for="quality">not tried</span></a></li>
+        <li data-wing="workshop"><a href="#installation" data-room="installation">Installation <span class="tried-tag" data-tried-for="installation">not tried</span></a></li>
+        <li data-wing="workshop"><a href="#compatibility" data-room="compatibility">Compatibility <span class="tried-tag">placard only</span></a></li>
+        <li data-wing="exit"><a href="#examples" data-room="examples">Examples</a></li>
+        <li data-wing="exit"><a href="#about-these-themes" data-room="about-these-themes">About these themes</a></li>
+        <li data-wing="exit"><a href="#credits" data-room="credits">Credits and links</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ENTRANCE -->
+<section id="introduction" class="entrance" aria-labelledby="introduction-h" data-wing="entrance" data-name="the entrance">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Entrance</span> A hands-on exhibit of an AI design skill</p>
+    <h1 id="introduction-h" class="title">Inspired Design</h1>
+    <div class="entrance-grid">
+      <div class="entrance-text">
+        <p class="motto"><strong>Grounded in UX. Elevated by design intelligence.</strong></p>
+        <div class="howto">
+          <h2 class="howto-h">How to visit</h2>
+          <p>Every room has a control to try and a placard that says the same thing in words. Pick any room on the plan, in any order.</p>
+          <p class="nojs-only">With JavaScript off, the controls are hidden and each room shows its placard, which says the same thing in words. Pick any room on the plan, in any order.</p>
+          <p class="howto-actions">
+            <a class="btn btn-primary" href="#philosophy">Start at the first control: judgment, not taste</a>
+            <a class="btn btn-quiet" href="#examples">Go straight to the examples</a>
+          </p>
+        </div>
+        <p>An AI design skill that combines foundational UX principles with creative direction, design judgment, and thoughtful craftsmanship to elevate digital experiences beyond the ordinary.</p>
+        <p>Built to help AI create experiences that are intuitive, distinctive, intentional, and visually compelling.</p>
+        <p>Because good design should be more than functional. It should be remarkable.</p>
+
+      </div>
+
+      <nav class="hallplan" aria-labelledby="hallplan-h">
+        <h2 id="hallplan-h" class="hallplan-h">Plan of the hall</h2>
+        <p class="hallplan-key"><span class="mark mark-empty" aria-hidden="true"></span> not tried <span class="mark mark-full" aria-hidden="true"></span> tried</p>
+        <div class="plan-wing" data-wing="ideas">
+          <p class="plan-wing-name">Ideas wing</p>
+          <ul class="plan-rooms">
+            <li><a class="room-link" href="#what-it-is" data-room="what-it-is"><span class="room-link-name">What it is</span> <span class="room-link-state">placard only</span></a></li>
+            <li><a class="room-link" href="#philosophy" data-room="philosophy"><span class="room-link-name">Judgment, not taste</span> <span class="room-link-state" data-tried-for="philosophy">not tried</span></a></li>
+          </ul>
+        </div>
+        <div class="plan-wing plan-wing-wide" data-wing="process">
+          <p class="plan-wing-name">Process wing</p>
+          <ul class="plan-rooms">
+            <li><a class="room-link" href="#how-it-works" data-room="how-it-works"><span class="room-link-name">How it works</span> <span class="room-link-state" data-tried-for="how-it-works">not tried</span></a></li>
+            <li><a class="room-link room-link-feature" href="#ambition" data-room="ambition"><span class="room-link-name">Ambition: the knob</span> <span class="room-link-state" data-tried-for="ambition">not tried</span></a></li>
+            <li><a class="room-link" href="#modes" data-room="modes"><span class="room-link-name">Design modes</span> <span class="room-link-state" data-tried-for="modes">not tried</span></a></li>
+            <li><a class="room-link" href="#design-systems" data-room="design-systems"><span class="room-link-name">Design systems</span> <span class="room-link-state" data-tried-for="design-systems">not tried</span></a></li>
+            <li><a class="room-link" href="#quality" data-room="quality"><span class="room-link-name">Quality gate</span> <span class="room-link-state" data-tried-for="quality">not tried</span></a></li>
+          </ul>
+        </div>
+        <div class="plan-wing" data-wing="workshop">
+          <p class="plan-wing-name">Workshop</p>
+          <ul class="plan-rooms">
+            <li><a class="room-link" href="#installation" data-room="installation"><span class="room-link-name">Installation</span> <span class="room-link-state" data-tried-for="installation">not tried</span></a></li>
+            <li><a class="room-link" href="#compatibility" data-room="compatibility"><span class="room-link-name">Compatibility</span> <span class="room-link-state">placard only</span></a></li>
+          </ul>
+        </div>
+        <div class="plan-wing" data-wing="exit">
+          <p class="plan-wing-name">Exit</p>
+          <ul class="plan-rooms">
+            <li><a class="room-link" href="#examples" data-room="examples"><span class="room-link-name">Examples</span></a></li>
+            <li><a class="room-link" href="#about-these-themes" data-room="about-these-themes"><span class="room-link-name">About these themes</span></a></li>
+            <li><a class="room-link" href="#credits" data-room="credits"><span class="room-link-name">Credits and links</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- IDEAS WING -->
+<section id="what-it-is" class="room room-solo" aria-labelledby="what-it-is-h" data-wing="ideas" data-name="What it is">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Ideas wing</span></p>
+    <h2 id="what-it-is-h" class="room-h">What it is</h2>
+    <div class="room-body">
+      <div class="placard placard-wide">
+        <p class="status-tag"><span class="status-label">Status:</span> experimental. Being benchmarked and refined.</p>
+        <p>Inspired Design is an open-source AI design skill from Inspired Effect, LLC. It guides AI through a deliberate design process informed by the audience, purpose, context and desired experience, rather than predefined aesthetics or fashionable patterns.</p>
+        <p>It is intended for web and application interfaces: pages, screens, flows, components, prototypes and dashboards, new or existing. Native platforms are only partly covered; web-specific checks are labeled, and the AI applies each platform’s own equivalent elsewhere.</p>
+        <p>It works from a design brief, follows an existing design system when there is one, and verifies its results, reporting only what it actually checked.</p>
+      </div>
+    </div>
+    <p class="next"><a href="#philosophy">Next room: judgment, not taste</a></p>
+  </div>
+</section>
+
+<section id="philosophy" class="room" aria-labelledby="philosophy-h" data-wing="ideas" data-name="Judgment, not taste">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Ideas wing</span> Design philosophy</p>
+    <h2 id="philosophy-h" class="room-h">Judgment, not taste</h2>
+    <blockquote class="motto-quote"><p>Teach design judgment, not design taste.</p></blockquote>
+    <div class="room-body">
+      <div class="apparatus" data-apparatus="philosophy" role="group" aria-labelledby="philo-app-h">
+        <h3 class="app-h" id="philo-app-h">Try it: switch off a discipline</h3>
+        <p class="app-hint">Three disciplines hold up the work. Switch any of them off.</p>
+        <div class="stand" aria-hidden="true">
+          <div class="stand-top" id="stand-top"><span>the work</span></div>
+          <div class="stand-legs">
+            <span class="leg" data-leg="ux"></span>
+            <span class="leg" data-leg="intel"></span>
+            <span class="leg" data-leg="craft"></span>
+          </div>
+          <div class="stand-floor"></div>
+        </div>
+        <div class="switches">
+          <button type="button" class="switch" aria-pressed="true" data-leg="ux"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-text">UX foundations</span></button>
+          <button type="button" class="switch" aria-pressed="true" data-leg="intel"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-text">Design intelligence</span></button>
+          <button type="button" class="switch" aria-pressed="true" data-leg="craft"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-text">Thoughtful craftsmanship</span></button>
+        </div>
+        <p class="readout" id="philo-readout" aria-live="polite">All three disciplines are on, and the work stands. Switch one off.</p>
+      </div>
+      <div class="placard">
+        <p class="placard-label">On the placard</p>
+        <p>Inspired Design aims for strong standards of quality and no recognizable house style. It is a design methodology for AI-assisted creation, not an aesthetic preset, and it is not tied to one AI provider.</p>
+        <p>It brings together three disciplines. All three are essential, and none excuses a failure in another.</p>
+        <ul class="defs">
+          <li><strong>UX foundations.</strong> Information hierarchy, clear navigation and wayfinding, reduced effort, progressive disclosure, complete interaction states, accessibility (WCAG 2.2 AA) and responsive layouts.</li>
+          <li><strong>Design intelligence.</strong> A concept derived from the subject, composition and rhythm, expressive typography, purposeful color, imagery, and motion with a purpose.</li>
+          <li><strong>Thoughtful craftsmanship.</strong> Fidelity to existing design systems, attention to detail, working behavior rather than its appearance, and honest reporting of what was and was not verified.</li>
+        </ul>
+        <p>How these show depends on the product, audience and context. A remarkable enterprise application and a remarkable marketing site look very different.</p>
+        <p>It is designed to challenge generic decoration and generic minimalism equally; both are defaults nobody questioned. Familiar patterns stay when they serve people. It aims never to swap one predictable convention for another.</p>
+      </div>
+    </div>
+    <p class="next"><a href="#how-it-works">Next room: how it works</a></p>
+  </div>
+</section>
+
+<!-- PROCESS WING -->
+<section id="how-it-works" class="room" aria-labelledby="how-it-works-h" data-wing="process" data-name="How it works">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Process wing</span></p>
+    <h2 id="how-it-works-h" class="room-h">How it works</h2>
+    <div class="room-body">
+      <div class="apparatus" data-apparatus="how-it-works">
+        <h3 class="app-h" id="scale-app-h">Try it: scale the process to the job</h3>
+        <fieldset class="picker">
+          <legend class="app-hint">What is the job?</legend>
+          <label class="pick"><input type="radio" name="job" value="new" checked> <span>A new product, page or flow</span></label>
+          <label class="pick"><input type="radio" name="job" value="component"> <span>A component</span></label>
+          <label class="pick"><input type="radio" name="job" value="fix"> <span>A small fix</span></label>
+          <label class="pick"><input type="radio" name="job" value="audit"> <span>An audit</span></label>
+        </fieldset>
+        <div class="depth" data-job="new" aria-hidden="true">
+          <div class="depth-scope"><span class="depth-scope-label">scope</span></div>
+          <div class="depth-pegs">
+            <span class="peg-col"><span class="peg"></span><span class="peg-n">1</span></span><span class="peg-col"><span class="peg"></span><span class="peg-n">2</span></span><span class="peg-col"><span class="peg"></span><span class="peg-n">3</span></span><span class="peg-col"><span class="peg"></span><span class="peg-n">4</span></span><span class="peg-col"><span class="peg"></span><span class="peg-n">5</span></span><span class="peg-col"><span class="peg"></span><span class="peg-n">6</span></span>
+          </div>
+          <p class="depth-lock">no edits</p>
+          <p class="depth-cap">the six steps</p>
+        </div>
+        <p class="readout" id="job-readout" aria-live="polite">A new product, page or flow: every step.</p>
+      </div>
+      <div class="placard">
+        <p class="placard-label">On the placard</p>
+        <p>The process scales to the job: every step for a new product, page or flow; a short version for a component; scope preserved for a small fix; read-only for an audit.</p>
+        <ol class="steps">
+          <li><strong>Context and mode.</strong> Work from a brief. For a loose request, the AI drafts the brief, marks its guesses and confirms before large work.</li>
+          <li><strong>Design authority.</strong> Inspect the existing project and decide how much freedom the design system allows.</li>
+          <li><strong>References.</strong> Learn transferable principles from inspiration, never layouts, branding or copy. The AI is instructed to say when it could not see a reference.</li>
+          <li><strong>Plan, then check.</strong> Hierarchy, flows and states first. Then one organizing concept; for new work, three directions that differ in concept, chosen on fit to the brief. Then ambition, a signature moment and theme. Any choice that would suit any product is justified or changed.</li>
+          <li><strong>Build.</strong> Semantic structure, real content, every relevant state, accessible interaction, and existing behavior preserved.</li>
+          <li><strong>Evaluate and hand off.</strong> Render and inspect where tools allow, fix within scope, and report what was verified.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="next"><a href="#ambition">Next room: ambition</a></p>
+  </div>
+</section>
+
+<section id="ambition" class="room room-feature" aria-labelledby="ambition-h" data-wing="process" data-name="Ambition">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Process wing</span> The centerpiece</p>
+    <h2 id="ambition-h" class="room-h">Ambition</h2>
+    <div class="room-body">
+      <div class="apparatus apparatus-knob" data-apparatus="ambition">
+        <h3 class="app-h">Try it: turn the ambition knob</h3>
+        <div class="knob-bench">
+          <fieldset class="knob">
+            <legend class="app-hint">Ambition level</legend>
+            <div class="dial" aria-hidden="true">
+              <svg viewBox="0 0 200 200" class="dial-svg" focusable="false">
+                <circle cx="100" cy="100" r="92" class="dial-ring"/>
+                <g class="dial-ticks">
+                  <line x1="100" y1="14" x2="100" y2="30" transform="rotate(-60 100 100)"/>
+                  <line x1="100" y1="14" x2="100" y2="30"/>
+                  <line x1="100" y1="14" x2="100" y2="30" transform="rotate(60 100 100)"/>
+                </g>
+                <circle cx="100" cy="100" r="66" class="dial-cap"/>
+                <g class="dial-pointer" id="dial-pointer">
+                  <rect x="94" y="40" width="12" height="42" rx="6" class="dial-pointer-bar"/>
+                </g>
+                <circle cx="100" cy="100" r="10" class="dial-hub"/>
+              </svg>
+            </div>
+            <div class="detents">
+              <label class="detent detent-quiet"><input type="radio" name="ambition" value="quiet"> <span>Quiet</span></label>
+              <label class="detent detent-balanced"><input type="radio" name="ambition" value="balanced" checked> <span>Balanced <small>(the default)</small></span></label>
+              <label class="detent detent-showpiece"><input type="radio" name="ambition" value="showpiece"> <span>Showpiece</span></label>
+            </div>
+          </fieldset>
+
+          <figure class="specimen" data-level="balanced" aria-hidden="true">
+            <div class="spec-page">
+              <div class="spec-part spec-nav"></div>
+              <div class="spec-part spec-head"><i></i><i></i></div>
+              <div class="spec-part spec-sig"><span class="spec-sig-ring"></span><span class="spec-sig-ring spec-sig-ring2"></span><span class="spec-sig-label">signature moment</span></div>
+              <div class="spec-part spec-rows"><i></i><i></i><i></i></div>
+              <div class="spec-part spec-btn"></div>
+            </div>
+            <figcaption class="spec-count">Built: the same 5 parts at every level</figcaption>
+          </figure>
+        </div>
+        <p class="readout" id="ambition-readout" aria-live="polite">Balanced, the default. One signature moment people clearly notice, plus designed transitions for the main state changes. What gets built: unchanged, the same 5 parts.</p>
+
+        <div class="sorter" role="group" aria-labelledby="sorter-h">
+          <h3 class="app-h app-h-small" id="sorter-h">Try it: which words can set ambition?</h3>
+          <p class="app-hint">Pick a word a brief might use.</p>
+          <div class="sorter-words">
+            <button type="button" class="word" aria-pressed="false" data-word="quiet">quiet</button>
+            <button type="button" class="word" aria-pressed="false" data-word="launch">launch</button>
+            <button type="button" class="word" aria-pressed="false" data-word="playful">playful</button>
+            <button type="button" class="word" aria-pressed="false" data-word="exploratory">exploratory</button>
+            <button type="button" class="word" aria-pressed="false" data-word="blank">(left blank)</button>
+          </div>
+          <p class="readout readout-small" id="sorter-readout" aria-live="polite">No word picked yet.</p>
+        </div>
+      </div>
+      <div class="placard">
+        <p class="placard-label">On the placard</p>
+        <p>Ambition sets how far craft and the signature moment go, never what gets built. The deliverable stays the one the brief names; anything beyond it is offered as a suggestion.</p>
+        <table class="table">
+          <caption class="sr-only">Ambition levels</caption>
+          <thead><tr><th scope="col">Level</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Quiet</th><td>Finish lives in states, typography and detail. The signature moment may be still.</td></tr>
+            <tr><th scope="row">Balanced</th><td>One signature moment people clearly notice, plus designed transitions for the main state changes. The plan may omit a separate moment if it gives a reason from the brief; only at Showpiece must the brief itself waive it. The default.</td></tr>
+            <tr><th scope="row">Showpiece</th><td>The signature moment is the centerpiece, where the brief supports it. Accessibility and reduced motion still apply.</td></tr>
+          </tbody>
+        </table>
+        <p>When the brief leaves ambition blank, it is inferred only from words about stakes or scale, such as “quiet” or “launch”, never from personality words, and the inference is stated.</p>
+        <p class="placard-note">In the word sorter, “playful” and “exploratory” are personality words taken from this page’s own brief.</p>
+      </div>
+    </div>
+    <p class="next"><a href="#modes">Next room: design modes</a></p>
+  </div>
+</section>
+
+<section id="modes" class="room" aria-labelledby="modes-h" data-wing="process" data-name="Design modes">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Process wing</span></p>
+    <h2 id="modes-h" class="room-h">Design modes</h2>
+    <div class="room-body">
+      <div class="apparatus" data-apparatus="modes">
+        <h3 class="app-h">Try it: put a mode to work</h3>
+        <fieldset class="picker picker-row">
+          <legend class="app-hint">Mode</legend>
+          <label class="pick"><input type="radio" name="mode" value="create" checked> <span>Create</span></label>
+          <label class="pick"><input type="radio" name="mode" value="extend"> <span>Extend</span></label>
+          <label class="pick"><input type="radio" name="mode" value="refine"> <span>Refine</span></label>
+          <label class="pick"><input type="radio" name="mode" value="audit"> <span>Audit</span></label>
+        </fieldset>
+        <div class="modebox" data-mode="create" aria-hidden="true">
+          <div class="mb-page">
+            <span class="mb-block mb-a"></span>
+            <span class="mb-block mb-b"></span>
+            <span class="mb-block mb-c"></span>
+            <span class="mb-block mb-new"></span>
+            <span class="mb-pin mb-pin1">1</span>
+            <span class="mb-pin mb-pin2">2</span>
+          </div>
+          <p class="mb-caption" data-cap="create">a blank surface: no visual language to follow</p>
+          <p class="mb-caption" data-cap="extend">existing work, plus one new part</p>
+          <p class="mb-caption" data-cap="refine">the same parts, doing the same things, improved</p>
+          <p class="mb-caption" data-cap="audit">notes on the work; nothing edited</p>
+        </div>
+        <p class="readout" id="mode-readout" aria-live="polite">Create: a new surface with no existing visual language to follow.</p>
+      </div>
+      <div class="placard">
+        <p class="placard-label">On the placard</p>
+        <table class="table">
+          <caption class="sr-only">Design modes</caption>
+          <thead><tr><th scope="col">Mode</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Create</th><td>A new surface with no existing visual language to follow.</td></tr>
+            <tr><th scope="row">Extend</th><td>Add to an existing product or design system.</td></tr>
+            <tr><th scope="row">Refine</th><td>Improve something that exists without changing what it does.</td></tr>
+            <tr><th scope="row">Audit</th><td>Review and report, without editing unless asked.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="next"><a href="#design-systems">Next room: design systems</a></p>
+  </div>
+</section>
+
+<section id="design-systems" class="room" aria-labelledby="design-systems-h" data-wing="process" data-name="Design systems">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Process wing</span></p>
+    <h2 id="design-systems-h" class="room-h">Design systems</h2>
+    <div class="room-body">
+      <div class="apparatus" data-apparatus="design-systems">
+        <h3 class="app-h">Try it: set the policy, then meet a gap</h3>
+        <p class="app-hint app-hint-flow">The work needs one thing the system does not have.</p>
+        <fieldset class="picker">
+          <legend class="app-hint">Policy</legend>
+          <label class="pick"><input type="radio" name="policy" value="strict" checked> <span>Strict</span></label>
+          <label class="pick"><input type="radio" name="policy" value="controlled"> <span>Controlled extension</span></label>
+          <label class="pick"><input type="radio" name="policy" value="free"> <span>Creative freedom</span></label>
+        </fieldset>
+        <div class="tray" data-policy="strict" aria-hidden="true">
+          <p class="tray-title"><span class="tray-title-sys">The system’s tokens</span><span class="tray-title-new">New tokens for this audience and task</span></p>
+          <div class="tray-row">
+            <span class="tok t1"></span><span class="tok t2"></span><span class="tok t3"></span><span class="tok t4"></span><span class="tok t5"></span>
+            <span class="tok tok-gap"><span class="gap-text gap-strict">gap reported</span><span class="gap-text gap-controlled">proposed, labeled</span><span class="gap-text gap-free">defined</span></span>
+          </div>
+        </div>
+        <p class="readout" id="policy-readout" aria-live="polite">Strict: approved components and semantic tokens only. The gap is reported, not papered over. The default for an established system.</p>
+      </div>
+      <div class="placard">
+        <p class="placard-label">On the placard</p>
+        <p>Good design does not always mean something new. Inside an established product, consistency and familiarity are often worth more than a new direction.</p>
+        <table class="table">
+          <caption class="sr-only">Design system policies</caption>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Approach</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Strict</th><td>Approved components and semantic tokens only; gaps are reported, not papered over. The default for an established system.</td></tr>
+            <tr><th scope="row">Controlled extension</th><td>Follow the system and propose justified, labeled additions.</td></tr>
+            <tr><th scope="row">Creative freedom</th><td>Define a coherent visual language for this audience and task, as reusable tokens. The default for new work.</td></tr>
+          </tbody>
+        </table>
+        <p>Product requirements, accessibility and design system constraints outrank aesthetic preferences.</p>
+      </div>
+    </div>
+    <p class="next"><a href="#quality">Next room: quality and verification</a></p>
+  </div>
+</section>
+
+<section id="quality" class="room" aria-labelledby="quality-h" data-wing="process" data-name="Quality and verification">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Process wing</span></p>
+    <h2 id="quality-h" class="room-h">Quality and verification</h2>
+    <div class="room-body">
+      <div class="apparatus" data-apparatus="quality">
+        <h3 class="app-h">Try it: report the gate, in order</h3>
+        <p class="app-hint app-hint-flow">Set a result for each group. Nothing starts as checked.</p>
+        <div class="gate">
+          <fieldset class="gate-row" data-group="foundation">
+            <legend><span class="gate-n" aria-hidden="true">1</span> Foundation</legend>
+            <div class="gate-opts">
+              <label class="gopt"><input type="radio" name="g-foundation" value="pass"> <span>Pass</span></label>
+              <label class="gopt"><input type="radio" name="g-foundation" value="needs"> <span>Needs work</span></label>
+              <label class="gopt"><input type="radio" name="g-foundation" value="nv" checked> <span>Not verified</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gate-row" data-group="identity">
+            <legend><span class="gate-n" aria-hidden="true">2</span> Identity</legend>
+            <div class="gate-opts">
+              <label class="gopt"><input type="radio" name="g-identity" value="pass"> <span>Pass</span></label>
+              <label class="gopt"><input type="radio" name="g-identity" value="needs"> <span>Needs work</span></label>
+              <label class="gopt"><input type="radio" name="g-identity" value="nv" checked> <span>Not verified</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gate-row" data-group="polish">
+            <legend><span class="gate-n" aria-hidden="true">3</span> Polish</legend>
+            <div class="gate-opts">
+              <label class="gopt"><input type="radio" name="g-polish" value="pass"> <span>Pass</span></label>
+              <label class="gopt"><input type="radio" name="g-polish" value="needs"> <span>Needs work</span></label>
+              <label class="gopt"><input type="radio" name="g-polish" value="nv" checked> <span>Not verified</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="readout" id="gate-readout" aria-live="polite"><p>Foundation, Identity and Polish: Not verified. Nothing is claimed as checked until it has been.</p></div>
+      </div>
+      <div class="placard">
+        <p class="placard-label">On the placard</p>
+        <p>Before hand-off, the skill directs the AI to check its work in a fixed order, and a later group never excuses a failure in an earlier one:</p>
+        <ol class="steps steps-tight">
+          <li><strong>Foundation:</strong> purpose, hierarchy, composition, affordance, workflow, accessibility, responsiveness, content and engineering.</li>
+          <li><strong>Identity:</strong> design system fidelity and distinctiveness.</li>
+          <li><strong>Polish:</strong> craft.</li>
+        </ol>
+        <p>Where tools allow, it renders the real interface at the widths and themes that matter and checks functional behavior, interaction and accessibility, such as keyboard use, focus and every relevant state, not only the visuals. Each check is reported as Pass, Needs work or Not verified, with evidence; the AI is instructed never to claim verification it did not perform, and not to treat code that compiles as finished.</p>
+      </div>
+    </div>
+    <p class="next"><a href="#installation">Next room: installation</a></p>
+  </div>
+</section>
+
+<!-- WORKSHOP -->
+<section id="installation" class="room room-workshop" aria-labelledby="installation-h" data-wing="workshop" data-name="Installation">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Workshop</span> Take it home</p>
+    <h2 id="installation-h" class="room-h">Installation</h2>
+    <div class="placard placard-wide">
+      <p>There are two integration methods, and they are not equivalent. Main always holds the latest benchmarked version.</p>
+      <ul class="methods">
+        <li class="method method-main"><strong>The full skill</strong> (recommended): the complete process, plus reference files loaded on demand for composition, typography, motion and interaction, art direction and assets, craft, system fidelity, common defaults and the quality gate.</li>
+        <li class="method"><strong>The condensed instructions:</strong> one file to paste into any tool’s standing instructions. It is a condensed alternative that has not been benchmarked and may be less effective, because it lacks the reference files.</li>
+      </ul>
+    </div>
+
+    <div class="install-grid">
+      <div class="bench">
+        <h3 class="bench-h">Full skill with the skills CLI</h3>
+        <div class="code" data-copy>
+          <pre><code>npx skills add https://github.com/djohnsonkc/inspired-design-skill</code></pre>
+          <button type="button" class="copy" data-label="the skills CLI command"><span class="copy-text">Copy</span><span class="sr-only"> the skills CLI command</span></button>
+        </div>
+        <p>The CLI asks which agents to install it for.</p>
+      </div>
+
+      <div class="bench">
+        <h3 class="bench-h">Full skill, manual copy</h3>
+        <p>Copy it into your agent’s skills folder. These examples use Claude Code’s location; check your platform’s documentation for its own.</p>
+        <p class="code-label">macOS and Linux:</p>
+        <div class="code" data-copy>
+          <pre><code>git clone https://github.com/djohnsonkc/inspired-design-skill
+mkdir -p ~/.claude/skills
+cp -r inspired-design-skill/skills/inspired-design ~/.claude/skills/</code></pre>
+          <button type="button" class="copy" data-label="the macOS and Linux commands"><span class="copy-text">Copy</span><span class="sr-only"> the macOS and Linux commands</span></button>
+        </div>
+        <p class="code-label">Windows (PowerShell):</p>
+        <div class="code" data-copy>
+          <pre><code>git clone https://github.com/djohnsonkc/inspired-design-skill
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse inspired-design-skill\skills\inspired-design "$HOME\.claude\skills\"</code></pre>
+          <button type="button" class="copy" data-label="the Windows PowerShell commands"><span class="copy-text">Copy</span><span class="sr-only"> the Windows PowerShell commands</span></button>
+        </div>
+        <p>For AI apps that accept skill uploads, a release zip is planned but not yet published.</p>
+      </div>
+
+      <div class="bench">
+        <h3 class="bench-h">Condensed instructions</h3>
+        <p>Paste everything below the line in <a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/docs/DESIGN-INSTRUCTIONS.md">DESIGN-INSTRUCTIONS.md</a> into project or custom assistant instructions, a repository-level agent instructions file, or the start of a conversation.</p>
+      </div>
+
+      <div class="bench">
+        <h3 class="bench-h">Using it</h3>
+        <p>Ask for interface work and name the skill:</p>
+        <div class="code" data-copy>
+          <pre><code>Use the inspired-design skill. Build a booking page for first-time clinic patients so they can pick a time without calling.</code></pre>
+          <button type="button" class="copy" data-label="the example request"><span class="copy-text">Copy</span><span class="sr-only"> the example request</span></button>
+        </div>
+        <p>For better results, fill in <a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/skills/inspired-design/templates/DESIGN-BRIEF.md">the design brief template</a>.</p>
+      </div>
+    </div>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    <p class="next"><a href="#compatibility">Next room: compatibility</a></p>
+  </div>
+</section>
+
+<section id="compatibility" class="room room-solo" aria-labelledby="compatibility-h" data-wing="workshop" data-name="Compatibility">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Workshop</span></p>
+    <h2 id="compatibility-h" class="room-h">Compatibility</h2>
+    <div class="placard placard-wide">
+      <div class="table-scroll">
+        <table class="table table-compat">
+          <caption class="sr-only">Compatibility by platform</caption>
+          <thead><tr><th scope="col">Platform</th><th scope="col">Method</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>Full skill</td><td><span class="st st-verified"><span class="st-mark" aria-hidden="true"></span>Verified</span></td></tr>
+            <tr><th scope="row">Claude apps with skill upload</th><td>Full skill</td><td><span class="st st-none"><span class="st-mark" aria-hidden="true"></span>Not tested</span></td></tr>
+            <tr><th scope="row">OpenAI Codex</th><td>Full skill (skills CLI) or condensed instructions</td><td><span class="st st-exp"><span class="st-mark" aria-hidden="true"></span>Experimental</span></td></tr>
+            <tr><th scope="row">ChatGPT</th><td>Condensed instructions</td><td><span class="st st-none"><span class="st-mark" aria-hidden="true"></span>Not tested</span></td></tr>
+            <tr><th scope="row">Cursor</th><td>Full skill (skills CLI) or condensed instructions</td><td><span class="st st-exp"><span class="st-mark" aria-hidden="true"></span>Experimental</span></td></tr>
+            <tr><th scope="row">GitHub Copilot</th><td>Full skill (skills CLI) or condensed instructions</td><td><span class="st st-exp"><span class="st-mark" aria-hidden="true"></span>Experimental</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="legend">
+        <div><dt><span class="st st-verified"><span class="st-mark" aria-hidden="true"></span>Verified:</span></dt><dd>installation and representative behavior tested.</dd></div>
+        <div><dt><span class="st st-exp"><span class="st-mark" aria-hidden="true"></span>Experimental:</span></dt><dd>an integration method exists but is not sufficiently validated.</dd></div>
+        <div><dt><span class="st st-none"><span class="st-mark" aria-hidden="true"></span>Not tested:</span></dt><dd>no testing yet.</dd></div>
+      </dl>
+      <p>A status changes only with evidence from the skill project’s own testing.</p>
+    </div>
+    <p class="next"><a href="#examples">Next: the exit, and the examples</a></p>
+  </div>
+</section>
+
+<!-- EXIT -->
+<section id="examples" class="room room-exit" aria-labelledby="examples-h" data-wing="exit" data-name="Examples">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Exit</span> Now see it at work</p>
+    <h2 id="examples-h" class="room-h">Examples</h2>
+    <p class="lede">Each example was built by the skill from its own brief, on a fictional brand. Each one publishes the brief it was built from and the plan the skill produced.</p>
+    <ul class="doors">
+      <li><a class="door" href="../../examples/operations/"><span class="door-name">Operations</span><span class="door-desc">A control-room console for a regional power grid, where restraint serves operators under pressure.</span></a></li>
+      <li><a class="door" href="../../examples/editorial/"><span class="door-name">Editorial</span><span class="door-desc">A reading page for a long public-domain essay.</span></a></li>
+      <li><a class="door" href="../../examples/launch/"><span class="door-name">Launch</span><span class="door-desc">A launch page for premium wireless headphones, built around supplied photos.</span></a></li>
+      <li><a class="door" href="../../examples/exhibition/"><span class="door-name">Exhibition</span><span class="door-desc">An online exhibition on the history of mapmaking, using public-domain maps.</span></a></li>
+      <li><a class="door" href="../../examples/booking/"><span class="door-name">Booking</span><span class="door-desc">A booking flow for a small bike repair shop.</span></a></li>
+      <li><a class="door" href="../../examples/platform/"><span class="door-name">Platform</span><span class="door-desc">A homepage that explains how a data platform’s parts connect, through interactive visuals.</span></a></li>
+    </ul>
+    <div class="exit-pair">
+      <a class="door door-compare" href="../../comparisons/booking/"><span class="door-name">With and without the skill</span><span class="door-desc">The booking brief built twice, once with no skill and once with the skill.</span></a>
+      <a class="door door-all" href="../../examples/"><span class="door-name">All examples</span><span class="door-desc">The examples index.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="about-these-themes" class="room room-exit room-small" aria-labelledby="about-these-themes-h" data-wing="exit" data-name="About these themes">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Exit</span></p>
+    <h2 id="about-these-themes-h" class="room-h">About these themes</h2>
+    <div class="themes-grid">
+      <div>
+        <p>This page comes in five themes: Editorial, Systems, Studio, Launch and Exhibit. Each theme is the same content, built by the skill from a different brief written for a different audience. One methodology, no house style.</p>
+        <p>The briefs are published in the showcase repository under <code>briefs/themes/</code>.</p>
+      </div>
+      <ul class="theme-list">
+        <li><a href="../../"><strong>Editorial:</strong></a> for design leads.</li>
+        <li><a href="../systems/"><strong>Systems:</strong></a> for engineers.</li>
+        <li><a href="../studio/"><strong>Studio:</strong></a> for founders and product teams.</li>
+        <li><a href="../launch/"><strong>Launch:</strong></a> for a first impression.</li>
+        <li class="theme-here"><a href="../exhibit/" aria-current="page"><strong>Exhibit:</strong></a> for the curious. <span class="here-note">You are here.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="credits" class="room room-exit room-small room-last" aria-labelledby="credits-h" data-wing="exit" data-name="Credits and links">
+  <div class="wrap">
+    <p class="wing-sign"><span class="wing-chip">Exit</span></p>
+    <h2 id="credits-h" class="room-h">Credits and links</h2>
+    <div class="themes-grid">
+      <div>
+        <p>Created by Dywayne Johnson (Inspired Effect, LLC) in collaboration with Claude (Anthropic) and ChatGPT (OpenAI). It draws on established UX principles and public design resources listed in <a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/docs/SOURCES.md">SOURCES.md</a>, used as references for learning, not templates to reproduce.</p>
+        <p>The skill is open source under the <a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/LICENSE">MIT License</a>.</p>
+      </div>
+      <div>
+        <h3 class="bench-h">Links</h3>
+        <ul class="linklist">
+          <li><a href="https://github.com/djohnsonkc/inspired-design-skill">The skill repository</a></li>
+          <li><a href="https://github.com/djohnsonkc/inspired-design-showcase">This showcase’s repository</a></li>
+          <li><a href="../../examples/">Examples index</a></li>
+          <li><a href="../../comparisons/booking/">With and without the skill</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-top"><a href="#introduction">Back to the entrance and the plan</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Exhibit theme. Fonts: Archivo, SIL Open Font License; see <a href="assets/LICENSES.md">assets/LICENSES.md</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/exhibit.js"></script>
+</body>
+</html>

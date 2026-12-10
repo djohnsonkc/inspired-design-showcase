@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspired Design: grounded in UX, elevated by design intelligence</title>
+<meta name="description" content="Inspired Design is an open-source AI design skill that combines foundational UX principles with creative direction, design judgment and thoughtful craftsmanship.">
+<meta name="color-scheme" content="light">
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem('inspired-design-showcase.launch-entrance') === '1'; } catch (e) {}
+    if (!reduce && !location.hash && !seen) root.classList.add('intro');
+    try { sessionStorage.setItem('inspired-design-showcase.launch-entrance', '1'); } catch (e) {}
+  })();
+</script>
+<link rel="preload" href="assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/launch.css">
+<script src="assets/launch.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <span class="wordmark" aria-hidden="true">Inspired Design</span>
+    <nav class="switcher" aria-label="Theme">
+      <button type="button" class="switcher-btn" aria-expanded="false" aria-controls="theme-list" hidden>
+        <span class="switcher-label">Theme:</span> <span class="switcher-current">Launch</span>
+        <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+      </button>
+      <ul id="theme-list" class="switcher-list">
+        <li><a href="../../" data-theme="editorial">Editorial</a></li>
+        <li><a href="../systems/" data-theme="systems">Systems</a></li>
+        <li><a href="../studio/" data-theme="studio">Studio</a></li>
+        <li><a href="../launch/" data-theme="launch" aria-current="page">Launch <span class="here">(current)</span></a></li>
+        <li><a href="../exhibit/" data-theme="exhibit">Exhibit</a></li>
+      </ul>
+    </nav>
+    <a class="head-link" href="../../examples/">Examples</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 1. Introduction: the step -->
+  <section id="introduction" class="hero" aria-labelledby="introduction-title">
+    <div class="wrap hero-stage">
+      <div class="hero-top">
+      <h1 id="introduction-title" class="hero-name">Inspired Design</h1>
+      <p class="hero-lead">An AI design skill that combines foundational UX principles with creative direction, design judgment, and thoughtful craftsmanship to elevate digital experiences beyond the ordinary.</p>
+      </div>
+      <p class="step">
+        <strong class="step-grid">
+          <span class="step-ground"><span class="step-text">Grounded in UX.</span></span>
+          <span class="step-elev"><span class="step-text">Elevated by design intelligence.</span></span>
+          <span class="step-riser" aria-hidden="true"></span>
+          <span class="datum datum-up" aria-hidden="true">+1</span>
+        </strong>
+      </p>
+    </div>
+    <div class="earth">
+      <div class="wrap earth-inner">
+        <span class="datum datum-zero" aria-hidden="true">&plusmn;0</span>
+        <div class="earth-copy">
+          <p>Built to help AI create experiences that are intuitive, distinctive, intentional, and visually compelling.</p>
+          <p class="earth-close">Because good design should be more than functional. It should be remarkable.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../examples/">See the examples <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-quiet" href="#installation">Install the skill</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. What it is -->
+  <section id="what-it-is" class="sec sec-what" aria-labelledby="what-it-is-title">
+    <div class="wrap">
+      <h2 id="what-it-is-title" class="h2"><span>What it is</span></h2>
+      <p class="statement">Inspired Design is an open-source AI design skill from Inspired Effect, LLC. It guides AI through a deliberate design process informed by the audience, purpose, context and desired experience, rather than predefined aesthetics or fashionable patterns.</p>
+      <div class="cols-2">
+        <p>It is intended for web and application interfaces: pages, screens, flows, components, prototypes and dashboards, new or existing. Native platforms are only partly covered; web-specific checks are labeled, and the AI applies each platform&rsquo;s own equivalent elsewhere.</p>
+        <p>It works from a design brief, follows an existing design system when there is one, and verifies its results, reporting only what it actually checked.</p>
+      </div>
+      <p class="status"><span class="status-mark" aria-hidden="true"></span><strong>Status: experimental.</strong> Being benchmarked and refined.</p>
+    </div>
+  </section>
+
+  <!-- 3. Philosophy -->
+  <section id="philosophy" class="sec sec-philosophy" aria-labelledby="philosophy-title">
+    <div class="wrap">
+      <h2 id="philosophy-title" class="h2"><span>Design philosophy</span></h2>
+      <blockquote class="quote"><p>&ldquo;Teach design judgment, not design taste.&rdquo;</p></blockquote>
+      <p class="measure">Inspired Design aims for strong standards of quality and no recognizable house style. It is a design methodology for AI-assisted creation, not an aesthetic preset, and it is not tied to one AI provider.</p>
+      <p class="beam">It brings together three disciplines. All three are essential, and none excuses a failure in another.</p>
+      <ul class="piers">
+        <li>
+          <h3>UX foundations</h3>
+          <p>Information hierarchy, clear navigation and wayfinding, reduced effort, progressive disclosure, complete interaction states, accessibility (WCAG&nbsp;2.2&nbsp;AA) and responsive layouts.</p>
+        </li>
+        <li>
+          <h3>Design intelligence</h3>
+          <p>A concept derived from the subject, composition and rhythm, expressive typography, purposeful color, imagery, and motion with a purpose.</p>
+        </li>
+        <li>
+          <h3>Thoughtful craftsmanship</h3>
+          <p>Fidelity to existing design systems, attention to detail, working behavior rather than its appearance, and honest reporting of what was and was not verified.</p>
+        </li>
+      </ul>
+      <div class="cols-2 after-piers">
+        <p>How these show depends on the product, audience and context. A remarkable enterprise application and a remarkable marketing site look very different.</p>
+        <p>It is designed to challenge generic decoration and generic minimalism equally; both are defaults nobody questioned. Familiar patterns stay when they serve people. It aims never to swap one predictable convention for another.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How it works -->
+  <section id="how-it-works" class="sec sec-how" aria-labelledby="how-it-works-title">
+    <div class="wrap">
+      <h2 id="how-it-works-title" class="h2"><span>How it works</span></h2>
+      <p class="measure lead-sm">The process scales to the job: every step for a new product, page or flow; a short version for a component; scope preserved for a small fix; read-only for an audit.</p>
+      <ol class="stair">
+        <li><span class="n">1</span><h3>Context and mode</h3><p>Work from a brief. For a loose request, the AI drafts the brief, marks its guesses and confirms before large work.</p></li>
+        <li><span class="n">2</span><h3>Design authority</h3><p>Inspect the existing project and decide how much freedom the design system allows.</p></li>
+        <li><span class="n">3</span><h3>References</h3><p>Learn transferable principles from inspiration, never layouts, branding or copy. The AI is instructed to say when it could not see a reference.</p></li>
+        <li><span class="n">4</span><h3>Plan, then check</h3><p>Hierarchy, flows and states first. Then one organizing concept; for new work, three directions that differ in concept, chosen on fit to the brief. Then ambition, a signature moment and theme. Any choice that would suit any product is justified or changed.</p></li>
+        <li><span class="n">5</span><h3>Build</h3><p>Semantic structure, real content, every relevant state, accessible interaction, and existing behavior preserved.</p></li>
+        <li><span class="n">6</span><h3>Evaluate and hand off</h3><p>Render and inspect where tools allow, fix within scope, and report what was verified.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Ambition -->
+  <section id="ambition" class="sec sec-ambition" aria-labelledby="ambition-title">
+    <div class="wrap">
+      <h2 id="ambition-title" class="h2"><span>Ambition</span></h2>
+      <p class="measure lead-sm">Ambition sets how far craft and the signature moment go, never what gets built. The deliverable stays the one the brief names; anything beyond it is offered as a suggestion.</p>
+      <div class="table-wrap">
+        <table class="levels">
+          <thead><tr><th scope="col">Level</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="lvl" aria-hidden="true" style="--h:1"></span>Quiet</th><td>Finish lives in states, typography and detail. The signature moment may be still.</td></tr>
+            <tr><th scope="row"><span class="lvl" aria-hidden="true" style="--h:2"></span>Balanced</th><td>One signature moment people clearly notice, plus designed transitions for the main state changes. The plan may omit a separate moment if it gives a reason from the brief; only at Showpiece must the brief itself waive it. The default.</td></tr>
+            <tr><th scope="row"><span class="lvl" aria-hidden="true" style="--h:3"></span>Showpiece</th><td>The signature moment is the centerpiece, where the brief supports it. Accessibility and reduced motion still apply.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="measure note">When the brief leaves ambition blank, it is inferred only from words about stakes or scale, such as &ldquo;quiet&rdquo; or &ldquo;launch&rdquo;, never from personality words, and the inference is stated.</p>
+    </div>
+  </section>
+
+  <!-- 6 and 7. Modes and design systems -->
+  <div class="sec sec-pair">
+    <div class="wrap pair">
+      <section id="modes" aria-labelledby="modes-title">
+        <h2 id="modes-title" class="h2 h2-sm"><span>Design modes</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Mode</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Create</th><td>A new surface with no existing visual language to follow.</td></tr>
+              <tr><th scope="row">Extend</th><td>Add to an existing product or design system.</td></tr>
+              <tr><th scope="row">Refine</th><td>Improve something that exists without changing what it does.</td></tr>
+              <tr><th scope="row">Audit</th><td>Review and report, without editing unless asked.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="design-systems" aria-labelledby="design-systems-title">
+        <h2 id="design-systems-title" class="h2 h2-sm"><span>Design systems</span></h2>
+        <p>Good design does not always mean something new. Inside an established product, consistency and familiarity are often worth more than a new direction.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Policy</th><th scope="col">Approach</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Strict</th><td>Approved components and semantic tokens only; gaps are reported, not papered over. The default for an established system.</td></tr>
+              <tr><th scope="row">Controlled extension</th><td>Follow the system and propose justified, labeled additions.</td></tr>
+              <tr><th scope="row">Creative freedom</th><td>Define a coherent visual language for this audience and task, as reusable tokens. The default for new work.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Product requirements, accessibility and design system constraints outrank aesthetic preferences.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- 8. Quality -->
+  <section id="quality" class="sec sec-quality" aria-labelledby="quality-title">
+    <div class="wrap">
+      <h2 id="quality-title" class="h2"><span>Quality and verification</span></h2>
+      <p class="measure lead-sm">Before hand-off, the skill directs the AI to check its work in a fixed order, and a later group never excuses a failure in an earlier one:</p>
+      <ol class="courses">
+        <li><span class="n">1</span><span class="c-name">Foundation:</span> <span class="c-body">purpose, hierarchy, composition, affordance, workflow, accessibility, responsiveness, content and engineering.</span></li>
+        <li><span class="n">2</span><span class="c-name">Identity:</span> <span class="c-body">design system fidelity and distinctiveness.</span></li>
+        <li><span class="n">3</span><span class="c-name">Polish:</span> <span class="c-body">craft.</span></li>
+      </ol>
+      <p class="measure">Where tools allow, it renders the real interface at the widths and themes that matter and checks functional behavior, interaction and accessibility, such as keyboard use, focus and every relevant state, not only the visuals. Each check is reported as Pass, Needs work or Not verified, with evidence; the AI is instructed never to claim verification it did not perform, and not to treat code that compiles as finished.</p>
+    </div>
+  </section>
+
+  <!-- 9. Examples: where the story lands -->
+  <section id="examples" class="sec sec-examples ground" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title" class="h2"><span>Examples</span></h2>
+      <p class="measure lead-sm">Each example was built by the skill from its own brief, on a fictional brand. Each one publishes the brief it was built from and the plan the skill produced.</p>
+      <ul class="ex-list">
+        <li><a href="../../examples/operations/"><span class="ex-name">Operations</span><span class="ex-desc">A control-room console for a regional power grid, where restraint serves operators under pressure.</span></a></li>
+        <li><a href="../../examples/editorial/"><span class="ex-name">Editorial</span><span class="ex-desc">A reading page for a long public-domain essay.</span></a></li>
+        <li><a href="../../examples/launch/"><span class="ex-name">Launch</span><span class="ex-desc">A launch page for premium wireless headphones, built around supplied photos.</span></a></li>
+        <li><a href="../../examples/exhibition/"><span class="ex-name">Exhibition</span><span class="ex-desc">An online exhibition on the history of mapmaking, using public-domain maps.</span></a></li>
+        <li><a href="../../examples/booking/"><span class="ex-name">Booking</span><span class="ex-desc">A booking flow for a small bike repair shop.</span></a></li>
+        <li><a href="../../examples/platform/"><span class="ex-name">Platform</span><span class="ex-desc">A homepage that explains how a data platform&rsquo;s parts connect, through interactive visuals.</span></a></li>
+      </ul>
+      <a class="compare" href="../../comparisons/booking/">
+        <span class="compare-name">With and without the skill</span>
+        <span class="compare-desc">The booking brief built twice, once with no skill and once with the skill.</span>
+      </a>
+      <p class="ex-all">All examples: <a class="btn btn-primary" href="../../examples/">Open the examples index <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  <!-- 10. Installation -->
+  <section id="installation" class="sec sec-install" aria-labelledby="installation-title">
+    <div class="wrap">
+      <h2 id="installation-title" class="h2"><span>Installation</span></h2>
+      <p class="measure lead-sm">There are two integration methods, and they are not equivalent. Main always holds the latest benchmarked version.</p>
+      <ul class="methods">
+        <li><strong>The full skill</strong> (recommended): the complete process, plus reference files loaded on demand for composition, typography, motion and interaction, art direction and assets, craft, system fidelity, common defaults and the quality gate.</li>
+        <li><strong>The condensed instructions:</strong> one file to paste into any tool&rsquo;s standing instructions. It is a condensed alternative that has not been benchmarked and may be less effective, because it lacks the reference files.</li>
+      </ul>
+
+      <div class="install-grid">
+        <div class="install-block">
+          <h3 id="cli-title">Full skill with the skills CLI</h3>
+          <div class="cmd">
+            <pre tabindex="0" aria-labelledby="cli-title"><code id="cmd-cli" class="language-bash">npx skills add https://github.com/djohnsonkc/inspired-design-skill</code></pre>
+            <button type="button" class="copy" data-copy="cmd-cli" hidden>Copy<span class="sr-only"> the skills CLI command</span></button>
+            <p class="copy-msg" role="status"></p>
+          </div>
+          <p>The CLI asks which agents to install it for.</p>
+        </div>
+
+        <div class="install-block">
+          <h3>Full skill, manual copy</h3>
+          <p>Copy it into your agent&rsquo;s skills folder. These examples use Claude Code&rsquo;s location; check your platform&rsquo;s documentation for its own.</p>
+          <h4 id="mac-title">macOS and Linux:</h4>
+          <div class="cmd">
+            <pre tabindex="0" aria-labelledby="mac-title"><code id="cmd-mac" class="language-bash">git clone https://github.com/djohnsonkc/inspired-design-skill
+mkdir -p ~/.claude/skills
+cp -r inspired-design-skill/skills/inspired-design ~/.claude/skills/</code></pre>
+            <button type="button" class="copy" data-copy="cmd-mac" hidden>Copy<span class="sr-only"> the macOS and Linux commands</span></button>
+            <p class="copy-msg" role="status"></p>
+          </div>
+          <h4 id="win-title">Windows (PowerShell):</h4>
+          <div class="cmd">
+            <pre tabindex="0" aria-labelledby="win-title"><code id="cmd-win" class="language-powershell">git clone https://github.com/djohnsonkc/inspired-design-skill
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse inspired-design-skill\skills\inspired-design "$HOME\.claude\skills\"</code></pre>
+            <button type="button" class="copy" data-copy="cmd-win" hidden>Copy<span class="sr-only"> the Windows PowerShell commands</span></button>
+            <p class="copy-msg" role="status"></p>
+          </div>
+          <p>For AI apps that accept skill uploads, a release zip is planned but not yet published.</p>
+        </div>
+
+        <div class="install-block">
+          <h3>Condensed instructions</h3>
+          <p>Paste everything below the line in <a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/docs/DESIGN-INSTRUCTIONS.md">DESIGN-INSTRUCTIONS.md</a> into project or custom assistant instructions, a repository-level agent instructions file, or the start of a conversation.</p>
+        </div>
+
+        <div class="install-block">
+          <h3 id="use-title">Using it</h3>
+          <p>Ask for interface work and name the skill:</p>
+          <div class="cmd">
+            <pre tabindex="0" aria-labelledby="use-title" class="wrap-pre"><code id="cmd-use">Use the inspired-design skill. Build a booking page for first-time clinic patients so they can pick a time without calling.</code></pre>
+            <button type="button" class="copy" data-copy="cmd-use" hidden>Copy<span class="sr-only"> the example request</span></button>
+            <p class="copy-msg" role="status"></p>
+          </div>
+          <p>For better results, fill in <a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/skills/inspired-design/templates/DESIGN-BRIEF.md">the design brief template</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Compatibility -->
+  <section id="compatibility" class="sec sec-compat" aria-labelledby="compatibility-title">
+    <div class="wrap">
+      <h2 id="compatibility-title" class="h2"><span>Compatibility</span></h2>
+      <div class="table-wrap">
+        <table class="compat">
+          <thead><tr><th scope="col">Platform</th><th scope="col">Method</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>Full skill</td><td><span class="st st-verified">Verified</span></td></tr>
+            <tr><th scope="row">Claude apps with skill upload</th><td>Full skill</td><td><span class="st st-none">Not tested</span></td></tr>
+            <tr><th scope="row">OpenAI Codex</th><td>Full skill (skills CLI) or condensed instructions</td><td><span class="st st-exp">Experimental</span></td></tr>
+            <tr><th scope="row">ChatGPT</th><td>Condensed instructions</td><td><span class="st st-none">Not tested</span></td></tr>
+            <tr><th scope="row">Cursor</th><td>Full skill (skills CLI) or condensed instructions</td><td><span class="st st-exp">Experimental</span></td></tr>
+            <tr><th scope="row">GitHub Copilot</th><td>Full skill (skills CLI) or condensed instructions</td><td><span class="st st-exp">Experimental</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="legend">
+        <div><dt><span class="st st-verified">Verified:</span></dt><dd>installation and representative behavior tested.</dd></div>
+        <div><dt><span class="st st-exp">Experimental:</span></dt><dd>an integration method exists but is not sufficiently validated.</dd></div>
+        <div><dt><span class="st st-none">Not tested:</span></dt><dd>no testing yet.</dd></div>
+      </dl>
+      <p class="measure note">A status changes only with evidence from the skill project&rsquo;s own testing.</p>
+    </div>
+  </section>
+
+  <!-- 12. About these themes -->
+  <section id="about-these-themes" class="sec sec-about" aria-labelledby="about-these-themes-title">
+    <div class="wrap">
+      <h2 id="about-these-themes-title" class="h2"><span>About these themes</span></h2>
+      <p class="measure">This page comes in five themes: Editorial, Systems, Studio, Launch and Exhibit. Each theme is the same content, built by the skill from a different brief written for a different audience. One methodology, no house style.</p>
+      <ul class="themes-list">
+        <li><strong>Editorial:</strong> for design leads.</li>
+        <li><strong>Systems:</strong> for engineers.</li>
+        <li><strong>Studio:</strong> for founders and product teams.</li>
+        <li><strong>Launch:</strong> for a first impression.</li>
+        <li><strong>Exhibit:</strong> for the curious.</li>
+      </ul>
+      <p class="measure note">The briefs are published in the showcase repository under <code>briefs/themes/</code>.</p>
+    </div>
+  </section>
+
+  <!-- 13. Credits -->
+  <section id="credits" class="sec sec-credits ground" aria-labelledby="credits-title">
+    <div class="wrap">
+      <h2 id="credits-title" class="h2"><span>Credits and links</span></h2>
+      <div class="credits-grid">
+        <div>
+          <p>Created by Dywayne Johnson (Inspired Effect, LLC) in collaboration with Claude (Anthropic) and ChatGPT (OpenAI). It draws on established UX principles and public design resources listed in <a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/docs/SOURCES.md">SOURCES.md</a>, used as references for learning, not templates to reproduce.</p>
+          <p>The skill is open source under the <a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/LICENSE">MIT License</a>.</p>
+        </div>
+        <div>
+          <h3 class="links-title">Links</h3>
+          <ul class="links">
+            <li><a href="https://github.com/djohnsonkc/inspired-design-skill">The skill repository</a></li>
+            <li><a href="https://github.com/djohnsonkc/inspired-design-showcase">This showcase&rsquo;s repository</a></li>
+            <li><a href="../../examples/">Examples index</a></li>
+            <li><a href="../../comparisons/booking/">With and without the skill</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="baseline" aria-hidden="true"><span>&plusmn;0</span></p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a repair drop-off | Halfwheel Bike Repair</title>
+<meta name="description" content="Book a drop-off repair at Halfwheel Bike Repair, 412 Linden Street. See prices and turnaround, pick a time, and we call when it is ready.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/halfwheel.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#flow-start">Skip to booking</a>
+
+<header class="shop">
+  <div class="wrap shop-in">
+    <p class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 22" width="40" height="22" aria-hidden="true" focusable="false">
+        <path d="M2 21a18 18 0 0 1 36 0" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M20 21V5M20 21 8.7 9.7M20 21 31.3 9.7M20 21H5M20 21h15" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="20" cy="21" r="3" fill="currentColor"/>
+      </svg>
+      <span>Halfwheel Bike Repair</span>
+    </p>
+    <p class="shop-info">
+      <span>412 Linden Street</span>
+      <span id="hours">Open Tuesday to Saturday, 8:00 to 18:00</span>
+    </p>
+  </div>
+</header>
+
+<main id="main" class="wrap layout">
+  <div class="intro">
+    <h1 id="flow-start" tabindex="-1">Book a repair drop-off</h1>
+    <p class="lede" id="lede">Pick what the bike needs and when you can bring it in. No need to call. We call you when it is ready.</p>
+    <nav aria-label="Booking steps">
+      <ol class="steps" id="steps">
+        <li data-for="service"><span class="n" aria-hidden="true">1</span><span class="s-label">Service</span><span class="vh s-state"></span></li>
+        <li data-for="time"><span class="n" aria-hidden="true">2</span><span class="s-label">Drop-off time</span><span class="vh s-state"></span></li>
+        <li data-for="details"><span class="n" aria-hidden="true">3</span><span class="s-label">Your details</span><span class="vh s-state"></span></li>
+        <li data-for="review"><span class="n" aria-hidden="true">4</span><span class="s-label">Review</span><span class="vh s-state"></span></li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="tag-col" id="tag-col" aria-labelledby="tag-title">
+    <div class="tag-hang">
+      <svg class="string" viewBox="0 0 120 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M60 0 C 58 22, 40 34, 52 52 C 56 58, 60 60, 60 64" fill="none" stroke="#6b5a35" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="tag" id="tag">
+        <div class="tag-hole" aria-hidden="true"></div>
+        <div class="tag-head">
+          <h2 id="tag-title" class="tag-title">Repair tag</h2>
+          <p class="tag-no">No. <span id="tag-ref" class="tag-ref">&nbsp;</span></p>
+        </div>
+        <dl class="tag-lines" id="tag-lines">
+          <div class="tl" data-line="service">
+            <dt>Service</dt>
+            <dd><span class="tv" data-empty="Not chosen yet"></span><button type="button" class="tag-change" data-goto="service" hidden>Change<span class="vh"> service</span></button></dd>
+          </div>
+          <div class="tl" data-line="price">
+            <dt>Price</dt>
+            <dd><span class="tv" data-empty="Not chosen yet"></span></dd>
+          </div>
+          <div class="tl" data-line="dropoff">
+            <dt>Drop-off</dt>
+            <dd><span class="tv" data-empty="Not chosen yet"></span><button type="button" class="tag-change" data-goto="time" hidden>Change<span class="vh"> drop-off time</span></button></dd>
+          </div>
+          <div class="tl" data-line="ready">
+            <dt>Usually ready</dt>
+            <dd><span class="tv" data-empty="Not chosen yet"></span></dd>
+          </div>
+          <div class="tl" data-line="name">
+            <dt>Name</dt>
+            <dd><span class="tv" data-empty="Not given yet"></span><button type="button" class="tag-change" data-goto="details" data-field="f-name" hidden>Change<span class="vh"> name</span></button></dd>
+          </div>
+          <div class="tl" data-line="phone">
+            <dt>Call on</dt>
+            <dd><span class="tv" data-empty="Not given yet"></span><button type="button" class="tag-change" data-goto="details" data-field="f-phone" hidden>Change<span class="vh"> phone number</span></button></dd>
+          </div>
+          <div class="tl" data-line="bike">
+            <dt>Bike</dt>
+            <dd><span class="tv" data-empty="Not given yet"></span><button type="button" class="tag-change" data-goto="details" data-field="bike" hidden>Change<span class="vh"> bike type</span></button></dd>
+          </div>
+          <div class="tl tl-note" data-line="note">
+            <dt>Note</dt>
+            <dd><span class="tv" data-empty="None"></span><button type="button" class="tag-change" data-goto="details" data-field="f-note" hidden>Change<span class="vh"> note</span></button></dd>
+          </div>
+        </dl>
+        <div class="stamp" id="stamp" aria-hidden="true" hidden>
+          <span class="stamp-word">Booked</span>
+          <span class="stamp-ref" id="stamp-ref"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flow">
+    <div class="vh" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <p class="noscript">This booking page needs JavaScript turned on. You can also book in person at 412 Linden Street, Tuesday to Saturday, 8:00 to 18:00.</p>
+    </noscript>
+
+    <form id="booking" novalidate>
+
+      <!-- Step 1: service -->
+      <section class="step" id="step-service" data-step="service" aria-labelledby="h-service" hidden>
+        <h2 class="step-h" id="h-service" tabindex="-1">What does the bike need?</h2>
+        <p class="step-sub">Prices and usual turnaround. Pick the closest one; if you are not sure, we will look at it when you drop it off.</p>
+
+        <p class="err-msg" id="err-service" hidden><svg class="i-err" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5v6M10 13.6v1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Pick a service, or choose Not sure.</span></p>
+
+        <fieldset class="services" id="services" aria-describedby="err-service">
+          <legend class="vh">Service</legend>
+
+          <label class="svc">
+            <input type="radio" name="service" value="flat">
+            <span class="svc-dot" aria-hidden="true"></span>
+            <span class="svc-main"><span class="svc-name">Flat tire repair</span></span>
+            <span class="svc-meta"><span class="svc-price">$15</span><span class="svc-turn">Same day</span></span>
+          </label>
+
+          <label class="svc">
+            <input type="radio" name="service" value="brakes">
+            <span class="svc-dot" aria-hidden="true"></span>
+            <span class="svc-main"><span class="svc-name">Brake adjustment</span></span>
+            <span class="svc-meta"><span class="svc-price">$25</span><span class="svc-turn">Same day</span></span>
+          </label>
+
+          <label class="svc">
+            <input type="radio" name="service" value="tuneup">
+            <span class="svc-dot" aria-hidden="true"></span>
+            <span class="svc-main"><span class="svc-name">Basic tune-up</span><span class="svc-desc">Gears, brakes, tire pressure and a safety check.</span></span>
+            <span class="svc-meta"><span class="svc-price">$75</span><span class="svc-turn">1 day</span></span>
+          </label>
+
+          <label class="svc">
+            <input type="radio" name="service" value="drivetrain">
+            <span class="svc-dot" aria-hidden="true"></span>
+            <span class="svc-main"><span class="svc-name">Drivetrain clean</span><span class="svc-desc">Chain, cassette and chainrings.</span></span>
+            <span class="svc-meta"><span class="svc-price">$60</span><span class="svc-turn">1 day</span></span>
+          </label>
+
+          <label class="svc">
+            <input type="radio" name="service" value="overhaul">
+            <span class="svc-dot" aria-hidden="true"></span>
+            <span class="svc-main"><span class="svc-name">Full overhaul</span><span class="svc-desc">Everything stripped, cleaned and rebuilt.</span></span>
+            <span class="svc-meta"><span class="svc-price">$225</span><span class="svc-turn">3 days</span></span>
+          </label>
+
+          <label class="svc">
+            <input type="radio" name="service" value="ebike">
+            <span class="svc-dot" aria-hidden="true"></span>
+            <span class="svc-main"><span class="svc-name">E-bike diagnostic</span><span class="svc-desc">Bring your charger.</span></span>
+            <span class="svc-meta"><span class="svc-price">$50</span><span class="svc-turn">1 day</span></span>
+          </label>
+
+          <label class="svc svc-unsure">
+            <input type="radio" name="service" value="unsure" aria-controls="unsure-box">
+            <span class="svc-dot" aria-hidden="true"></span>
+            <span class="svc-main"><span class="svc-name">Not sure</span><span class="svc-desc">Describe the problem and we will check it at drop-off. Inspection is free.</span></span>
+            <span class="svc-meta"><span class="svc-price">Free</span><span class="svc-turn">inspection</span></span>
+          </label>
+
+          <div class="unsure-box" id="unsure-box" hidden>
+            <label class="f-label" for="f-problem">What is the bike doing? <span class="opt">Optional</span></label>
+            <p class="f-hint" id="hint-problem">A few words help. For example: a clicking noise when I pedal hard.</p>
+            <textarea id="f-problem" name="problem" rows="3" aria-describedby="hint-problem"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-next="time">Continue to drop-off time</button>
+        </div>
+      </section>
+
+      <!-- Step 2: time -->
+      <section class="step" id="step-time" data-step="time" aria-labelledby="h-time" hidden>
+        <h2 class="step-h" id="h-time" tabindex="-1">When can you drop it off?</h2>
+        <p class="step-sub">Drop-off is 8:00 to 11:00 in 30 minute slots, up to 3 bikes in each.</p>
+
+        <p class="err-msg err-banner" id="err-filled" tabindex="-1" hidden><svg class="i-err" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5v6M10 13.6v1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>That slot just filled. Pick another time.</span></p>
+
+        <fieldset class="days" id="days">
+          <legend class="f-legend">Day</legend>
+          <div class="day-grid" id="day-grid"></div>
+        </fieldset>
+
+        <fieldset class="slots" id="slots" aria-describedby="err-slot">
+          <legend class="f-legend" id="slots-legend">Time</legend>
+          <p class="err-msg" id="err-slot" hidden><svg class="i-err" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5v6M10 13.6v1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Pick a drop-off time.</span></p>
+          <div class="slot-grid" id="slot-grid"></div>
+          <div class="day-full" id="day-full" hidden>
+            <p class="day-full-msg" id="day-full-msg"></p>
+            <button type="button" class="btn btn-secondary" id="next-open-day"></button>
+          </div>
+        </fieldset>
+
+        <p class="ready-note" id="ready-note" hidden></p>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-next="details">Continue to your details</button>
+          <button type="button" class="btn btn-quiet" data-back="service">Back</button>
+        </div>
+      </section>
+
+      <!-- Step 3: details -->
+      <section class="step" id="step-details" data-step="details" aria-labelledby="h-details" hidden>
+        <h2 class="step-h" id="h-details" tabindex="-1">How do we reach you?</h2>
+        <p class="step-sub">We call this number when the bike is ready.</p>
+
+        <div class="field">
+          <label class="f-label" for="f-name">Name</label>
+          <p class="err-msg" id="err-name" hidden><svg class="i-err" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5v6M10 13.6v1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Enter your name so we know whose bike it is.</span></p>
+          <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" required aria-describedby="err-name">
+        </div>
+
+        <div class="field">
+          <label class="f-label" for="f-phone">Phone</label>
+          <p class="err-msg" id="err-phone" hidden><svg class="i-err" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5v6M10 13.6v1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Enter a phone number so we can call you when it is ready.</span></p>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="err-phone" class="f-short">
+        </div>
+
+        <div class="field">
+          <label class="f-label" for="f-email">Email <span class="opt">Optional</span></label>
+          <p class="err-msg" id="err-email" hidden><svg class="i-err" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5v6M10 13.6v1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Check the email address, or leave it blank. It is optional.</span></p>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" aria-describedby="err-email">
+        </div>
+
+        <fieldset class="field bikes" id="bike">
+          <legend class="f-label">Bike type <span class="opt">Optional</span></legend>
+          <div class="bike-grid">
+            <label class="chip"><input type="radio" name="bike" value="Road"><span>Road</span></label>
+            <label class="chip"><input type="radio" name="bike" value="Mountain"><span>Mountain</span></label>
+            <label class="chip"><input type="radio" name="bike" value="Hybrid"><span>Hybrid</span></label>
+            <label class="chip"><input type="radio" name="bike" value="E-bike"><span>E-bike</span></label>
+            <label class="chip"><input type="radio" name="bike" value="Kids"><span>Kids</span></label>
+            <label class="chip"><input type="radio" name="bike" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="f-label" for="f-note">Anything we should know? <span class="opt">Optional</span></label>
+          <textarea id="f-note" name="note" rows="3"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-next="review">Continue to review</button>
+          <button type="button" class="btn btn-quiet" data-back="time">Back</button>
+        </div>
+      </section>
+
+      <!-- Step 4: review -->
+      <section class="step" id="step-review" data-step="review" aria-labelledby="h-review" hidden>
+        <h2 class="step-h" id="h-review" tabindex="-1">Check your tag, then book</h2>
+        <p class="step-sub" id="review-sub">This is what we will write on the tag for your bike. Use Change on any line to fix it.</p>
+
+        <ul class="expect" id="expect"></ul>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="confirm">Book drop-off</button>
+          <button type="button" class="btn btn-quiet" data-back="details">Back</button>
+        </div>
+
+        <div class="restart">
+          <button type="button" class="btn-link" id="restart" aria-expanded="false" aria-controls="restart-confirm">Start over</button>
+          <div class="restart-confirm" id="restart-confirm" hidden>
+            <p id="restart-q">Clear every choice and start again?</p>
+            <div class="restart-actions">
+              <button type="button" class="btn btn-secondary" id="restart-yes">Clear and start over</button>
+              <button type="button" class="btn btn-quiet" id="restart-no">Keep my booking</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Done -->
+      <section class="step" id="step-done" data-step="done" aria-labelledby="h-done" hidden>
+        <h2 class="step-h" id="h-done" tabindex="-1">You are booked.</h2>
+        <p class="done-msg" id="done-msg"></p>
+        <ul class="expect" id="expect-done"></ul>
+        <p class="proto-inline">Prototype: no booking was sent and nobody will call.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="another">Book another bike</button>
+        </div>
+      </section>
+    </form>
+  </div>
+</main>
+
+<footer class="proto">
+  <div class="wrap proto-in">
+    <p><strong>This is a prototype.</strong> Nothing is sent, no one is called, and the open times are sample data.</p>
+    <label class="proto-switch">
+      <input type="checkbox" id="sim-filled">
+      <span>Let my chosen slot fill up while I book, to see what happens then.</span>
+    </label>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a repair at Halfwheel Bike Repair</title>
+<meta name="description" content="Book a drop-off repair at Halfwheel Bike Repair, 412 Linden Street. Prices and turnaround up front, no phone call needed.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to booking</a>
+
+<header class="shop">
+  <div class="wrap shop__in">
+    <p class="shop__name">Halfwheel <span>Bike Repair</span></p>
+    <p class="shop__meta">412 Linden Street. Open Tuesday to Saturday, 8:00 to 18:00.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <form id="booking" class="layout" novalidate>
+    <div class="flow">
+      <div class="intro" id="intro">
+        <h1>Book a drop-off repair</h1>
+        <p class="lede">No need to call. Tell us what the bike needs and when you can bring it in. Drop-off only; we call when it is ready.</p>
+      </div>
+
+      <nav class="steps" id="steps" aria-label="Booking steps">
+        <ol>
+          <li><button type="button" data-goto="service"><span class="steps__n" aria-hidden="true">1</span> Service</button></li>
+          <li><button type="button" data-goto="time"><span class="steps__n" aria-hidden="true">2</span> Drop-off</button></li>
+          <li><button type="button" data-goto="details"><span class="steps__n" aria-hidden="true">3</span> Your details</button></li>
+          <li><button type="button" data-goto="review"><span class="steps__n" aria-hidden="true">4</span> Check and book</button></li>
+        </ol>
+      </nav>
+
+      <!-- Step 1: service -->
+      <section class="step" id="step-service" data-step="service">
+        <fieldset class="group" id="fs-service" aria-describedby="hint-service">
+          <legend><h2 class="q" tabindex="-1">What does the bike need?</h2></legend>
+          <p class="hint" id="hint-service">Prices and usual turnaround. Do not know what is wrong? Pick Not sure.</p>
+          <p class="err" id="err-service" hidden></p>
+          <div class="opts" id="service-list"></div>
+          <div class="problem" id="problem-wrap" hidden>
+            <label for="problem">What is going on with it? <span class="opt-tag">optional</span></label>
+            <p class="hint" id="hint-problem">For example: it clicks when I pedal, or the back wheel rubs.</p>
+            <textarea id="problem" name="problem" rows="3" aria-describedby="hint-problem"></textarea>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Step 2: drop-off time -->
+      <section class="step" id="step-time" data-step="time" hidden>
+        <h2 class="q" tabindex="-1" id="q-time">When can you drop it off?</h2>
+        <p class="hint">Drop-off slots run every 30 minutes, 8:00 to 11:00. We take up to 3 bikes per slot.</p>
+        <div class="alert" id="slot-alert" role="alert"></div>
+        <fieldset class="group">
+          <legend class="sublegend">Day</legend>
+          <div class="days" id="day-list"></div>
+        </fieldset>
+        <fieldset class="group" id="fs-slot" aria-describedby="err-slot">
+          <legend class="sublegend" id="slot-legend">Time</legend>
+          <p class="err" id="err-slot" hidden></p>
+          <div class="slots" id="slot-list"></div>
+          <div class="empty" id="day-empty" hidden>
+            <p class="empty__t" id="day-empty-t"></p>
+            <p id="day-empty-next"></p>
+            <button type="button" class="btn btn--ghost" id="day-empty-go"></button>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- Step 3: details -->
+      <section class="step" id="step-details" data-step="details" hidden>
+        <h2 class="q" tabindex="-1">Who should we call?</h2>
+        <p class="hint">We call this number when the bike is ready.</p>
+        <div class="remembered" id="remembered" hidden>
+          <p>Filled in from last time on this phone.</p>
+          <button type="button" class="link" id="forget">Forget my details</button>
+        </div>
+        <div class="field">
+          <label for="name">Name</label>
+          <p class="err" id="err-name" hidden></p>
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="err-name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <p class="err" id="err-phone" hidden></p>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="err-phone" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="opt-tag">optional</span></label>
+          <p class="err" id="err-email" hidden></p>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email">
+        </div>
+        <fieldset class="group field" id="fs-bike" aria-describedby="err-bike">
+          <legend class="label">Bike type</legend>
+          <p class="err" id="err-bike" hidden></p>
+          <div class="chips" id="bike-list"></div>
+        </fieldset>
+        <div class="field">
+          <label for="note">Anything else we should know? <span class="opt-tag">optional</span></label>
+          <textarea id="note" name="note" rows="3"></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="remember" name="remember">
+          <span>Remember my name, phone and bike on this phone</span>
+        </label>
+      </section>
+
+      <!-- Step 4: review -->
+      <section class="step" id="step-review" data-step="review" hidden>
+        <h2 class="q" tabindex="-1">Here is your tag. All correct?</h2>
+        <p class="hint">Change anything on the tag before you book. Nothing is booked until you confirm.</p>
+        <ul class="expect" id="expect"></ul>
+      </section>
+
+      <!-- Done -->
+      <section class="step done" id="step-done" data-step="done" hidden>
+        <h2 class="q" tabindex="-1" id="done-h">You are booked.</h2>
+        <p class="done__line" id="done-line"></p>
+        <ul class="expect" id="done-expect"></ul>
+        <p class="proto-note">Prototype: nothing was booked or sent.</p>
+        <button type="button" class="btn btn--ghost" id="again">Book another bike</button>
+      </section>
+    </div>
+
+    <!-- The repair tag: running summary, review and claim stub -->
+    <aside class="tagcol" id="tagcol" aria-labelledby="tag-title">
+      <div class="tag" id="tag">
+        <div class="tag__body">
+          <span class="tag__hole" aria-hidden="true"></span>
+          <h2 class="tag__head" id="tag-title"><span class="tag__shop">Halfwheel</span> Repair tag</h2>
+          <dl class="tag__rows">
+            <div class="tag__row" data-row="service">
+              <dt>Service</dt>
+              <dd><span class="v" id="t-service"></span><button type="button" class="change" data-goto="service">Change<span class="sr"> service</span></button></dd>
+            </div>
+            <div class="tag__row" data-row="cost">
+              <dt>Cost</dt>
+              <dd><span class="v" id="t-cost"></span></dd>
+            </div>
+            <div class="tag__row" data-row="time">
+              <dt>Drop-off</dt>
+              <dd><span class="v" id="t-time"></span><button type="button" class="change" data-goto="time">Change<span class="sr"> drop-off time</span></button></dd>
+            </div>
+            <div class="tag__row" data-row="name">
+              <dt>Name</dt>
+              <dd><span class="v" id="t-name"></span><button type="button" class="change" data-goto="details">Change<span class="sr"> your details</span></button></dd>
+            </div>
+            <div class="tag__row" data-row="phone">
+              <dt>Call</dt>
+              <dd><span class="v" id="t-phone"></span></dd>
+            </div>
+            <div class="tag__row" data-row="bike">
+              <dt>Bike</dt>
+              <dd><span class="v" id="t-bike"></span></dd>
+            </div>
+            <div class="tag__row tag__row--note" data-row="note" hidden>
+              <dt>Notes</dt>
+              <dd><span class="v" id="t-note"></span></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="tag__stub" id="stub">
+          <p class="tag__stubhead">Claim stub</p>
+          <p class="tag__ref"><span class="sr">Reference </span><span id="t-ref">HW-<span class="blank" aria-hidden="true"></span><span class="sr">given when you book</span></span></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="bar" id="bar">
+      <p class="bar__sum" id="bar-sum" aria-hidden="true"></p>
+      <div class="bar__btns">
+        <button type="button" class="btn btn--ghost" id="back">Back</button>
+        <button type="submit" class="btn btn--primary" id="next">Next: pick a time</button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p><strong>This is a clickable prototype.</strong> Nothing is booked, sent or charged, and no one will call.</p>
+    <label class="check check--small">
+      <input type="checkbox" id="sim-fill">
+      <span>Try it: make my drop-off slot fill up just before I confirm</span>
+    </label>
+  </div>
+</footer>
+
+<div class="sr" aria-live="polite" id="announce"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
