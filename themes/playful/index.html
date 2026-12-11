@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspired Design: Playful</title>
+<meta name="description" content="Grounded in UX. Elevated by design intelligence.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="assets/playful.css">
+<link rel="stylesheet" href="../../switcher/switcher.css">
+<script src="assets/playful.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#try-it">Skip to Write a brief</a>
+
+<main id="main">
+
+<header id="opening" class="opening">
+  <div class="opening-text">
+    <h1 class="title"><span class="stamp-word">Inspired</span> <span class="stamp-word">Design</span></h1>
+    <p class="tagline">Grounded in UX. Elevated by design intelligence.</p>
+    <p class="line">Same words. Different designer.</p>
+    <p><a class="btn btn-primary" href="#try-it">Write a brief</a></p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 420 360" width="420" height="360" aria-hidden="true" focusable="false">
+    <!-- slip of paper -->
+    <g transform="rotate(-4 210 220)">
+      <rect x="70" y="120" width="290" height="210" rx="6" fill="#fffdf7" stroke="#55607f" stroke-width="2"/>
+      <rect x="96" y="150" width="150" height="10" rx="5" fill="#c9d3e6"/>
+      <rect x="96" y="176" width="220" height="10" rx="5" fill="#c9d3e6"/>
+      <rect x="96" y="202" width="190" height="10" rx="5" fill="#c9d3e6"/>
+      <rect x="96" y="228" width="120" height="10" rx="5" fill="#c9d3e6"/>
+      <!-- three inked marks -->
+      <g class="ink ink-1"><rect x="96" y="262" width="74" height="40" rx="8" fill="none" stroke="#2348b8" stroke-width="5"/><rect x="110" y="278" width="46" height="8" rx="4" fill="#2348b8"/></g>
+      <g class="ink ink-2"><circle cx="218" cy="282" r="22" fill="none" stroke="#7a2a78" stroke-width="5"/><circle cx="218" cy="282" r="9" fill="#7a2a78"/></g>
+      <g class="ink ink-3"><path d="M282 262 l14 12 l18 -4 l-4 18 l12 14 l-18 2 l-8 16 l-10 -14 l-18 -2 l10 -14 z" fill="#f3b52f" stroke="#1c2452" stroke-width="2"/></g>
+    </g>
+    <!-- rubber stamp -->
+    <g class="hero-stamp">
+      <ellipse cx="300" cy="104" rx="70" ry="12" fill="#1c2452" opacity=".18"/>
+      <rect x="262" y="14" width="76" height="34" rx="17" fill="#7a2a78"/>
+      <rect x="288" y="44" width="24" height="34" fill="#5b1f5a"/>
+      <rect x="244" y="76" width="112" height="22" rx="4" fill="#1c2452"/>
+      <rect x="252" y="96" width="96" height="8" rx="2" fill="#7a2a78"/>
+    </g>
+  </svg>
+</header>
+
+<section id="try-it" class="try" aria-labelledby="try-h">
+  <h2 id="try-h" class="label-stamp">Write a brief</h2>
+  <p class="intro">Pick an audience, a feel and an ambition. The page writes a short brief in the skill's template that you can paste into your AI tool. Nothing leaves this page.</p>
+
+  <form class="composer" id="composer" novalidate>
+    <div class="choices">
+      <fieldset class="group ink-blue">
+        <legend>Who is it for?</legend>
+        <div class="stamps">
+          <label class="stamp"><input type="radio" name="audience" value="clinic"><span>First-time clinic patients</span></label>
+          <label class="stamp"><input type="radio" name="audience" value="essay"><span>Readers of a long essay</span></label>
+          <label class="stamp"><input type="radio" name="audience" value="warehouse"><span>Shift leads in a warehouse</span></label>
+          <label class="stamp"><input type="radio" name="audience" value="plants"><span>Neighbors swapping plants</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="group ink-plum">
+        <legend>How should it feel?</legend>
+        <div class="stamps">
+          <label class="stamp"><input type="radio" name="feel" value="Calm but not sleepy"><span>Calm but not sleepy</span></label>
+          <label class="stamp"><input type="radio" name="feel" value="Bold but not loud"><span>Bold but not loud</span></label>
+          <label class="stamp"><input type="radio" name="feel" value="Warm but not cute"><span>Warm but not cute</span></label>
+          <label class="stamp"><input type="radio" name="feel" value="Precise but not cold"><span>Precise but not cold</span></label>
+          <label class="stamp"><input type="radio" name="feel" value="Playful but not childish"><span>Playful but not childish</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="group ink-gold">
+        <legend>How far should it go?</legend>
+        <div class="stamps">
+          <label class="stamp stamp-amb"><input type="radio" name="ambition" value="Quiet"><span><b>Quiet</b> <small>Finish in states, typography and detail.</small></span></label>
+          <label class="stamp stamp-amb"><input type="radio" name="ambition" value="Balanced"><span><b>Balanced</b> <small>One signature moment people clearly notice.</small></span></label>
+          <label class="stamp stamp-amb"><input type="radio" name="ambition" value="Showpiece"><span><b>Showpiece</b> <small>The signature moment is the centerpiece.</small></span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="slip-wrap">
+      <div class="slip" id="slip" data-state="empty">
+        <h3 class="slip-label" id="brief-label">Your brief</h3>
+        <div class="slip-body" id="brief-out" aria-labelledby="brief-label">
+          <p class="slip-msg">Pick an audience, a feel and an ambition to write your brief.</p>
+        </div>
+        <div class="slip-actions">
+          <button type="button" class="btn btn-primary" id="copy-brief" disabled>Copy brief</button>
+          <button type="reset" class="btn btn-quiet" id="reset">Start over</button>
+        </div>
+        <p class="slip-error" id="copy-error" hidden>Could not copy. Select the brief and copy it yourself.</p>
+        <p class="vh" id="brief-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="more"><a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/skills/inspired-design/templates/DESIGN-BRIEF.md">For better results, fill in the full design brief template.</a></p>
+    </div>
+  </form>
+</section>
+
+<section id="this-theme" class="this-theme" aria-labelledby="theme-h">
+  <div class="card card-theme">
+    <h2 id="theme-h" class="label-stamp">This theme: Playful</h2>
+    <dl class="theme-facts">
+      <div><dt>The brief</dt><dd>The manifesto made warm and hands-on. Illustrated and interactive, it invites visitors to poke at the ideas, especially the brief composer, and leaves them smiling without making the skill look like a toy. Balanced ambition: one signature moment people clearly notice.</dd></div>
+    </dl>
+    <h3 class="sub">Where it sits on the dimensions</h3>
+    <ul class="dials">
+      <li style="--v:.85"><span class="dial" aria-hidden="true"></span><span><b>Visual richness</b> high, inked illustration and paper</span></li>
+      <li style="--v:.55"><span class="dial" aria-hidden="true"></span><span><b>Motion</b> medium, short stamp presses on use only</span></li>
+      <li style="--v:.3"><span class="dial" aria-hidden="true"></span><span><b>Dimensionality</b> light depth, paper shadows and overlaps</span></li>
+      <li style="--v:.85"><span class="dial" aria-hidden="true"></span><span><b>Expression</b> high, stamped type and tilted paper</span></li>
+      <li style="--v:.4"><span class="dial" aria-hidden="true"></span><span><b>Density</b> low to medium, roomy reading</span></li>
+      <li style="--v:.7"><span class="dial" aria-hidden="true"></span><span><b>Personality</b> warm, friendly, hands-on</span></li>
+      <li style="--v:.85"><span class="dial" aria-hidden="true"></span><span><b>Interaction</b> high, stamps to press and a slip to copy</span></li>
+    </ul>
+    <p class="theme-foot"><span class="amb-tag">Ambition: Balanced</span> Built by the inspired-design skill at commit 21b69f7.</p>
+  </div>
+</section>
+
+<section id="manifesto" class="manifesto" aria-labelledby="man-h">
+  <h2 id="man-h" class="label-stamp">What the skill believes</h2>
+  <ol class="principles">
+    <li class="card index-card"><h3>Teach design judgment, not design taste.</h3><p>Inspired Design aims for strong standards of quality and no recognizable house style. It is a design methodology for AI-assisted creation, not an aesthetic preset, and it is not tied to one AI provider.</p></li>
+    <li class="card index-card"><h3>Simplicity is never lesser, and complexity is never sophistication.</h3><p>Visual richness, motion, dimensionality, expression, information density, personality, interaction and ambition are independent dimensions. Neither end of any is better. The brief decides.</p></li>
+    <li class="card index-card"><h3>A minimalist design can be a Showpiece.</h3><p>Ambition is its own dimension. When a brief places motion at still, rich visual material such as expressive type, composition, depth or texture carries the signature moment instead. Restraint can be the centerpiece.</p></li>
+    <li class="card index-card"><h3>Ambition sets craft, not scope.</h3><p>Quiet, Balanced and Showpiece set how far craft and the signature moment go, never what gets built. The deliverable stays the one the brief names; anything beyond it is offered as a suggestion.</p></li>
+    <li class="card index-card"><h3>Generic is a default nobody questioned.</h3><p>Generic AI-looking design is not a color or a font but a choice that would have appeared whatever the product was. For every decision the skill asks: &ldquo;Would I have made this same choice for a different product?&rdquo; If yes, it is justified from the brief or changed.</p></li>
+    <li class="card index-card"><h3>Three disciplines, and none excuses a failure in another.</h3><p>UX foundations, design intelligence and thoughtful craftsmanship are all essential. Before hand-off the work is checked in a fixed order, foundation, then identity, then polish, and a strong result in a later group never excuses a failure in an earlier one.</p></li>
+    <li class="card index-card"><h3>Honest content only.</h3><p>Real content, or clearly labeled representative data. No invented metrics, testimonials, logos or claims. Each check is reported as Pass, Needs work or Not verified, with evidence, and the AI is instructed never to claim verification it did not perform.</p></li>
+  </ol>
+</section>
+
+<section id="how-it-works" class="how" aria-labelledby="how-h">
+  <h2 id="how-h" class="label-stamp">From brief to hand-off</h2>
+  <p class="intro">The process scales to the job: every step for a new product, page or flow; a short version for a component; scope preserved for a small fix; read-only for an audit.</p>
+  <ol class="steps">
+    <li><b>Context and mode.</b> Work from a brief. For a loose request, the AI drafts the brief, marks its guesses and confirms before large work.</li>
+    <li><b>Design authority.</b> Inspect the existing project and decide how much freedom the design system allows.</li>
+    <li><b>References.</b> Learn transferable principles from inspiration, never layouts, branding or copy. The AI is instructed to say when it could not see a reference.</li>
+    <li><b>Plan, then check.</b> Hierarchy, flows and states first. Then one organizing concept; for new work, three directions that differ in concept, chosen on fit to the brief. Then ambition, a signature moment and theme. Any choice that would suit any product is justified or changed.</li>
+    <li><b>Build.</b> Semantic structure, real content, every relevant state, accessible interaction, and existing behavior preserved.</li>
+    <li><b>Evaluate and hand off.</b> Render and inspect where tools allow, fix within scope, and report what was verified.</li>
+  </ol>
+  <div class="card ambition">
+    <table class="amb-table">
+      <caption>The three ambition levels, as the skill defines them</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col">What it means</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="lvl lvl-1">Quiet</span></th><td>Finish lives in states, typography and detail. The signature moment may be still.</td></tr>
+        <tr><th scope="row"><span class="lvl lvl-2">Balanced</span></th><td>One signature moment people clearly notice, plus designed transitions for the main state changes. The default.</td></tr>
+        <tr><th scope="row"><span class="lvl lvl-3">Showpiece</span></th><td>The signature moment is the centerpiece, where the brief supports it. Accessibility and reduced motion still apply.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="evidence" class="evidence" aria-labelledby="ev-h">
+  <h2 id="ev-h" class="label-stamp">How it was tested</h2>
+  <p class="intro">The skill was benchmarked in six rounds. Each round built the same briefs with different versions of the skill, and in later rounds with no skill at all, and the result decided the next change. Group A is always no skill. Decisions for rounds 1 to 5 are inferred from the commit that followed each round.</p>
+  <div class="card ledger">
+    <table class="rounds">
+      <thead><tr><th scope="col">Round</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-label="Round">1 <span class="date">(2026-12-09)</span></th><td data-label="Question">How does version 1 (<code>8b25813</code>) handle three briefs: essay, plant-swap and shipments?</td><td data-label="Result">Added UX foundation, ambition levels, consistency and SC 1.4.11 exceptions (H to K).</td></tr>
+        <tr><th scope="row" data-label="Round">2 <span class="date">(2026-12-09)</span></th><td data-label="Question">How does K (<code>f196f55</code>) handle five briefs, including quiet and showpiece variants?</td><td data-label="Result">Builds converged with version 1, so concept and divergence were added to the plan, with composition and typography references (L to N).</td></tr>
+        <tr><th scope="row" data-label="Round">3 <span class="date">(2026-12-09 to 10)</span></th><td data-label="Question">Do L (<code>af881b8</code>) and N (<code>faad789</code>) produce divergent concepts, across four divergence runs and five briefs?</td><td data-label="Result">O (<code>9e52248</code>) tightened ambition inference, scope, divergence sources and fallbacks.</td></tr>
+        <tr><th scope="row" data-label="Round">4 <span class="date">(2026-12-10)</span></th><td data-label="Question">How does O (<code>9e52248</code>) handle plant, bike, essay-quiet and shipments, and what changes without the typography reference?</td><td data-label="Result">After app-like plant builds, U (<code>8265a70</code>) added presentation scope: a marketing page demonstrates the product, not its flows.</td></tr>
+        <tr><th scope="row" data-label="Round">5 <span class="date">(2026-12-10)</span></th><td data-label="Question">How do no skill, O and U compare on landing, booking, tool, small-fix and component briefs?</td><td data-label="Result">U was kept as main and became round 6's baseline.</td></tr>
+        <tr><th scope="row" data-label="Round">6 <span class="date">(2026-12-10)</span></th><td data-label="Question">How do no skill, U (main) and candidate V compare on six briefs: launch-supplied, launch-none, studio, platform, exhibition and operations?</td><td data-label="Result">Candidate V was accepted and pushed as <code>342a6bb</code>, with W folded in.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Note:</b> The skill is experimental: being benchmarked and refined.</p>
+</section>
+
+<section id="eight-designers" class="eight" aria-labelledby="eight-h">
+  <h2 id="eight-h" class="label-stamp">Same words, eight designers</h2>
+  <p class="intro">Every theme on this site was built by the inspired-design skill from its own brief and this same content. Each is an illustration of one skill version on one brief, not a template.</p>
+  <ul class="designers">
+    <li><a href="../../"><b>Cinematic</b> <span>The manifesto unfolds as a scroll-driven story. Showpiece.</span></a></li>
+    <li><a href="../swiss/"><b>Swiss</b> <span>A strict grid and precise typography. Balanced.</span></a></li>
+    <li><a href="../brutalist/"><b>Brutalist</b> <span>Raw, loud and deliberately unpolished, but fully usable. Balanced.</span></a></li>
+    <li><a href="../editorial/"><b>Editorial</b> <span>Quiet, book-like, still and literate. Quiet.</span></a></li>
+    <li><a href="../maximalist/"><b>Maximalist</b> <span>Layered, rich and dense. Showpiece.</span></a></li>
+    <li><a href="../retro/"><b>Retro</b> <span>A print-era technical manual. Balanced.</span></a></li>
+    <li><a href="../luxury/"><b>Luxury</b> <span>Minimal restraint as the showpiece. Showpiece.</span></a></li>
+    <li class="is-here"><a href="./" aria-current="page"><b>Playful</b> <span class="here">Current</span> <span>Warm, illustrated and interactive. Balanced.</span></a></li>
+  </ul>
+</section>
+
+<section id="install" class="install" aria-labelledby="inst-h">
+  <h2 id="inst-h" class="label-stamp">Install</h2>
+  <p class="intro">Two routes. They are not equivalent.</p>
+  <div class="routes">
+    <article class="card route route-main" aria-labelledby="r1-h">
+      <h3 id="r1-h">The full skill <span class="rec">recommended</span></h3>
+      <p>With the skills CLI:</p>
+      <div class="code-row">
+        <pre class="code" id="cmd-install"><code>npx skills add https://github.com/djohnsonkc/inspired-design-skill</code></pre>
+        <button type="button" class="btn btn-small" data-copy="cmd-install">Copy command</button>
+      </div>
+      <p class="copy-msg" data-msg-for="cmd-install" hidden>Could not copy. Select the command and copy it yourself.</p>
+      <p>The CLI asks which agents to install it for.</p>
+      <p>Then ask for interface work and name the skill:</p>
+      <pre class="code"><code>Use the inspired-design skill. Build a booking page for first-time clinic patients so they can pick a time without calling.</code></pre>
+    </article>
+    <article class="card route" aria-labelledby="r2-h">
+      <h3 id="r2-h">The condensed instructions</h3>
+      <p>No skill support? Paste the condensed instructions into your tool's standing instructions instead: everything below the line in DESIGN-INSTRUCTIONS.md, into project or custom assistant instructions, a repository-level agent instructions file, or the start of a conversation. It is a condensed alternative that has not been benchmarked and may be less effective, because it lacks the reference files.</p>
+      <p><a href="https://github.com/djohnsonkc/inspired-design-skill/blob/main/docs/DESIGN-INSTRUCTIONS.md">DESIGN-INSTRUCTIONS.md</a></p>
+    </article>
+  </div>
+  <p class="vh" id="cmd-status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="questions" class="questions" aria-labelledby="q-h">
+  <h2 id="q-h" class="label-stamp">Questions</h2>
+  <div class="faq">
+    <details open><summary>Is it free?</summary><p>Yes. It is open source under the MIT License.</p></details>
+    <details><summary>Does it replace a designer?</summary><p>No. It guides an AI through a design process and reports what it checked, marking each check Pass, Needs work or Not verified. Deciding whether the result is right for your people is still a human judgment.</p></details>
+    <details><summary>What does it cost to run?</summary><p>More tokens than no skill. In benchmarking, full builds used about 1.5 times the tokens of the same builds with no skill. The process scales to the job, so a small fix runs a much shorter version.</p></details>
+    <details><summary>Which tools does it work with?</summary><p>The full skill is verified in Claude Code. OpenAI Codex, Cursor and GitHub Copilot are experimental. Claude apps with skill upload and ChatGPT are not tested yet.</p></details>
+    <details><summary>Does it have a house style?</summary><p>It aims not to. It is a methodology, not an aesthetic preset, and the brief decides each design. The eight themes on this site are the same words through eight briefs.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer id="footer" class="footer">
+  <p>Inspired Design is created by Dywayne Johnson (Inspired Effect, LLC) in collaboration with Claude (Anthropic) and ChatGPT (OpenAI).</p>
+  <p>The skill is open source under the MIT License. This site's code is MIT licensed; fonts and images keep their own licenses.</p>
+  <p>Every theme was built by the inspired-design skill at commit 21b69f7 from its own brief. Themes are illustrations, not references.</p>
+  <ul class="foot-links">
+    <li><a href="https://github.com/djohnsonkc/inspired-design-skill">The skill on GitHub</a></li>
+    <li><a href="https://github.com/djohnsonkc/inspired-design-showcase">This site's source</a></li>
+  </ul>
+</footer>
+
+<script src="../../switcher/switcher.js" data-theme="playful" defer></script>
+</body>
+</html>

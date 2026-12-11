@@ -1,0 +1,357 @@
+/*
+ * Inspired Design showcase: Brutalist theme.
+ * Concept: view source. The browser's own raw materials (default serif, monospace,
+ * link blue, visited purple, mark yellow, button grey, fieldsets, table borders)
+ * turned up to full volume. Every exposed thing still works.
+ * The page stays usable with this file switched off; that is the signature moment.
+ */
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;        /* the default canvas */
+  --ink: #000000;          /* the default text */
+  --link: #0000ee;         /* the default unvisited link, 9.4:1 on paper, 8.7:1 on mark */
+  --visited: #551a8b;      /* the default visited link, 11.6:1 on paper */
+  --mark: #ffff00;         /* the default <mark>, used for the blunt claims */
+  --face: #e9e9ed;         /* the default button face */
+  --error: #c00000;        /* failure text, 5.9:1 on paper */
+
+  --serif: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  --mono: "Courier New", Courier, "Liberation Mono", "Nimbus Mono PS", monospace;
+
+  --rule: 6px;
+  --gutter: clamp(16px, 4vw, 48px);
+
+  --switcher-bg: #000000;
+  --switcher-text: #ffffff;
+  --switcher-accent: #ffff00;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: 12px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.25rem;          /* 20px: the default face, read at a raised voice */
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+/* ---------- raw materials ---------- */
+
+a { color: var(--link); text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+a:visited { color: var(--visited); }
+@media (hover: hover) {
+  a:hover { background: var(--mark); color: var(--ink); text-decoration-thickness: 4px; }
+}
+
+:focus-visible {
+  outline: 4px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+mark { background: var(--mark); color: var(--ink); padding: 0 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+code, pre, kbd { font-family: var(--mono); }
+code { font-size: 0.9em; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: 12px; top: 12px; z-index: 10;
+  background: var(--mark); color: var(--ink); padding: 12px 16px;
+  border: 3px solid var(--ink); font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip:focus, .skip:focus-visible { transform: none; }
+
+/* ---------- sections: each one shows its own opening tag ---------- */
+
+.sec {
+  border-top: var(--rule) solid var(--ink);
+  padding: 20px var(--gutter) clamp(48px, 8vw, 112px);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 2px 0;
+  min-height: 24px;
+  margin-bottom: clamp(16px, 3vw, 32px);
+  color: var(--ink);
+  text-decoration: none;
+}
+.tag:visited { color: var(--ink); }
+.tag:hover { text-decoration: underline; }
+/* Arrival through a #id link: the tag of the section you landed on lights up. */
+.sec:target > .tag { background: var(--mark); outline: 3px solid var(--ink); }
+
+.sec > h2 {
+  font-size: clamp(2.5rem, 9vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin-bottom: clamp(20px, 3vw, 40px);
+  max-width: 14ch;
+}
+
+.intro, .measure { max-width: 62ch; }
+.intro { font-size: 1.375rem; margin: 0 0 32px; }
+
+/* ---------- opening ---------- */
+
+.opening { border-top: 0; padding-top: 16px; }
+
+.opening h1 {
+  font-size: clamp(3.75rem, 23vw, 17rem);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  margin: 0 0 0 -0.04em;
+}
+.h1-break { display: block; }
+
+.tagline {
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  font-style: italic;
+  margin: clamp(28px, 4vw, 48px) 0 12px;
+  max-width: 24ch;
+}
+.line {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  line-height: 1.25;
+  margin: 0 0 clamp(28px, 4vw, 48px);
+}
+
+.raw-switch {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.css-state { margin: 0; font-family: var(--mono); font-size: 1rem; }
+
+.contents { border: 3px solid var(--ink); padding: 12px 20px 16px; max-width: 900px; }
+.contents-h { font-family: var(--mono); font-size: 1rem; font-weight: 700; margin: 0 0 4px; }
+.contents ol {
+  margin: 0; padding-left: 2.2em;
+  columns: 2 16rem; column-gap: 40px;
+  font-size: 1.375rem;
+}
+.contents li { padding: 3px 0; break-inside: avoid; }
+.contents .to-install { font-weight: 700; background: var(--mark); color: var(--ink); padding: 0 4px; }
+
+/* ---------- buttons: the default button, enlarged ---------- */
+
+.btn {
+  font: 700 1.125rem/1.2 var(--mono);
+  min-height: 48px;
+  padding: 10px 18px;
+  background: var(--face);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+.btn-loud { background: var(--mark); }
+@media (hover: hover) {
+  .btn:not(:disabled):hover { background: var(--ink); color: var(--paper); }
+}
+.btn:not(:disabled):active { transform: translate(2px, 2px); }
+.btn:disabled {
+  cursor: not-allowed;
+  background: var(--paper);
+  color: #595959;               /* 7:1 on paper, still readable while disabled */
+  border-style: dashed;
+  border-color: #595959;
+}
+
+/* ---------- this theme: a spec sheet ---------- */
+
+.spec { margin: 0; border: 3px solid var(--ink); max-width: 1100px; }
+.spec > .row { display: grid; grid-template-columns: minmax(9rem, 16rem) 1fr; border-bottom: 3px solid var(--ink); }
+.spec > .row:last-child { border-bottom: 0; }
+.spec > .row > dt { font-family: var(--mono); font-size: 1rem; font-weight: 700; padding: 12px 16px; border-right: 3px solid var(--ink); background: var(--face); }
+.spec > .row > dd { margin: 0; padding: 12px 16px; }
+.dims { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 24px; }
+.dims > div { padding: 4px 0; border-bottom: 1px solid var(--ink); }
+.dims dt { font-weight: 700; display: inline; }
+.dims dt::after { content: ":"; }
+.dims dd { display: inline; margin: 0 0 0 0.3em; }
+.built { font-family: var(--mono); font-size: 1rem; margin: 16px 0 0; }
+
+/* ---------- manifesto: the claims, shouted ---------- */
+
+.claims { list-style: none; margin: 0; padding: 0; counter-reset: claim; }
+.claims > li {
+  counter-increment: claim;
+  display: grid;
+  grid-template-columns: minmax(3ch, 8rem) minmax(0, 1fr);
+  gap: 0 clamp(12px, 3vw, 40px);
+  padding: 24px 0 28px;
+  border-top: 3px solid var(--ink);
+}
+.claims > li::before {
+  content: counter(claim);
+  grid-row: span 2;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  line-height: 0.8;
+  font-weight: 700;
+}
+.claims h3 {
+  font-size: clamp(1.75rem, 4.6vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.claims p { margin: 14px 0 0; max-width: 62ch; }
+
+/* ---------- how it works ---------- */
+
+.steps { margin: 0 0 48px; padding-left: 0; list-style: none; counter-reset: step; max-width: 1100px; }
+.steps > li { counter-increment: step; position: relative; padding: 14px 0 14px 4.2rem; border-bottom: 1px solid var(--ink); }
+.steps > li::before {
+  content: counter(step) ".";
+  position: absolute; left: 0; top: 6px;
+  font-family: var(--mono); font-weight: 700; font-size: 2.25rem; line-height: 1;
+}
+.steps strong { font-size: 1.5rem; }
+
+/* ---------- tables: the default table border, made structural ---------- */
+
+.grid { border-collapse: collapse; width: 100%; max-width: 1200px; border: 3px solid var(--ink); font-size: 1.125rem; }
+.grid caption { caption-side: top; text-align: left; font-family: var(--mono); font-size: 1rem; font-weight: 700; padding: 0 0 8px; }
+.grid th, .grid td { border: 2px solid var(--ink); padding: 10px 14px; text-align: left; vertical-align: top; }
+.grid thead th { background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 1rem; }
+.grid tbody th { white-space: nowrap; }
+.levels tbody th { font-size: 1.5rem; }
+.rounds tbody th { font-size: 2rem; line-height: 1; }
+.rounds .date { display: block; font-family: var(--mono); font-size: 0.875rem; font-weight: 400; margin-top: 6px; white-space: normal; }
+.note { margin: 20px 0 0; font-family: var(--mono); font-size: 1.125rem; background: var(--mark); display: inline-block; padding: 6px 10px; border: 3px solid var(--ink); }
+
+@media (max-width: 720px) {
+  .rounds, .rounds tbody, .rounds tr, .rounds th, .rounds td { display: block; width: auto; }
+  .rounds thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rounds { border-width: 3px 0 0; }
+  .rounds tr { border: 3px solid var(--ink); border-top: 0; }
+  .rounds th, .rounds td { border: 0; border-bottom: 1px solid var(--ink); }
+  .rounds td:last-child { border-bottom: 0; }
+  .rounds tbody th { white-space: normal; background: var(--face); }
+  .rounds .date { display: inline; margin: 0 0 0 0.4em; }
+  .rounds td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 0.875rem; font-weight: 700; }
+}
+
+/* ---------- eight designers ---------- */
+
+.themes { margin: 0; padding: 0 0 0 2.4em; font-size: 1.25rem; max-width: 1100px; }
+.themes > li { padding: 10px 0; border-bottom: 1px solid var(--ink); }
+.themes a { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.1; }
+.themes span { display: block; }
+.themes .is-current { background: var(--mark); padding-left: 10px; margin-left: -10px; border: 3px solid var(--ink); }
+.themes .is-current a { color: var(--ink); }
+.current { font-family: var(--mono); font-size: 1rem; border: 2px solid var(--ink); padding: 0 6px; vertical-align: 0.4em; background: var(--paper); }
+
+/* ---------- try it: native form controls, big ---------- */
+
+.composer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 24px; max-width: 1300px; }
+.composer fieldset { border: 3px solid var(--ink); margin: 0; padding: 8px 16px 16px; min-width: 0; }
+.composer legend { font-family: var(--mono); font-weight: 700; font-size: 1.125rem; padding: 0 8px; background: var(--paper); }
+.composer label { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; min-height: 44px; cursor: pointer; line-height: 1.3; }
+.composer label strong { display: block; }
+.composer input[type="radio"] { width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: var(--ink); cursor: pointer; }
+.composer label:has(input:checked) { background: var(--mark); outline: 2px solid var(--ink); outline-offset: 0; }
+.composer label:has(input:focus-visible) { outline: 4px dashed var(--ink); outline-offset: 2px; }
+
+.out { grid-column: 1 / -1; }
+.out-label { font-family: var(--mono); font-size: 1.125rem; margin-bottom: 8px; }
+.brief-out {
+  margin: 0;
+  min-height: 9.5em;
+  padding: 16px 18px;
+  border: var(--rule) solid var(--ink);
+  background: var(--paper);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.brief-out.is-empty, .brief-out.is-partial { background: var(--face); }
+.brief-out.flash { animation: flash 420ms ease-out; }
+@keyframes flash { from { background: var(--mark); } to { background: var(--paper); } }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.status { font-family: var(--mono); font-size: 1rem; margin: 10px 0 0; min-height: 1.5em; }
+.status.is-error { color: var(--error); font-weight: 700; }
+.more { margin: 8px 0 0; }
+
+/* ---------- install: the command is the loudest object on the page ---------- */
+
+.install h3 { font-size: clamp(1.5rem, 3.4vw, 2.5rem); line-height: 1.05; margin: 40px 0 8px; }
+.install .lede { font-size: clamp(1.375rem, 2.6vw, 2rem); font-weight: 700; margin: 0; }
+.cmd { margin: 12px 0 16px; max-width: 1300px; }
+.cmd pre {
+  margin: 0 0 12px;
+  padding: clamp(16px, 2.5vw, 28px);
+  background: var(--mark);
+  border: var(--rule) solid var(--ink);
+  font-size: clamp(1rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cmd-prompt pre { background: var(--paper); font-size: 1.125rem; font-weight: 400; }
+
+/* ---------- questions ---------- */
+
+.qa { margin: 0; max-width: 1100px; }
+.qa > div { border-top: 3px solid var(--ink); padding: 18px 0 22px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px 40px; }
+.qa dt { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.05; }
+.qa dd { margin: 0; max-width: 62ch; }
+@media (max-width: 720px) { .qa > div { grid-template-columns: 1fr; } }
+
+/* ---------- footer ---------- */
+
+.footer { background: var(--ink); color: var(--paper); border-top-color: var(--ink); font-size: 1.125rem; }
+.footer p { max-width: 70ch; margin: 0 0 12px; }
+.footer .tag, .footer .tag:visited { color: var(--paper); }
+.footer a, .footer a:visited { color: var(--mark); }
+.footer :focus-visible { outline-color: var(--mark); }
+@media (hover: hover) { .footer a:hover { background: var(--mark); color: var(--ink); } }
+.footer.sec:target > .tag { color: var(--ink); }
+.links { padding-left: 1.4em; margin: 16px 0 0; }
+.links li { padding: 4px 0; }
+
+/* ---------- narrow ---------- */
+
+@media (max-width: 560px) {
+  body { font-size: 1.125rem; }
+  .spec > .row { grid-template-columns: 1fr; }
+  .spec > .row > dt { border-right: 0; border-bottom: 2px solid var(--ink); }
+  .claims > li { grid-template-columns: 1fr; }
+  .claims > li::before { grid-row: auto; margin-bottom: 8px; }
+  .steps > li { padding-left: 3.2rem; }
+  .levels tbody th { font-size: 1.25rem; white-space: normal; }
+  .grid th, .grid td { padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-out.flash { animation: none; }
+  .btn:not(:disabled):active { transform: none; }
+}
+
+@media (forced-colors: active) {
+  mark, .btn-loud, .cmd pre { forced-color-adjust: auto; }
+  :focus-visible { outline-color: Highlight; }
+}

@@ -1,117 +1,122 @@
-# Plan: Editorial theme (site root)
+# Plan: Editorial theme
 
-Unattended build. Decisions that would normally be confirmed with the person are made here and recorded.
-
-## Context and authority
-
-- Mode: Create. Policy: Creative freedom (from the brief). No existing design system; the switcher contract and the content file are the fixed constraints.
-- Audience: design leads and managers, expert, reading unhurried on a laptop, sometimes on a phone. They scan for the philosophy and how quality is judged, then the process.
-- Job of the one surface: let a design lead read the philosophy and process and decide to look at the examples.
-- References: none supplied. Borrowing note: not applicable. No outside direction imported.
+Skill: inspired-design, step 4. Mode: Create. Policy: Creative freedom for the page; the shared switcher is Strict (used as its README says, tinted only through its three properties). Inspiration: none, so there is no Borrowing note. Every word comes from `content/manifesto.md`.
 
 ## Hierarchy, flows and states
 
-- First screen (1280 x 800): skip link, theme switcher, site links (Examples, Comparison, Skill repository), then the title, the tagline and the introduction. Nothing unrelated before the philosophy: introduction, what it is, philosophy, in that order.
-- Reading order of sections, reordered within reason: introduction, what-it-is, philosophy, how-it-works, ambition, modes, design-systems, quality, examples, about-these-themes, installation, compatibility, credits. Reason: the argument ends at the evidence (examples) at the point a reader has finished judging the method; installation and compatibility are reference for someone who has already decided.
-- Flows: read; jump via contents; go to examples, comparison or repository (one step from the header, and again in context); copy a command; switch theme.
-- States:
-  - Arrival with a fragment: every section is always visible, so the browser scrolls to it; `scroll-margin-top` keeps headings clear of the edge.
-  - JavaScript off: switcher and all links are plain anchors; copy buttons are not rendered (they are `hidden` until script enables them), the commands stay selectable text.
-  - Storage unavailable: every `localStorage` read and write is in `try`/`catch`; navigation never waits on it.
-  - Copy: success shows "Copied" on the button and announces it politely; failure (no clipboard API or denied) says "Copy failed. Select the text and copy it." and selects the command text for the reader. Button resets after a few seconds.
-  - 390 px: hanging heads move above their text; tables stay tables (the widest has three short-label columns and wraps); code blocks scroll inside themselves, not the page.
-  - Reduced motion: the only motion is the view transition crossfade and the copy feedback; under reduced motion the transition animation is removed.
-  - Return visit: no redirect (contract). Arrival stores `editorial`.
+- Single most important job: read the whole manifesto comfortably, start to finish.
+- First screen: the title page. Title, tagline and line, and nothing else, so the idea lands before the first scroll. Then the edition notice (this-theme card), then a contents page that is the section navigation.
+- Flows: read in order; jump from the contents to a chapter; compose and copy a brief; copy the install command; follow links to the skill, the template, the condensed instructions and the other seven themes; switch themes with the shared switcher.
+- States: composer empty, partly filled, filled, copied, copy failed, reset (texts exactly as the manifesto defines them); install copy succeeded and failed; arrival at `#<id>`; first visit (no hash); keyboard focus; mobile; reduced motion (nothing moves anyway); light and dark.
 
 ## Concept
 
-Three directions, each from a different source:
+**The manifesto as a short, well-made book.** Front matter (title page, edition notice, contents), seven chapters, and a colophon. Book conventions do the page's work: the edition notice holds the this-theme card, the contents page is the navigation, "the other editions" is the eight-designers list, and the colophon holds the footer.
 
-1. **The essay with a margin** (subject's object: the long-form critique). The page reads as one considered essay. Section headings hang in a left margin like a book's running heads, so scanning down the margin is the table of contents and the right column is an uninterrupted reading measure. The thesis line is the only text allowed to leave the measure.
-2. **The editor's proof** (people and rituals: the design review). The page as a marked-up proof: blue-pencil annotations in the margin flagging defaults and judgment calls. Runner-up.
-3. **The brief to hand-off ledger** (process over time). The page laid out as the six steps, with every other section filed under the step it belongs to. Not the obvious metaphor, but it would bend philosophy and installation into a process frame that does not fit them.
+- Composition: one reading column with a book's margins; chapter numbers hang in the outer margin at wide widths and sit above the heading when narrow.
+- Typography: one text face built for long reading on screens, at reading sizes, carrying the whole identity.
+- Color: paper and ink, plus one bookcloth blue used for links, chapter numbers and the ribbon.
+- Imagery: none. Type and space are the image.
+- Content: in manifesto order, because a book is read in order.
+- Behavior: nothing moves. The page responds to use only by marking where you are.
 
-Chosen: 1, the essay with a margin. It fits the job (sustained reading by experts, scanning for philosophy and quality) and lets typography and rhythm carry identity, which the brief asks for. Runner-up: 2; it is more striking but annotations would add copy that is not in the content file, and invented marks would be decoration without meaning. One idea from 2 survives as the accent color: an editor's blue pencil, the tool of judgment rather than taste, used only for links, focus and the current-theme mark.
+## Three directions
 
-How it shows:
-- Composition: two columns at wide widths, a margin (about 14rem) holding hanging heads, and a reading column of about 36rem. Generous vertical space between sections, tighter within. The thesis breaks across both columns.
-- Typography: one serif family carrying everything from caption to display through optical sizes; mono only for commands.
-- Color: neutral paper and ink, one blue-pencil accent.
-- Imagery: none. No illustration would carry information here.
-- Motion: none on the page beyond feedback; a crossfade view transition between themes.
+1. **The short book (chosen).** Title page, edition notice, contents, chapters, colophon. A reading column with real book proportions and a ribbon bookmark. Fits the brief's own words ("the manifesto as a short book", "reads like a well-made book") and its most important job: sustained reading.
+2. **The commonplace book (runner-up).** A main text with marginalia: facts, commit hashes, dates and the table detail moved into sidenotes beside the prose, as a reader's annotated copy. Distinctive and literate, but it splits the reading line, collapses awkwardly on phones and makes the evidence harder to read as a table. Runner-up because it serves "literate" well but hurts "comfortably from start to finish".
+3. **The open letter.** The manifesto set as one long signed letter with no chapters, ending in the colophon as a signature. Very calm, but it hides the structure (seven principles, six steps, a table, a composer) that readers need to move between sections, and it reads as a blog post, which the brief rules out.
 
-## Palette (Creative freedom)
+The first direction is also the one a reasonable designer reaches first. It is kept because the brief names it outright; the distinctiveness comes from taking the book seriously (edition notice, contents with leaders, ribbon, colophon) rather than from a costume.
+
+## Palette
 
 | Token | Light | Dark | Role |
-| --- | --- | --- | --- |
-| `--paper` | #f6f6f3 | #16181c | Page. A neutral off-white, deliberately not cream. |
-| `--ink` | #1a1c20 | #e8e8e3 | Body and headings. |
-| `--ink-2` | #4b505a | #b3b6bd | Secondary text: captions, table heads, notes. At least 7:1 on paper. |
-| `--rule` | #8e939c | #6a6f78 | Table and section rules where they group rows; 3:1 against paper. |
-| `--pencil` | #1f3f9f | #9fb4ff | Links, focus ring, current theme mark. Blue pencil: an editor's tool. |
-| `--well` | #ebebe6 | #20232a | Command blocks: a surface, because each is one object people act on (copy). |
+|---|---|---|---|
+| `--paper` | `#fbfaf7` | `#1c1b19` | Page. A near-white uncoated stock, not cream; dark is a warm charcoal for night reading, chosen for low glare rather than tinted black. |
+| `--ink` | `#1e1f24` | `#e4e0d8` | Text. Soft black, softened white in dark to cut glare. |
+| `--ink-soft` | `#55565e` | `#b3afa6` | Secondary text: notices, labels, table heads (over 6:1 in both). |
+| `--rule` | `#d9d6ce` | `#3a3834` | Hairlines between groups; decorative only. |
+| `--edge` | `#77756f` | `#8f8b83` | Control boundaries (3:1 or more). |
+| `--cloth` | `#1f3f6b` | `#a7bde0` | Bookcloth blue: links, chapter numbers, ribbon, focus ring. One meaning: "the book's own marks". |
+| `--wash` | `#eeede7` | `#252422` | Code and the composer output surface. |
 
-Dark appearance follows `prefers-color-scheme`; there is no separate toggle, because the switcher is already the page's only chrome and the brief does not ask for one. Checked on its own terms, not inverted.
+Why: a book is ink on paper. One cloth color, like the binding and ribbon of a hardback, is the only color, so links and place marks are unmistakable.
 
 ## Type
 
-- **Literata** (variable, wght and opsz, OFL): designed for long-form screen reading, which is the brief's first accessibility need. Body 1.1875rem (19px) at weight 400, line height 1.6, measure about 66 characters. Hanging heads 1.375rem weight 600. Title 3.5 to 5rem weight 500 with tight leading. The thesis at clamp(2.25rem, 5vw, 4.25rem), weight 400, optical size at maximum, so its fine detail shows at the size it is read. Italic used for the tagline and the thesis attribution context only.
-- **IBM Plex Mono** 400 (OFL): commands only. Its slab terminals sit with Literata's sturdy serifs.
-- Tabular figures in the step list. Balanced wrapping on headings.
-- Fallbacks: Literata falls back to Georgia / "Times New Roman" / serif with a metric-adjusted fallback face (size-adjust) to limit shift; Plex Mono to Consolas / Menlo / monospace.
-- Budget: three files, about 240 KB total (Literata roman and italic variable, Latin subset; Plex Mono 400 Latin). Roman preloaded. `font-display: swap`, so text shows at once in the fallback.
+- **Literata** (OFL 1.1, self-hosted, variable weight and optical size, Latin subset, roman preloaded, italic on demand). Designed for long reading on screens, which is this page's job. Optical sizing lets one family cover the title and the body.
+  - Title: 2.75rem to 5.25rem, weight 330, tight tracking.
+  - Chapter headings (h2): 1.75rem to 2.375rem, weight 400.
+  - Claims and subheads (h3): 1.1875rem, weight 620.
+  - Body: 1.0625rem at 320px, 1.1875rem from 768px, line height 1.62, measure about 62 characters (max 34em).
+  - Notices and labels: 0.9375rem; nothing smaller.
+  - Old-style figures in running text, lining tabular figures in the evidence table.
+- Commands and the composed brief: the platform monospace stack (`ui-monospace`, Consolas, Menlo), because they are code to paste.
+- Fallback: Georgia, then the platform serif, with size-adjust on a local Georgia face so the swap does not shift lines much.
+- Budget: two files, about 220 KB, `font-display: swap`; text shows at once in the fallback.
 
 ## Layout
 
-One sentence: a quiet essay whose headings hang in the margin, so the margin is the contents and the column is the reading.
+One sentence: a single reading column on a page with book margins, where front matter, chapters and colophon each get the pacing a book gives them.
+
+Why not the obvious structure: a marketing page would make each section a full-width band with cards; a book keeps one column and changes pace through space and type size instead.
 
 ```
-1280                                         390
-[skip] Theme: Editorial Systems ...  Ex Cmp Repo  [skip]
-                                                  Theme: Editorial Systems
- CONTENTS      | Inspired Design                  Studio Launch Exhibit
- list of       | Grounded in UX. Elevated ...     Examples Comparison Repo
- sections      | intro paragraphs                 Inspired Design
----------------+------------------------------    tagline / intro
- What it is    | paragraphs (36rem measure)       Contents (list)
----------------+------------------------------    What it is
- "Teach design judgment, not design taste."       paragraphs
- (full width, display size)                       "Teach design judgment,
- Design        | paragraphs, three disciplines     not design taste."
- philosophy    |                                  ...
- How it works  | 1..6 steps
- ...
+ wide (1280)                                   narrow (320)
++------------------------------------------+  +----------------+
+|              Inspired Design             |  | Inspired       |
+|   Grounded in UX. Elevated by design...  |  | Design         |
+|        Same words. Different designer.   |  | tagline        |
+|                (title page)              |  | line           |
++------------------------------------------+  +----------------+
+|        edition notice (small, left)      |  | edition notice |
++------------------------------------------+  +----------------+
+|        Contents                          |  | Contents       |
+|        1 What the skill believes .... 1  |  | 1 What the ... |
+|        ...                               |  | ...            |
++------------------------------------------+  +----------------+
+|  1  | What the skill believes      |  ]  |  | 1              |
+|     | text column (34em)           | rib |  | What the skill |
+|     |                              |     |  | believes       |
++------------------------------------------+  +----------------+
+|              colophon (centered)         |  | colophon       |
+|  [Theme: Editorial]  (72px clear)        |  | [switcher]     |
++------------------------------------------+  +----------------+
 ```
 
-Alignment: two vertical edges (margin and column) shared by every section; the thesis aligns to the margin's left edge and is the one deliberate break.
+Alignment: one text edge shared by every section; the margin numerals hang outside it. The title page and colophon are centered, like a book's; everything else is left aligned.
 
-## Ambition and signature
+## Dimensions
 
-- Ambition: Quiet (stated in the brief).
-- Signature moment: the thesis, "Teach design judgment, not design taste.", set as the page's only display line outside the title, breaking out of the reading measure across margin and column, with space above and below that nothing else on the page gets. It comes from the content itself; the brief names it as the one thing that should make the page unmistakable. It is still, so it has no reduced-motion variant to design; it reads the same everywhere. At 390 px it remains the largest text after the title.
-- Theme: light and dark, following the system preference; light is the initial appearance when no preference is expressed.
+- Visual richness: low, type and rule only. From the brief ("low").
+- Motion: still. Nothing animates; anchor jumps are instant.
+- Dimensionality: flat. No shadows on the page.
+- Expression: medium, through typography: the title page and the chapter openings.
+- Information density: medium, for reading: one column, generous leading.
+- Personality: quiet, literate.
+- Interaction: minimal: links, the composer, two copy buttons.
 
-## Switcher
+Habit check: a serif reading face on light paper with one accent is close to this skill's habitual "cream, high-contrast serif, terracotta" look. Changed: the paper is near-white, not cream; the face is a low-contrast reading serif rather than a high-contrast display serif; the accent is a cool bookcloth blue, not clay. Kept serif because the brief's subject is a book read at length.
 
-Shown open (not a disclosure): five short names fit one line at 1280 and two at 390, and an open list needs no extra step. `nav aria-label="Theme"`, a visible label "Theme", list of five links in contract order. Editorial carries `aria-current="page"`, bold ink with a blue-pencil bar above it, no link underline, so it does not read as an action. Script: store `editorial` on load; on choosing another theme, store its id, find the last section whose top is at or above 30 percent of the viewport height and append `#id`; choosing Editorial does nothing.
+## Ambition
 
-## Default check
+Quiet (stated in the brief). Finish lives in typography, states and detail.
 
-- Serif on a light page: would I choose it for any product? No; it is chosen for long reading by design leads, and the paper is neutral, not cream, with a blue accent, not terracotta. Changed from a first instinct of a warm paper.
-- Hanging heads: justified by the scan behavior named in the brief.
-- Section numbers: not used on sections (they are not a sequence); used only for the six process steps and the three quality groups, which are ordered.
-- No eyebrows, no cards, no feature grid, no arrows on links, no icons.
-- Tables keep horizontal rules only where rows need separating; no newspaper pastiche (no column rules, no dense columns).
+## Signature moment
 
-## Changes made during the build
+**The ribbon bookmark.** A narrow bookcloth ribbon with a forked end hangs over the top edge of the section you are on: on the title page at first visit, and on whichever chapter you open from the contents or reach through a `#<id>` link. Source: the ribbon sewn into a hardback. It responds to use (it marks where the reader arrived) and never moves on its own; it simply appears in the new place. Reduced-motion version: identical, because it has no motion. Supported by the contents page with dotted leaders and the edition notice set like a copyright page.
 
-Recorded here so the plan matches what was built.
+## Theme
 
-- The thesis breaks out of the measure to the right (reading column plus the space beyond it), not across the margin, so the section heading can stay first in both reading order and visual order. At narrow widths it follows the heading.
-- The top bar became sticky. Rendering showed that a switcher reachable only at the top of the page sends the reader back to the introduction before they can use it, which defeats the contract's "keep the reader's section". At wide widths the one-line bar stays visible with a hairline once scrolled. At narrow widths it tucks away while reading down and returns on any scroll up or focus; with script off it is not sticky, so it never covers fragment targets.
-- The header link to the comparison reads "Comparison" so the bar fits two short rows at 390 px; the content flow keeps the full name, "With and without the skill".
-- The visible "Theme" label is hidden visually at 390 px to keep the five names on one line; the landmark keeps its accessible name.
+Light and dark, following the system preference only (`prefers-color-scheme`). Reason: readers come in calm moments, often in the evening; a book page should not glare at night. No page toggle, to keep interaction minimal and leave the shared switcher as the only fixed control. The switcher is tinted in both schemes (ink on paper, inverted).
 
-## Tells scan of the plan
+## Tell scan (plan)
 
-Floor: none planned. Reflex: serif on light (justified above); thesis set large (brief asks for it). Finish: curly quotes, balanced headings, non-breaking where needed.
+- Warm cream, high-contrast serif, terracotta: avoided, see habit check.
+- Newspaper pastiche: no columns, no dense rules; hairlines only where they separate groups (contents leaders, table rows).
+- Numbered markers: chapter numbers 1 to 7 are kept because the chapters are a sequence read in order and the contents refers to them.
+- Everything centered: only the title page and colophon, as in a book.
+- Pills and badges: one "Current" marker in the editions list, required by the manifesto.
+- Arrow on every link, eyebrow labels, gradient, cards: none.
+- Fade-up reveals, parallax, smooth scrolling: none; motion is still.
+- Flat by default: the identity is deliberate (book structure, type, ribbon), not omission.

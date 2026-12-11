@@ -4,42 +4,49 @@ Guidance for AI agents working in this repository.
 
 ## What this repo is
 
-`inspired-design-showcase` is a GitHub Pages site showing what the inspired-design skill produces. It holds outputs of the skill, not the skill itself. The skill lives at https://github.com/djohnsonkc/inspired-design-skill.
+`inspired-design-showcase` is a GitHub Pages site in the spirit of a design "zen garden": one body of content, presented in eight complete theme designs, with one theme switcher shared by all of them. Every theme is built by the inspired-design skill (https://github.com/djohnsonkc/inspired-design-skill) from its own brief, at a recorded commit.
 
-## Illustrations, never references
+This repo holds outputs of the skill, not the skill itself.
 
-- The examples and themes here are illustrations of one skill version on one brief each. They are not references.
+## Themes are illustrations, never references
+
+- Each theme shows what one skill version did with one brief. It is not a reference or a template.
 - Never point an agent at this repo, or any page in it, as design inspiration.
 - Never copy anything from this repo into the skill repo. The skill must not learn a house style from its own outputs.
 
-## How pages are made
+## Pages are rebuilt, not hand-edited
 
-- Every page is built in a fresh, unattended session from its brief with the skill at a recorded commit. See `PHASE2.md` for the process.
-- Builds run in a scratch folder outside this repo, so this file does not load into the build. The output is then copied in.
-- Never edit a built page by hand, except to fix a factual error. To change a page, change its brief or the skill, and rebuild.
-- Theme content comes only from `content/site-content.md`. Every theme follows the switcher contract in `themes/README.md`.
-- Utility pages (the examples index and the comparison landing page) are plain, hand-written pages and are labeled as not skill output.
+- Each theme is built by a fresh, unattended agent in its own scratch folder outside this repo, given only the skill, the theme's `BRIEF.md`, `content/manifesto.md` and the `switcher/` files. The result is then copied in.
+- Never edit a built page by hand, except to fix a factual error or a broken link, and record any such fix in the theme's `ABOUT.md`.
+- To change a page, change its brief, the manifesto or the skill, and rebuild it.
+
+## The content
+
+- `content/manifesto.md` is the single source of every word on every theme. Each section has a fixed id.
+- Themes may restructure, reorder visually and paraphrase headings. Every section, fact, list item, table row and command must be present, and nothing may be added.
+- Every claim must be true. No testimonials and no invented numbers.
+
+## The switcher
+
+- `switcher/README.md` is the contract. Every theme includes `switcher/switcher.js` and `switcher/switcher.css` unchanged.
+- Themes may tint it only through `--switcher-bg`, `--switcher-text` and `--switcher-accent`.
 
 ## Records
 
-- Every built page has an `ABOUT.md` recording the skill commit, model, build date and what to notice. Examples and themes also keep the skill's plan as `PLAN.md`; examples keep their brief as `BRIEF.md`.
-- Every asset folder has a `LICENSES.md` recording each file's source, author and license.
+- Each theme folder `themes/<id>/` holds `BRIEF.md`, `PLAN.md` (the skill's plan), `HANDOFF.md` (the skill's quality gate report) and `ABOUT.md` (skill commit, model, build date, tokens used, and any recorded fixes).
+- Every asset folder has a `LICENSES.md`.
 - Code is MIT licensed (see `LICENSE`). Assets keep their own licenses.
 
 ## Layout
 
 ```
-index.html                  Home: the Editorial theme (default)
-themes/<id>/index.html      The other four themes
-themes/<id>/ABOUT.md        Build record for each theme (editorial included)
-themes/README.md            The switcher contract
-content/site-content.md     The single source of the home content
-briefs/themes/<id>.md       One brief per theme
-briefs/examples/<slug>.md   One brief per example
-examples/index.html         Plain list of examples
-examples/<slug>/            index.html, BRIEF.md, PLAN.md, ABOUT.md, assets/, screenshots/
-comparisons/<slug>/         no-skill/, with-skill/, ABOUT.md, a plain index.html
-PHASE2.md                   The build plan
+index.html                    The cinematic theme (the default, at the site root)
+themes/cinematic/             Records and assets for the root page
+themes/<id>/index.html        The other seven themes
+themes/<id>/BRIEF.md          Each theme's brief
+content/manifesto.md          The single source of every word
+switcher/                     The shared switcher and its contract
+switcher/thumbs/              First-screen thumbnails used by the switcher
 ```
 
 ## House style for docs

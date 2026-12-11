@@ -1,0 +1,246 @@
+/*
+ * Inspired Design showcase: theme switcher styles.
+ * This one file is loaded twice: by the theme's <head> (positions the host element)
+ * and inside the switcher's shadow root (everything else). Theme CSS cannot reach
+ * inside the shadow root; only the three tint properties below pass through.
+ *
+ * Tint (set on :root by a theme, all optional, contrast checked at runtime):
+ *   --switcher-bg      opaque background
+ *   --switcher-text    text, at least 4.5:1 on the background
+ *   --switcher-accent  focus ring and current marker, at least 3:1 on the background
+ */
+
+/* ---- Document context: the host element ---- */
+inspired-switcher {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 2147483000;
+  display: block;
+  inline-size: auto;
+  margin: 0;
+  padding: 0;
+}
+
+@media print {
+  inspired-switcher { display: none !important; }
+}
+
+/* ---- Shadow context ---- */
+:host {
+  all: initial;
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 2147483000;
+  display: block;
+
+  --sw-bg: var(--switcher-bg, #16161a);
+  --sw-text: var(--switcher-text, #f4f4f5);
+  --sw-accent: var(--switcher-accent, #9ecbff);
+
+}
+
+:host([data-tint="rejected"]) {
+  --sw-bg: #16161a;
+  --sw-text: #f4f4f5;
+  --sw-accent: #9ecbff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.sw {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--sw-text);
+  -webkit-font-smoothing: antialiased;
+  font-style: normal;
+  word-spacing: normal;
+  text-align: left;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* ---- The button ---- */
+.sw-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: calc(100vw - 24px);
+  margin: 0;
+  padding: 0 14px 0 16px;
+  border: 1px solid color-mix(in srgb, var(--sw-text) 28%, var(--sw-bg));
+  border-radius: 999px;
+  background: var(--sw-bg);
+  color: var(--sw-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18), 0 8px 24px rgb(0 0 0 / 0.16);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.sw-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.sw-chevron {
+  flex: none;
+  transition: transform 180ms ease-out;
+}
+.sw-button[aria-expanded="true"] .sw-chevron { transform: rotate(180deg); }
+
+@media (hover: hover) {
+  .sw-button:hover .sw-label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.sw-button:focus-visible,
+.sw-item:focus-visible {
+  box-shadow: 0 0 0 2px var(--sw-bg), 0 0 0 4px var(--sw-accent);
+}
+
+/* ---- The panel ---- */
+.sw-panel {
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(560px, calc(100vh - 88px));
+  max-height: min(560px, calc(100dvh - 88px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--sw-text) 28%, var(--sw-bg));
+  border-radius: 14px;
+  background: var(--sw-bg);
+  color: var(--sw-text);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2), 0 18px 48px rgb(0 0 0 / 0.22);
+  transform-origin: 24px 100%;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+.sw-panel[hidden] { display: none; }
+.sw[data-open="true"] .sw-panel {
+  opacity: 1;
+  transform: none;
+}
+
+.sw-head {
+  padding: 10px 10px 8px;
+}
+.sw-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.sw-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+.sw-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sw-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 10px;
+  color: var(--sw-text);
+  text-decoration: none;
+  outline: 2px solid transparent;
+}
+.sw-item.is-current::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--sw-accent);
+}
+
+@media (hover: hover) {
+  .sw-item:hover .sw-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.sw-thumb {
+  flex: none;
+  display: block;
+  width: 96px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: top left;
+  background: color-mix(in srgb, var(--sw-text) 14%, var(--sw-bg));
+  border: 1px solid color-mix(in srgb, var(--sw-text) 22%, var(--sw-bg));
+}
+
+.sw-text {
+  display: block;
+  min-width: 0;
+}
+.sw-name {
+  font-weight: 650;
+  font-size: 15px;
+}
+.sw-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+.sw-badge-current {
+  border-color: var(--sw-accent);
+}
+.sw-brief {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 380px) {
+  .sw-thumb { width: 72px; height: 45px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-panel,
+  .sw-chevron { transition: none; }
+  .sw-panel { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .sw-button, .sw-panel { border-color: CanvasText; }
+  .sw-button:focus-visible, .sw-item:focus-visible { outline-color: Highlight; }
+  .sw-item.is-current::before { background: Highlight; }
+}
