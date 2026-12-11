@@ -1,151 +1,145 @@
-/* Editorial theme: theme switcher behavior and copy buttons. Everything here enhances plain links and text. */
+/* Editorial theme: the brief composer and the install copy button.
+   Runs entirely in the page. No network requests. */
 (function () {
-  "use strict";
+  'use strict';
 
-  var KEY = "inspired-design-showcase.theme";
-  var CURRENT = "editorial";
-  var SECTION_IDS = [
-    "introduction", "what-it-is", "philosophy", "how-it-works", "ambition",
-    "modes", "design-systems", "quality", "installation", "compatibility",
-    "examples", "about-these-themes", "credits"
+  var AUDIENCES = [
+    { thing: 'a booking page', who: 'first-time clinic patients', job: 'pick a time without calling' },
+    { thing: 'an essay page', who: 'readers of a long essay', job: 'read comfortably to the end' },
+    { thing: 'a shipments dashboard', who: 'shift leads in a warehouse', job: 'see which shipments are late first' },
+    { thing: 'a plant swap site', who: 'neighbors swapping plants', job: 'offer a cutting and find one nearby' }
   ];
 
-  function store(id) {
-    try { window.localStorage.setItem(KEY, id); } catch (e) { /* storage unavailable: navigation continues */ }
-  }
+  var EMPTY = 'Pick an audience, a feel and an ambition to write your brief.';
+  var FAILED = 'Could not copy. Select the brief and copy it yourself.';
 
-  // Arriving on this page by any route records it as the last theme seen.
-  store(CURRENT);
-
-  // The last shared section whose top is at or above 30 percent of the viewport height.
-  function sectionInView() {
-    var line = window.innerHeight * 0.3;
-    var found = null;
-    var bestTop = -Infinity;
-    for (var i = 0; i < SECTION_IDS.length; i++) {
-      var el = document.getElementById(SECTION_IDS[i]);
-      if (!el) continue;
-      var top = el.getBoundingClientRect().top;
-      if (top <= line && top > bestTop) { bestTop = top; found = SECTION_IDS[i]; }
-    }
-    return found;
-  }
-
-  var switcher = document.querySelector('nav[aria-label="Theme"]');
-  if (switcher) {
-    switcher.addEventListener("click", function (event) {
-      var link = event.target.closest("a[data-theme]");
-      if (!link) return;
-      // Let new-tab and new-window clicks behave natively.
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      var id = link.getAttribute("data-theme");
-      if (id === CURRENT) return; // Choosing the current theme does nothing.
-      store(id);
-      var section = sectionInView();
-      var url = link.getAttribute("href");
-      window.location.href = section ? url + "#" + section : url;
-    });
-  }
-
-  // Sticky bar: a rule once the page scrolls; on narrow screens it tucks away while reading down.
-  document.documentElement.classList.add("js");
-  var bar = document.getElementById("top");
-  if (bar) {
-    var narrow = window.matchMedia("(max-width: 60rem)");
-    var lastY = window.scrollY;
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var y = window.scrollY;
-      if (y > 4) bar.setAttribute("data-scrolled", ""); else bar.removeAttribute("data-scrolled");
-      if (!narrow.matches || y < bar.offsetHeight || y < lastY - 2) {
-        bar.removeAttribute("data-tucked");
-      } else if (y > lastY + 2 && !bar.contains(document.activeElement)) {
-        bar.setAttribute("data-tucked", "");
-      }
-      lastY = y;
-    }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-    }, { passive: true });
-    bar.addEventListener("focusin", function () { bar.removeAttribute("data-tucked"); });
-    update();
-  }
-
-  // Copy buttons, shown only when script runs.
-  var announce = document.getElementById("announce");
-  function say(text) {
-    if (!announce) return;
-    announce.textContent = "";
-    window.setTimeout(function () { announce.textContent = text; }, 50);
-  }
-
-  function selectText(node) {
+  function selectText(el) {
     try {
       var range = document.createRange();
-      range.selectNodeContents(node);
+      range.selectNodeContents(el);
       var sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
-    } catch (e) { /* nothing more to do */ }
+    } catch (e) { /* selection unavailable */ }
   }
 
-  function legacyCopy(text) {
-    try {
-      var area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      var ok = document.execCommand("copy");
-      document.body.removeChild(area);
-      return ok;
-    } catch (e) { return false; }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand('copy');
+        ta.remove();
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
   }
 
-  var buttons = document.querySelectorAll("button.copy[data-copy]");
-  Array.prototype.forEach.call(buttons, function (button) {
-    var source = document.getElementById(button.getAttribute("data-copy"));
-    if (!source) return;
-    var code = source.querySelector("code") || source;
-    var note = button.parentNode.querySelector(".command__note");
-    var text = button.querySelector(".copy__text") || button;
-    var timer = null;
-    button.hidden = false;
+  // ---- Brief composer ----
+  var form = document.getElementById('composer');
+  if (form) {
+    var out = document.getElementById('brief');
+    var copyBtn = document.getElementById('copy-brief');
+    var status = document.getElementById('brief-status');
+    var copiedTimer = null;
 
-    function show(state) {
-      window.clearTimeout(timer);
-      button.setAttribute("data-state", state);
-      if (state === "done") {
-        text.textContent = "Copied";
-        if (note) note.textContent = "";
-        say("Copied to the clipboard.");
-      } else {
-        text.textContent = "Copy failed";
-        if (note) note.textContent = "Select the text and copy it.";
-        selectText(code);
-        say("Copy failed. The text is selected; copy it with your keyboard.");
-      }
-      timer = window.setTimeout(function () {
-        button.removeAttribute("data-state");
-        text.textContent = "Copy";
-        if (note) note.textContent = "";
-      }, state === "done" ? 2500 : 8000);
+    function value(name) {
+      var el = form.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : null;
     }
 
-    button.addEventListener("click", function () {
-      var value = code.textContent;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(value).then(
-          function () { show("done"); },
-          function () { show(legacyCopy(value) ? "done" : "failed"); }
-        );
-      } else {
-        show(legacyCopy(value) ? "done" : "failed");
+    function render() {
+      var a = value('audience'), f = value('feel'), m = value('ambition');
+      if (copiedTimer) { clearTimeout(copiedTimer); copiedTimer = null; }
+      copyBtn.textContent = 'Copy brief';
+      status.textContent = '';
+      out.classList.remove('is-empty', 'is-partial', 'is-filled');
+
+      if (a === null && f === null && m === null) {
+        out.textContent = EMPTY;
+        out.classList.add('is-empty');
+        copyBtn.disabled = true;
+        return;
       }
+      if (a === null || f === null || m === null) {
+        var missing = [];
+        if (a === null) missing.push('an audience');
+        if (f === null) missing.push('a feel');
+        if (m === null) missing.push('an ambition');
+        out.textContent = 'Still to pick: ' + missing.join(', ') + '.';
+        out.classList.add('is-partial');
+        copyBtn.disabled = true;
+        return;
+      }
+      var aud = AUDIENCES[+a];
+      out.textContent =
+        'Use the inspired-design skill.\n' +
+        'Build ' + aud.thing + ' for ' + aud.who + ' so they can ' + aud.job + '.\n' +
+        'Personality: ' + f.toLowerCase() + '.\n' +
+        'Ambition: ' + m + '.\n' +
+        'Mode: Create. Design system: none.\n' +
+        'Done when: [write one checkable criterion].';
+      out.classList.add('is-filled');
+      copyBtn.disabled = false;
+    }
+
+    form.addEventListener('change', render);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    form.addEventListener('reset', function () {
+      // Let the browser clear the radios first, then show the empty state.
+      setTimeout(function () {
+        render();
+        var first = form.querySelector('input[name="audience"]');
+        if (first) first.focus();
+      }, 0);
     });
-  });
+
+    copyBtn.addEventListener('click', function () {
+      if (copyBtn.disabled) return;
+      copyText(out.textContent).then(function () {
+        copyBtn.textContent = 'Copied';
+        status.textContent = 'Copied';
+        copiedTimer = setTimeout(function () {
+          copyBtn.textContent = 'Copy brief';
+          status.textContent = '';
+          copiedTimer = null;
+        }, 2000);
+      }, function () {
+        status.textContent = FAILED;
+        selectText(out);
+      });
+    });
+
+    render();
+  }
+
+  // ---- Install command copy ----
+  var installBtn = document.getElementById('copy-install');
+  if (installBtn) {
+    var installStatus = document.getElementById('install-status');
+    var cmd = document.getElementById(installBtn.getAttribute('data-target'));
+    var t = null;
+    installBtn.addEventListener('click', function () {
+      if (t) { clearTimeout(t); t = null; }
+      copyText(cmd.textContent).then(function () {
+        installBtn.textContent = 'Copied';
+        installStatus.textContent = 'Copied';
+        t = setTimeout(function () {
+          installBtn.textContent = 'Copy command';
+          installStatus.textContent = '';
+        }, 2000);
+      }, function () {
+        installStatus.textContent = 'Could not copy. Select the command and copy it yourself.';
+        selectText(cmd);
+      });
+    });
+  }
 })();

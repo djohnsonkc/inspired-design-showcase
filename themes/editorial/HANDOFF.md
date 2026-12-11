@@ -1,63 +1,53 @@
-# Hand-off: Editorial theme (site root)
+# Hand-off: Editorial theme
 
-Built unattended from `BRIEF.md`, `content/site-content.md` and `themes/README.md` with the inspired-design skill. Plan: `PLAN.md` in this folder.
-
-## What was built
-
-- `index.html` at the site root, with `themes/editorial/assets/editorial.css`, `editorial.js`, three self-hosted font files and `LICENSES.md`.
-- Concept: the essay with a margin. Section headings hang in a left margin so scanning down it reads as the contents; the right column is a single reading measure (about 66 characters). The thesis, "Teach design judgment, not design taste.", is the one line allowed out of the measure, at display size with more space around it than anything else on the page.
+Skill: inspired-design, step 6 quality gate. Page: `themes/editorial/index.html`, with `assets/editorial.css`, `assets/editorial.js` and two Literata font files. Plan: `PLAN.md`.
 
 ## Decisions traced to the brief
 
-- Long-form serif (Literata, built for screen reading, with optical sizes) at 19 px body: "comfortable long-form reading; generous text size and line length control".
-- Hanging heads and a contents list in the margin beside the introduction: readers "scan first for the philosophy and how quality is judged".
-- No cards, icons, eyebrows, stats or hero calls to action: "must NOT become a marketing landing page with feature cards and hype".
-- Neutral paper rather than cream and a blue-pencil accent (the editor's tool) for links, focus and the current-theme mark only: avoids the warm-cream-serif-terracotta default; one color, one meaning.
-- Ambition Quiet (stated in the brief). Signature moment is still: the thesis setting.
-- Sections reordered within reason: examples and about-these-themes come before installation and compatibility, so the argument ends at the evidence. Every id appears once.
-- Header link to the comparison is labeled "Comparison" (short enough for 390 px); the content flow keeps "With and without the skill".
-- Light and dark follow the system preference; no separate toggle.
-- Sticky top bar (added after rendering; see "Changes made during the build" in `PLAN.md`) so the switcher can keep the reader's section mid-page. At narrow widths it tucks away while reading down and returns on scroll up or focus.
-
-## Borrowed from references
-
-None supplied. No outside direction was used.
-
-## Assumptions
-
-- "Links:" in the credits section is a list label, not content; the four links are present as a list without that label.
-- The copy buttons are omitted without JavaScript (commands remain selectable text).
-- Clipboard text on Windows uses CRLF line endings; this is the operating system's conversion of the exact command text.
+- Concept "the manifesto as a short, well-made book" comes straight from the brief's one-paragraph brief and its "unmistakable" line. Front matter (title page, edition notice holding the this-theme card, contents), seven chapters, colophon (the footer).
+- One reading column, about 62 characters per line, body 17px on phones and 19px from 768px, line height 1.62: the job is sustained reading.
+- One text face (Literata, built for long reading on screens), one cloth blue for the book's own marks; near-white paper rather than cream, to avoid this skill's habitual cream and terracotta look.
+- Motion is still: no transitions on the page, no smooth scrolling. Anchor jumps are instant.
+- Signature moment (still): a ribbon bookmark hangs over the title page on a first visit and over whichever section a link or `#<id>` opened. It appears; it never moves. Reduced-motion version is the same.
+- Light and dark follow the system preference; the switcher is tinted through its three properties in both.
+- The composer breaks out of the reading column at 1088px and wider so the brief sits beside the choices and updates in view. It is the one deliberate break of the column edge, along with the evidence table (48rem wide).
 
 ## Quality gate
 
-Rendered with Playwright Chromium (headless) against a local static server. Scripts in the build's `work/` folder.
+Foundation
+- Purpose: Pass. First screen is the title page (title, tagline, line) at 320, 768, 1280 and 1920 (screenshots); the contents page directly follows as section navigation.
+- Hierarchy: Pass. Levels seen in renders: title, chapter heading with margin numeral, claim or subhead, body, notices. Squint test on 1280 full-page render picks title, chapter headings, then claims.
+- Composition: Pass. One shared text edge at every width; the evidence table and composer break it on purpose at wide widths. Title page and colophon centered, the rest left aligned.
+- Affordance: Pass. Links underlined in cloth blue; buttons bordered; the disabled copy button is dashed and muted; the current edition is marked "Current" and is not styled as a link.
+- Workflow: Pass. Composer states verified in Chromium by script: empty text and disabled button; partial ("Still to pick: an audience, an ambition."); filled brief matching the manifesto's example; "Copied" for 2 seconds then back to "Copy brief", with "Copied" in a status region; copy failed (clipboard forced to reject) shows "Could not copy. Select the brief and copy it yourself." and selects the brief; Start over returns to empty. Clipboard content matched the brief (Windows converts line breaks to CRLF). Install command copy verified. Skip link, contents links and `#<id>` arrival verified (each tested section lands 16px from the top; `#footer` scrolls to the end of the page).
+- Accessibility: Pass, with limits. axe-core 4.x (WCAG 2.0/2.1/2.2 A and AA, best practice, label-content-name-mismatch enabled) found no violations at 1280 light and 390 dark. Keyboard pass by script: skip link, seven contents links, eight edition links, radio groups (arrow keys change choice, brief updates), visible 2px cloth outline on every stop. Targets at least 44px tall for contents rows, radios rows and buttons. Native radio rings are left to the browser (user-agent appearance). Screen reader not tested.
+- Responsiveness: Pass. No horizontal overflow at 320, 390, 768, 1280 and 1920, light and dark. At 640 and 1280 with root text at 200%, no overflow. The evidence table becomes labeled stacked rows below 640px. At 320 with text at 200% (beyond the SC 1.4.10 case) the page overflows by 92px; not fixed.
+- Content: Pass. Every manifesto section, list item, table row, command and link is present (scripted text comparison; remaining differences are composer templates held in the script and URLs held in hrefs). Nothing added except interface labels: "Skip to What the skill believes", "Contents", "Copy command", "Copied", and "Could not copy. Select the command and copy it yourself." for the install copy button, modeled on the manifesto's composer wording. The this-theme dimensions are the plan's positions. Commit 21b69f7 is written as the manifesto states; it was not checked against the actual skill commit used for this build.
+- Engineering: Pass. Static HTML, CSS and JS, no build, no dependencies. Switcher included unchanged with `data-theme="editorial"` and `../../switcher/` paths; its tint passed its own contrast check (no rejection attribute, no console warning). No requests outside the local server in any run. No em dashes in the page source or these documents. 144px clear under the last content at the end of the page.
 
-- Purpose: Pass. At 1280 x 800 the first screen shows the switcher, the three required links, the title, tagline and the full introduction; what-it-is and the philosophy follow with nothing unrelated between (screenshots light-1280-top, thesis-1280).
-- Hierarchy: Pass. Levels seen in render: title, thesis, hanging heads, h3, body, secondary notes. Thesis is the second strongest element after the title at both widths.
-- Composition: Pass. Two shared vertical edges (margin, column) on every section; the thesis is the single deliberate break. Narrow recomposes to one column with heads above text.
-- Affordance: Pass. Links are underlined blue; the current theme is ink, bold, with a bar above and no underline; informational text never uses the link color. Copy buttons share one style.
-- Workflow: Pass. Checked: skip link moves focus to main; Enter on Editorial does nothing; switching from `#quality` (1280) went to `themes/studio/#quality`, from `#ambition` at 390 to `themes/launch/#ambition`, from the top to `#introduction`; stored value is `editorial` on arrival and the chosen id on switch; with `localStorage` throwing, switching still navigates and no page errors; with JavaScript off the switcher links navigate and no copy buttons show; copy success puts the exact text on the clipboard, shows "Copied" and announces it; copy failure shows "Copy failed", explains, selects the command and announces it. Fragment arrival at `#philosophy`, `#installation` and `#credits` lands with the heading clear of the bar.
-- Accessibility: Pass for automated checks; manual items noted. axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice): zero violations in light and dark at 1280 and 390. Keyboard order verified: skip link, Editorial, Systems, Studio, Launch, Exhibit, Examples, Comparison, Skill repository, then contents. Focus ring visible (screenshot focus-switcher). Reflow: no horizontal overflow at 1280, 640 (200 percent zoom equivalent), 390 and 320. Screen reader not tested; WCAG conformance not claimed from automated checks alone.
-- Responsiveness: Pass. 1280, 640, 390 and 320 rendered; light and dark both inspected at 1280 and 390.
-- Content: Pass. Script compared every content line, list item and table cell of `site-content.md` with the page text; only list-label formatting differed (and the "Links:" label noted above). Commands reproduced exactly.
-- Engineering: Pass. No runtime requests outside the page's own origin (request log at four configurations). No build step. Fonts total about 236 KB in three files, roman preloaded, `font-display: swap`.
-- System fidelity: not applicable (Creative freedom, no existing system).
-- Distinctiveness: Pass with stated reasons. Reflex tells present by intent: serif on a light page (long reading, neutral paper, blue accent). No other Reflex tells found in the rendered page.
-- Craft: Pass. Curly quotes and apostrophes, balanced heading wraps, non-breaking "WCAG 2.2 AA", tabular step numbers. Fallback (Georgia via a size-adjusted face) rendered with fonts blocked; hierarchy and the thesis survive.
+Identity
+- System fidelity: Pass for the switcher (unchanged files, tinted only through the three properties, bottom-left clear). The page itself is Creative freedom.
+- Distinctiveness: Pass. Tell scan on the build: no cards, gradients, eyebrows, arrows, reveals or parallax. Kept with reasons: chapter numerals (the chapters are a read-in-order sequence the contents refers to); hairline rules (separate chapters and list rows; this is not a column layout); one "Current" badge (required). Serif on light paper is near the skill's habit; justified by the book subject and changed in paper and accent color.
+
+Polish
+- Craft: Pass, with one note. Curly quotes and apostrophes, old-style figures in text and tabular lining figures in tables, balanced heading wraps. Font fallback (font files blocked) rendered in Georgia with a size-adjusted fallback face and kept the layout; other platforms' fallbacks not rendered.
 
 ## Verified
 
-Screenshots at 1280 and 390 (light and dark, top and full page), 640 and 320 full page, thesis, installation and compatibility views, copy success and failure states, focus on the skip link and switcher, narrow bar tucked and returned, font-blocked fallback. axe runs, keyboard order, switcher behavior, storage blocked, JavaScript off, network log, reduced-motion computed transitions.
+Chromium (Playwright 1.66.0) against a local static server rooted at the site folder: screenshots at 320, 390, 768, 1280 and 1920 in light and dark; hash arrival for four sections; composer states including forced copy failure; keyboard tab order and radio operation; reduced motion (no running animations with the preference on); 200% text at 640 and 1280; axe-core; font loading and blocked-font fallback; external request count.
 
 ## Not verified
 
-- Cross-document View Transitions in a supporting browser (the target theme pages are not in this build folder), and their reduced-motion version; only the CSS is in place.
-- Screen reader announcement of the switcher and the copy status.
-- Fallback fonts on macOS, Linux, iOS or Android; only the Windows/Chromium fallback was rendered.
-- Firefox and Safari rendering.
-- Loading performance on a throttled connection.
+- Screen readers (announcements are in `role="status"` regions, but not heard).
+- Safari and Firefox, touch devices, forced colors mode, print.
+- Theme switching across themes end to end (other themes are not in this build folder).
+- Performance on a throttled profile (fonts total about 220 KB, roman preloaded, `font-display: swap`).
+
+## Assumptions
+
+- "Mark this theme as the current one" is met with `aria-current="page"` and a visible "Current" label.
+- The edition links use paths relative to this page (`../../` for Cinematic, `../<id>/` for the others).
 
 ## Suggestions beyond the deliverable
 
-- If the other themes name view transition elements, a shared name on the page title could give a calmer handoff between themes; nothing here depends on it.
+- None needed for the brief.
