@@ -32,7 +32,7 @@ Each theme shows what one version of the skill did with one brief. They are not 
 
 ## The switcher
 
-The switcher contract is in [switcher/README.md](switcher/README.md). It sits at the bottom-left of every theme, keeps your place when you switch, and can only be tinted, never restyled.
+The switcher contract is in [switcher/README.md](switcher/README.md). It sits at the bottom-left of every theme, opens each theme at its top when you switch, and can only be tinted, never restyled.
 
 ## Versions
 

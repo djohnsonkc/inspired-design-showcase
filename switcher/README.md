@@ -28,7 +28,7 @@ The script adds one element, `<inspired-switcher>`, to the end of `<body>`. Do n
 - The button opens a non-modal panel above it, listing all eight themes with a one-line brief each. The current theme is marked "Current" (and `aria-current="page"`); the theme visited before it is marked "Last visited".
 - Escape closes the panel and returns focus to the button. A click outside, or moving focus into the page, also closes it. There is no focus trap and no single-key shortcut.
 - Each theme has its own URL: the cinematic theme at the site root, the others at `themes/<id>/`.
-- Switching keeps the reader's place. The switcher tracks, from scrolling only, the section that holds a line 35% down the viewport, and opens the new theme at `#<that section id>`. Focus moving to the switcher does not change it. Any other link on the page that points at a theme (for example in the eight-designers section) gets the same treatment.
+- Switching always opens the new theme at its top. Panel links carry no `#` fragment, so every theme starts at its opening, the way its designer meant it to be first seen.
 - The last theme is remembered in `localStorage` only to mark it in the panel. The root always opens the cinematic theme.
 - Thumbnails: when `THUMBNAILS` in `switcher.js` is true, each item shows `switcher/thumbs/<id>.jpg`, a first-screen screenshot, loaded only when the panel first opens. When false, the panel is text only.
 
@@ -36,7 +36,7 @@ The script adds one element, `<inspired-switcher>`, to the end of `<body>`. Do n
 
 1. Include the two files as above, unchanged.
 2. Give each of the ten manifesto sections its fixed id, once, on the element that holds the section: `opening`, `this-theme`, `manifesto`, `how-it-works`, `evidence`, `eight-designers`, `try-it`, `install`, `questions`, `footer`.
-3. Use normal document scrolling for those sections, so their position on the page reflects reading position. A scroll-driven story is fine; a page that never scrolls the document, or puts the sections in an inner scroll container, breaks the reader's place.
+3. Open at the top when loaded with no `#` fragment: do not restore or jump to a saved scroll position on load.
 4. Let `#<id>` links land on each section when a page is opened with that hash.
 5. Leave room at the bottom-left: keep at least 72px of clear space under the last content on the page at every width, so the button never hides content when the page is scrolled to the end. Do not place other fixed controls in the bottom-left 220 by 72px area.
 6. Optionally tint it, and only through these three custom properties on `:root`:
@@ -62,7 +62,7 @@ Everything else (position, size, shape, type, spacing, behavior) is fixed. The c
 ### Short brief
 
 - Who: every visitor to every theme, including keyboard, screen reader and phone users.
-- Job: move between eight designs of the same content without losing their place.
+- Job: move between eight designs of the same content, each seen from its opening.
 - Feel: constant but not generic; present but not competing. It is the one element on the site no theme designer owns.
 - Ambition: Quiet. Finish lives in states and detail.
 
@@ -80,7 +80,7 @@ Everything else (position, size, shape, type, spacing, behavior) is fixed. The c
 ### Quality gate (on test pages, before the themes were built)
 
 - Accessibility: Pass. Keyboard: Tab reaches the button, Enter opens, Tab moves into the list, Escape closes and returns focus. Button has `aria-expanded` and `aria-controls`; accessible name starts with its visible label. Targets at least 44px tall. Screen reader not tested.
-- Workflow: Pass. Section kept across a switch (scrolled to `#evidence`, switched, landed on `#evidence`); focusing the button did not change it. Outside click closes.
+- Workflow: Pass. Scrolled to `#evidence`, switched, and the new theme opened at its top with no fragment. Outside click closes.
 - Responsiveness: Pass. No horizontal overflow at 320 with the panel open (screenshot).
 - Identity: Pass. A test page with hostile global `button` rules did not change the switcher.
 - Thumbnails: Pass. Generated from first-screen screenshots (1280 by 800, scaled to 288 by 180) after all eight themes were built, then switched on; the panel was rendered with them.

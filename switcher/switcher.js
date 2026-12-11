@@ -20,9 +20,6 @@
     { id: 'playful', name: 'Playful', brief: 'Warm, illustrated and interactive.', ambition: 'Balanced' }
   ];
 
-  var SECTION_IDS = ['opening', 'this-theme', 'manifesto', 'how-it-works', 'evidence',
-    'eight-designers', 'try-it', 'install', 'questions', 'footer'];
-
   var STORE_KEY = 'inspired-design-showcase:last-theme';
   var DEFAULT_TINT = { bg: '#16161a', text: '#f4f4f5', accent: '#9ecbff' };
 
@@ -50,55 +47,6 @@
     window.localStorage.setItem(STORE_KEY, current.id);
   } catch (e) { /* storage unavailable: no marker, nothing else changes */ }
   if (lastId === current.id) lastId = null;
-
-  // ---- Reader's place: the section last viewed while scrolling. ----
-  var section = null;
-  if (location.hash && SECTION_IDS.indexOf(location.hash.slice(1)) !== -1) {
-    section = location.hash.slice(1);
-  }
-
-  function readSection() {
-    var probe = window.innerHeight * 0.35;
-    var atBottom = window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 2;
-    var best = null, bestTop = -Infinity, nearest = null, nearestDist = Infinity;
-    for (var i = 0; i < SECTION_IDS.length; i++) {
-      var el = document.getElementById(SECTION_IDS[i]);
-      if (!el) continue;
-      var r = el.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) continue;
-      if (atBottom) {
-        // At the end of the page the last visible section is the one being read.
-        if (r.top < window.innerHeight && r.bottom > 0 && r.top > bestTop) {
-          best = SECTION_IDS[i]; bestTop = r.top;
-        }
-        continue;
-      }
-      if (r.top <= probe && r.bottom > probe && r.top > bestTop) {
-        best = SECTION_IDS[i]; bestTop = r.top;
-      }
-      var d = Math.min(Math.abs(r.top - probe), Math.abs(r.bottom - probe));
-      if (d < nearestDist) { nearest = SECTION_IDS[i]; nearestDist = d; }
-    }
-    return best || nearest;
-  }
-
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () {
-      ticking = false;
-      var s = readSection();
-      if (s && s !== section) { section = s; refreshLinks(); }
-    });
-  }
-
-  function withSection(url) {
-    var u = new URL(url.href);
-    u.hash = section ? section : '';
-    return u.href;
-  }
 
   // ---- Tint: three custom properties, contrast checked. ----
   function toRgb(value, probeEl) {
@@ -165,13 +113,12 @@
 
   var list = document.createElement('ul');
   list.className = 'sw-list';
-  var anchors = [];
 
   THEMES.forEach(function (t) {
     var li = document.createElement('li');
     var a = document.createElement('a');
     a.className = 'sw-item';
-    a.href = themeUrl(t.id).href;
+    a.href = themeUrl(t.id).href;   // no hash: a switch always opens at the top
     a.setAttribute('data-id', t.id);
     if (t.id === current.id) {
       a.setAttribute('aria-current', 'page');
@@ -214,7 +161,6 @@
     a.appendChild(text);
     li.appendChild(a);
     list.appendChild(li);
-    anchors.push({ el: a, url: themeUrl(t.id) });
   });
   panel.appendChild(list);
 
@@ -233,10 +179,6 @@
   wrap.appendChild(panel);
   root.appendChild(wrap);
 
-  function refreshLinks() {
-    anchors.forEach(function (x) { x.el.href = withSection(x.url); });
-  }
-
   var thumbsLoaded = false;
   function loadThumbs() {
     if (thumbsLoaded || !THUMBNAILS) return;
@@ -250,9 +192,6 @@
 
   function open() {
     if (isOpen()) return;
-    var s = readSection();
-    if (s) section = s;
-    refreshLinks();
     loadThumbs();
     panel.hidden = false;
     // Next frame so the entrance transition runs from the closed state.
@@ -302,33 +241,9 @@
     if (path.indexOf(host) === -1) close(false);
   });
 
-  // Any other link on the page that points at a theme also keeps the reader's place.
-  document.addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button !== 0) return;
-    var a = e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a) return;
-    var u;
-    try { u = new URL(a.href); } catch (err) { return; }
-    if (u.hash) return;
-    for (var i = 0; i < anchors.length; i++) {
-      var t = anchors[i].url;
-      if (u.origin === t.origin && u.pathname === t.pathname) {
-        var s = readSection();
-        if (s) section = s;
-        a.href = withSection(t);
-        return;
-      }
-    }
-  });
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-
   function mount() {
     document.body.appendChild(host);
     checkTint(host);
-    if (!section) section = readSection();
-    refreshLinks();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mount);
