@@ -85,6 +85,7 @@ crowd.innerHTML = crowdHTML();
 let introRunning = false;
 let introRaf = 0;
 let pieces = [];
+let lift = 0;
 
 function placeNoise() {
   const h = hero.getBoundingClientRect();
@@ -139,19 +140,23 @@ function introFrame(t) {
   const a = ease(seg(t, 0, 300)) * (1 - ease(seg(t, 1400, 1650)));
   prelude.style.opacity = String(a);
   prelude.style.transform = `translateY(${(1 - ease(seg(t, 0, 300))) * 12}px)`;
-  const m = ease(seg(t, 1650, 2250));
+  // On narrow screens the phone stays up until the six places settle, then steps
+  // down, and the headline arrives in the room it leaves.
+  const late = lift ? LATE : 0;
+  const m = ease(seg(t, 1650 + late, 2250 + late));
   main.style.opacity = String(m);
   main.style.transform = `translateY(${(1 - m) * 18}px)`;
-  note.style.opacity = String(ease(seg(t, 2100, 2500)));
+  note.style.opacity = String(ease(seg(t, 2100 + late, 2500 + late)));
   // 4. First light: the sun comes up as the noise clears
   hero.style.setProperty('--dawn', (0.12 + 0.88 * ease(seg(t, 1250, 2450))).toFixed(3));
   // The phone arrives first
   const s = ease(seg(t, 0, 650));
   stage.style.opacity = String(s);
-  stage.style.transform = `translateY(${(1 - s) * 28}px)`;
+  stage.style.transform = `translateY(${(1 - s) * 28 - lift * (1 - ease(seg(t, 2300, 2900)))}px)`;
 }
 
 const INTRO_END = 2550;
+const LATE = 800;
 
 function finishIntro() {
   if (!introRunning) return;
@@ -174,6 +179,10 @@ function startIntro() {
   if (reduce.matches) { root.classList.remove('intro'); return; }
   introRunning = true;
   demo.el.inert = true;
+  // On narrow screens the phone waits below the copy, out of sight. For the intro it
+  // stands just under the opening line, then steps down as the headline arrives.
+  lift = wide.matches ? 0 : Math.max(0, device.getBoundingClientRect().top - prelude.getBoundingClientRect().bottom - 24);
+  stage.style.transform = `translateY(${-lift}px)`;
   placeNoise();
   // Any input skips straight to the end: nobody waits on the show.
   ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach((ev) => addEventListener(ev, finishIntro, { capture: true, passive: true }));
@@ -182,7 +191,7 @@ function startIntro() {
     if (!introRunning) return;
     const t = now - t0;
     introFrame(t);
-    if (t >= INTRO_END) finishIntro();
+    if (t >= INTRO_END + (lift ? LATE : 0)) finishIntro();
     else introRaf = requestAnimationFrame(tick);
   };
   introRaf = requestAnimationFrame(tick);
@@ -244,12 +253,13 @@ demo.el.addEventListener('pointerdown', engage);
 demo.el.addEventListener('click', startTrying);
 
 // Every "Try the phone" brings you to the hero phone, facing you, ready to use.
+// On narrow screens the phone sits below the copy, so the page glides to it.
 document.querySelectorAll('[data-try]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   finishIntro();
-  glideTo(0);
-  engage();
   startTrying();
+  glideTo(wide.matches ? 0 : device.getBoundingClientRect().top + scrollY - header.offsetHeight - 12);
+  engage();
   const target = demo.state.view === 'home' ? $('.ph-tile', demo.el) : $('.ph-bar__title', demo.el);
   target?.focus({ preventScroll: true });
 }));

@@ -503,7 +503,9 @@ a { color: inherit; }
 }
 
 @media (max-width: 60em) {
-  .hero__grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'stage'; grid-template-rows: auto; min-height: 0; row-gap: 32px; padding-block: 40px 48px; }
+  .hero__grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'stage'; grid-template-rows: auto; min-height: 0; row-gap: 32px; padding-block: 16px 48px; }
+  /* The copy starts high, and the intro's opening line sits where the headline will */
+  .hero__prelude, .hero__main { align-self: start; }
   .hero__hint { order: -1; margin: 0 0 16px; }
   /* Touch-sized screens: the phone faces you from the start, sized to use */
   .hero__device, .hero.is-engaged .hero__device { --device-w: min(390px, 100%); transform: none; }
