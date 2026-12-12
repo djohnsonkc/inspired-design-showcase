@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Friendly marketing site. Expressive where it sells the idea; the phone
+   inside it stays calm.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 92px; }
+body {
+  margin: 0;
+  background: var(--day);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 1.1875rem;   /* 19px: the page's readers include the phone's readers */
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, svg { display: block; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(16px, 5vw, 64px); }
+
+.skip {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  padding: 12px 18px; border-radius: 10px;
+  background: var(--ink); color: var(--day); font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+.concept-bar {
+  padding: 9px 16px;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-feedback), box-shadow var(--t-feedback), transform var(--t-feedback) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn--porch { background: var(--porch); color: var(--ink); box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
+.btn--porch:hover { background: #FFC260; }
+.btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn--line:hover { background: rgba(21,32,43,.06); }
+.btn--line-light { background: transparent; color: var(--on-dark); box-shadow: inset 0 0 0 2px var(--on-dark-soft); }
+.btn--line-light:hover { background: rgba(255,255,255,.08); }
+.btn--sm { min-height: 48px; padding: 0 22px; font-size: 1.0625rem; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--day);
+  transition: box-shadow var(--t-state);
+}
+.site-header { color: var(--ink); transition: box-shadow var(--t-state), background-color var(--t-state), color var(--t-state); }
+.site-header.is-scrolled { box-shadow: 0 1px 0 rgba(21,32,43,.12); }
+/* Over the hero the header is part of the sky: no bar, just the brand and the nav.
+   Once the page scrolls, a veil keeps it readable over the hero's own words. */
+.site-header.is-dark { background: transparent; color: var(--on-dark); box-shadow: none; }
+.site-header.is-dark.is-scrolled { background: rgba(14,19,48,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(185,193,224,.14); }
+.site-header.is-dark .brand { color: var(--on-dark); }
+.site-header.is-dark .site-nav a:hover { background: rgba(255,255,255,.1); }
+.site-header.is-dark :focus-visible { outline-color: var(--porch); }
+.site-header__inner { display: flex; align-items: center; gap: 24px; min-height: 92px; }
+.site-header__cta { margin-left: 16px; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
+
+/* The wordmark: Friendly, smiling, and what it is */
+.wordmark {
+  display: inline-flex; align-items: baseline;
+  padding-bottom: 0.32em;
+  font-family: var(--font-display);
+  font-size: 2rem; line-height: 1; letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 48;
+  white-space: nowrap;
+}
+.wordmark__name { position: relative; font-weight: 720; }
+.wordmark__smile {
+  position: absolute; left: 24%; top: 100%; margin-top: 0.06em;
+  width: 50%; height: auto; overflow: visible;
+  fill: var(--smile);
+}
+.wordmark__kind { margin-left: 0.2em; font-weight: 420; letter-spacing: -0.02em; }
+.wordmark__tm { align-self: flex-start; margin: 0.02em 0 0 0.06em; font-family: var(--font-read); font-size: 0.32em; font-weight: 700; letter-spacing: 0; }
+
+.site-nav { margin-left: auto; }
+.site-nav ul { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.site-nav a { white-space: nowrap; display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 1.0625rem; }
+.site-nav a:hover { background: rgba(21,32,43,.07); }
+
+/* ---------- Shared type ---------- */
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1rem + 4.2vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.028em;
+  font-variation-settings: 'opsz' 96;
+  text-wrap: balance;
+}
+.lede { font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem); line-height: 1.5; color: var(--ink-soft); max-width: 38ch; text-wrap: pretty; }
+
+/* ==========================================================================
+   Hero: dark stage. The noise of a typical phone settles into six places,
+   then the phone itself is the demo. It rests at an angle and turns to face
+   you while you use it.
+   ========================================================================== */
+
+.hero {
+  --dawn: 1;   /* 0 = before first light, 1 = sunrise. The intro raises it. */
+  --range-h: clamp(150px, 26vh, 300px);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--on-dark);
+  /* The sky starts behind the header, so the nav sits in it */
+  margin-top: -92px;
+  padding-top: 92px;
+  background: linear-gradient(180deg, var(--dawn-0) 0%, var(--dawn-1) 34%, var(--dawn-2) 62%, var(--dawn-3) 80%, var(--dawn-4) 96%);
+}
+.hero__sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* Before first light the warm horizon is hidden under night */
+.hero__sky::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--dawn-0), var(--dawn-1) 60%, #20285A);
+  opacity: calc(1 - var(--dawn));
+}
+/* The sun rests in the low valley between the ranges, below the phone's left shoulder */
+.hero__sun {
+  position: absolute; left: 49%; bottom: calc(var(--range-h) * 0.4);
+  width: min(130vw, 1600px); aspect-ratio: 2;
+  translate: -50% calc(50% + (1 - var(--dawn)) * 22%);
+  background:
+    radial-gradient(closest-side, #FFFBEA 0%, #FFF0C2 4%, #FFD27F 8%, rgba(255,170,90,.85) 14%, rgba(244,138,86,.5) 26%, rgba(200,108,116,.2) 48%, rgba(122,85,132,0) 74%);
+  opacity: var(--dawn);
+}
+.hero__range { filter: brightness(calc(0.5 + 0.5 * var(--dawn))); position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: var(--range-h); }
+.hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-areas: '. stage' 'copy stage' '. stage';
+  grid-template-rows: 1fr auto 1fr;
+  column-gap: 40px;
+  min-height: max(640px, calc(100svh - 134px));
+  padding-block: clamp(24px, 4vh, 48px);
+}
+.hero__copy { grid-area: copy; position: relative; z-index: 4; display: grid; container-type: inline-size; }
+.hero__prelude, .hero__main { grid-area: 1 / 1; align-self: center; }
+.hero__prelude {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1rem + 4.4vw, 5.25rem);
+  font-weight: 640; line-height: 0.98; letter-spacing: -0.022em;
+  font-variation-settings: 'opsz' 96;
+  text-wrap: balance;
+  max-width: 11ch;
+  opacity: 0; visibility: hidden;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 12.4cqi, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  font-variation-settings: 'opsz' 96;
+}
+.hero__line { display: block; text-wrap: balance; }
+/* What the hero says: the promise, or a word about the place open on the phone.
+   Both share one cell, so swapping never moves the buttons. */
+.hero__say { display: grid; margin-top: clamp(20px, 2.6vw, 32px); }
+.hero__default, .hero__context { grid-area: 1 / 1; transition: opacity 180ms var(--ease-out), visibility 0s; }
+.hero__say.is-context .hero__default, .hero__say:not(.is-context) .hero__context { opacity: 0; visibility: hidden; transition: opacity 180ms var(--ease-out), visibility 0s linear 180ms; }
+.hero__lede { font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem); line-height: 1.4; color: #DCE1F4; max-width: 26ch; text-wrap: pretty; }
+.hero__context { max-width: 30ch; }
+.hero__points { list-style: none; margin: clamp(20px, 2.2vw, 28px) 0 0; padding: 0; display: grid; gap: 14px; font-size: clamp(1.1875rem, 1rem + 0.4vw, 1.375rem); }
+.hero__points li { display: flex; align-items: center; gap: 16px; }
+.hero__points li::before {
+  content: ''; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--smile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 20px no-repeat;
+  box-shadow: 0 4px 12px -4px rgba(47,111,224,.7);
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: clamp(28px, 3.4vw, 40px); }
+
+.hero__stage { grid-area: stage; position: relative; z-index: 2; display: grid; justify-items: center; align-content: center; perspective: 1800px; padding-block: 16px 8px; }
+.hero__device {
+  --device-w: clamp(260px, min(26vw, calc((100svh - 330px) / 2.1)), 390px);
+  transform-style: preserve-3d;
+  transform: rotateY(-17deg) rotateX(6deg) rotateZ(1.5deg);
+  transition: transform 520ms var(--ease-out);
+}
+.hero.is-engaged .hero__device { transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg); }
+.hero__device .device__body {
+  transform-style: preserve-3d;
+  /* Rim light: the dusk-blue body would otherwise disappear into the dusk */
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,0) 30%, rgba(0,0,0,0) 68%, rgba(255,214,150,.3)),
+    linear-gradient(160deg, #3A4880, #222D5A 55%, #1A2249);
+  box-shadow:
+    inset 0 0 0 0.35cqw rgba(214,222,255,.4),
+    inset 0 0 0 0.9cqw rgba(0,0,0,.35),
+    0 0 0 1px rgba(185,193,224,.22),
+    0 4cqw 10cqw -2cqw rgba(0,0,0,.55);
+}
+.device__edge {
+  position: absolute; inset: 0;
+  border-radius: 15.5cqw;
+  background: linear-gradient(90deg, #0A0E24, #232C55 50%, #0A0E24);
+  transform: translateZ(calc(var(--i) * -0.55cqw));
+}
+.hero__device .device__screen { transform: translateZ(0.2px); }
+.hero__floor {
+  width: clamp(220px, 24vw, 360px); height: 40px; margin-top: -18px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,190,90,.28), rgba(255,178,56,0));
+  filter: blur(8px);
+  pointer-events: none;
+}
+.hero__hint {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 6px; padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  box-shadow: inset 0 0 0 1px rgba(185,193,224,.3);
+  font-weight: 700; font-size: 1.0625rem;
+  transition: opacity var(--t-state), transform var(--t-state) var(--ease-out);
+}
+.hero__hint-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--porch); box-shadow: 0 0 0 4px rgba(255,178,56,.22); }
+.hero.is-trying .hero__hint { display: none; }
+.intro .hero__hint { opacity: 0; }
+/* After the reveal, Try the phone hops once to point at the next step (requested; never repeats) */
+.hero.is-bouncing .hero__actions .btn--porch { animation: cta-bounce 760ms var(--ease-out); }
+@keyframes cta-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-10px); }
+  55% { transform: translateY(0); }
+  72% { transform: translateY(-4px); }
+  86% { transform: translateY(0); }
+}
+/* A one-time cue after the intro: the phone turns toward you, then settles back */
+.hero.is-nudging .hero__device { animation: hero-nudge 1100ms var(--ease-in-out); }
+@keyframes hero-nudge {
+  45% { transform: rotateY(-5deg) rotateX(2deg) rotateZ(0.5deg); }
+}
+.hero__note { margin-top: 8px; font-size: 1rem; color: var(--on-dark-soft); text-align: center; }
+.hero :where(.hero__copy, .hero__note) :focus-visible { outline-color: var(--porch); }
+
+/* The crowded screen that the intro clears away */
+.crowd {
+  position: absolute; inset: 0;
+  padding: 18% 7% 8%;
+  background: linear-gradient(170deg, #3B2D6B, #1E3A5F 55%, #4A2448);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: min-content;
+  gap: 5.5% 7%;
+  align-content: start;
+  container-type: inline-size;
+}
+.crowd--overlay { z-index: 4; display: none; pointer-events: none; }
+.intro .crowd--overlay { display: grid; }
+.crowd__banner {
+  position: absolute; left: 4%; right: 4%; top: 6.5%;
+  padding: 2.6cqw 3.4cqw;
+  border-radius: 4cqw;
+  background: rgba(255,255,255,.92);
+  color: #222;
+  font-family: system-ui, sans-serif;
+  font-size: 3.4cqw; line-height: 1.25;
+  display: flex; gap: 2.6cqw; align-items: center;
+  box-shadow: 0 2cqw 4cqw rgba(0,0,0,.3);
+}
+.crowd__banner b { display: block; font-size: 3.6cqw; }
+.crowd__banner i { flex: none; width: 7cqw; height: 7cqw; border-radius: 2cqw; background: #8A5CF6; }
+.crowd__app { position: relative; aspect-ratio: 1; border-radius: 24%; background: var(--a); box-shadow: inset 0 -1.2cqw 0 rgba(0,0,0,.15); }
+.crowd__app::after { content: ''; position: absolute; inset: 28%; border-radius: var(--r, 50%); border: 1.6cqw solid rgba(255,255,255,.85); }
+.crowd__app b {
+  position: absolute; top: -18%; right: -18%;
+  min-width: 42%; padding: 0 1cqw; height: 42%;
+  display: grid; place-items: center;
+  border-radius: 99px; background: #D42A20; color: #fff;
+  font: 700 3cqw/1 system-ui, sans-serif;
+}
+
+/* Notifications and icons that crowd the stage during the intro */
+.hero__noise { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.noise {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.noise--card {
+  width: clamp(180px, 15vw, 240px);
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.95);
+  color: #1d1d1f;
+  font-family: system-ui, sans-serif;
+  font-size: 14px; line-height: 1.3;
+  box-shadow: 0 12px 30px rgba(0,0,0,.4);
+}
+.noise--card i { flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--a); }
+.noise--card b { display: block; font-size: 14px; margin-bottom: 2px; }
+.noise--app { width: clamp(38px, 3.4vw, 52px); aspect-ratio: 1; border-radius: 24%; background: var(--a); box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+.noise--app::after { content: ''; position: absolute; inset: 28%; border-radius: var(--r, 50%); border: 3px solid rgba(255,255,255,.85); }
+.noise--dot { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 99px; background: #D42A20; color: #fff; font: 700 14px/28px system-ui, sans-serif; text-align: center; }
+
+/* Before the script runs: the first frame of the intro, not the last */
+.intro .hero { --dawn: 0.12; }
+.intro .hero__prelude { opacity: 1; visibility: visible; }
+.intro .hero__main, .intro .hero__note { opacity: 0; }
+
+/* ==========================================================================
+   Places: the phone holds still while the story moves past it
+   ========================================================================== */
+
+.places { padding-block: clamp(96px, 12vw, 160px) 40px; }
+/* The intro heads the left column, so the phone stands beside the title from the first look */
+.places__intro { display: grid; gap: 24px; }
+.places__intro .section-title { font-size: clamp(2.25rem, 1rem + 3.4vw, 4rem); }
+.places__story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+/* The first stop follows the intro directly instead of floating mid-screen */
+.places__intro + .passage { min-height: 0; justify-content: flex-start; padding-block: clamp(48px, 7vh, 80px) 25vh; }
+.passage {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 30rem;
+  padding-block: 48px;
+}
+.passage h3 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1rem + 2.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 72;
+  margin-top: 20px;
+  text-wrap: balance;
+}
+.passage > p:not(.sign) { margin-top: 20px; color: var(--ink-soft); text-wrap: pretty; }
+.passage strong { color: var(--ink); }
+.sign { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; }
+.sign__disc { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #fff; transition: transform var(--t-state) var(--ease-out), box-shadow var(--t-state); }
+.sign__disc svg { width: 22px; height: 22px; }
+.sign__disc--porch { background: var(--porch); color: var(--ink); }
+.passage.is-active .sign__disc { box-shadow: 0 0 0 5px var(--day), 0 0 0 7px var(--c); }
+
+.places__stage { position: relative; }
+.places__device { --device-w: min(370px, 35vh, 100%); position: sticky; top: max(132px, calc(50vh - min(370px, 35vh) * 1.09 + 38px)); margin-inline: auto; }
+.passage__phone { display: none; }
+
+/* Highlights that point at the part of the phone a passage talks about */
+.ph[data-hl='bar'] .ph-bar__btn { box-shadow: 0 0 0 0.2em var(--ph-sheet), 0 0 0 0.42em var(--porch-deep); background: #FFF1D6; }
+.ph[data-hl='rest'] [data-dest='phone'],
+.ph[data-hl='rest'] [data-dest='messages'],
+.ph[data-hl='rest'] [data-dest='camera'],
+.ph[data-hl='rest'] [data-dest='photos'] { opacity: 0.4; }
+.ph[data-hl='rest'] [data-dest='navigation'],
+.ph[data-hl='rest'] [data-dest='weather'],
+.ph[data-hl='rest'] [data-dest='apps'] { box-shadow: inset 0 0 0 0.16em var(--c-weather), 0 0.75em 1.5em -1em rgba(21,32,43,.35); }
+.ph .ph-tile, .ph .ph-allapps { transition: opacity var(--t-state), box-shadow var(--t-state), transform var(--t-feedback) var(--ease-out); }
+
+/* ==========================================================================
+   Promises: big statements, set like signage
+   ========================================================================== */
+
+.promises { background: var(--paper); padding-block: clamp(96px, 12vw, 168px); }
+.promises__title { max-width: 14ch; }
+.promises__list { margin-top: clamp(48px, 6vw, 88px); display: grid; }
+.promise {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 16px 64px;
+  align-items: baseline;
+  padding-block: clamp(28px, 3.4vw, 44px);
+  border-top: 2px solid var(--ink);
+}
+.promise dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+  font-weight: 650; line-height: 1.02; letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 72;
+  text-wrap: balance;
+}
+.promise dd { color: var(--ink-soft); max-width: 30ch; }
+
+/* ==========================================================================
+   People: parity, so three equal columns on purpose
+   ========================================================================== */
+
+.people { padding-block: clamp(96px, 12vw, 160px); }
+.people__intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px 64px; align-items: end; }
+
+.owners { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); }
+/* Each card: the person, then their own home screen overlapping the photo */
+.owner {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(21,32,43,.06), 0 24px 48px -32px rgba(21,32,43,.35);
+}
+.owner__photo { display: block; width: 100%; height: auto; aspect-ratio: 443 / 165; object-fit: cover; }
+.owner__body { min-height: 84cqw; padding: 8cqw 54cqw 7cqw 7cqw; }
+.owner__body::before { content: ''; display: block; width: 32px; height: 4px; border-radius: 2px; background: var(--porch); margin-bottom: 18px; }
+.owner__name { font-family: var(--font-display); font-size: clamp(1.5rem, 7.2cqw, 2rem); font-weight: 660; line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'opsz' 48; }
+.owner__body p { margin-top: 12px; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-soft); }
+.owner__device { position: absolute; right: 6cqw; bottom: 6cqw; --device-w: 44cqw; }
+.owners__note { margin-top: 32px; text-align: center; font-size: 1rem; color: var(--muted); }
+
+/* ==========================================================================
+   Closing: dusk, and the porch light is on
+   ========================================================================== */
+
+.closing { background: linear-gradient(180deg, var(--dusk) 0%, var(--dusk-deep) 100%); color: var(--on-dark); padding-block: clamp(96px, 12vw, 176px); overflow: clip; }
+.closing__grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
+.closing__house {
+  justify-self: center;
+  --hw: clamp(150px, 18vw, 240px);
+  width: var(--hw);
+  aspect-ratio: 26 / 30.5;
+  padding: calc(var(--hw) * 0.15) calc(var(--hw) * 0.2);
+  border-radius: calc(var(--hw) * 0.26);
+  background: linear-gradient(160deg, #2E3A66, #1B2447);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.12), 0 40px 80px -30px rgba(0,0,0,.6);
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: calc(var(--hw) * 0.1);
+}
+.closing__house span {
+  border-radius: 22%;
+  background: #2A345C;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+  transition: background 700ms var(--ease-out), box-shadow 900ms var(--ease-out);
+}
+.closing.is-lit .closing__house span { background: var(--porch); box-shadow: 0 0 22px rgba(255,178,56,.55), 0 0 60px rgba(255,178,56,.25); }
+.closing.is-lit .closing__house span:nth-child(2) { transition-delay: 180ms; }
+.closing.is-lit .closing__house span:nth-child(3) { transition-delay: 360ms; }
+.closing.is-lit .closing__house span:nth-child(4) { transition-delay: 540ms; }
+.closing.is-lit .closing__house span:nth-child(5) { transition-delay: 720ms; }
+.closing.is-lit .closing__house span:nth-child(6) { transition-delay: 900ms; }
+.closing__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem);
+  font-weight: 700; line-height: 0.96; letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 96;
+  text-wrap: balance;
+  max-width: 13ch;
+}
+.closing__text { margin-top: 24px; font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem); color: var(--on-dark-soft); max-width: 34ch; }
+.closing .btn { margin-top: 36px; }
+.closing :focus-visible, .site-footer :focus-visible { outline-color: var(--porch); }
+
+/* ---------- Footer ---------- */
+
+.site-footer { background: var(--dusk-deep); color: var(--on-dark-soft); padding-block: 48px 56px; font-size: 1rem; }
+.site-footer__inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 48px; align-items: start; border-top: 1px solid rgba(185,193,224,.25); padding-top: 40px; }
+.brand--footer { color: var(--on-dark); }
+.brand--footer .wordmark { font-size: 1.625rem; }
+.site-footer__text { display: grid; gap: 12px; max-width: 62ch; }
+.site-footer__text strong { color: var(--on-dark); }
+.site-footer__legal { padding-top: 12px; border-top: 1px solid rgba(185,193,224,.16); font-size: 0.9375rem; }
+.site-footer__top { color: var(--on-dark); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ==========================================================================
+   Responsive recomposition
+   ========================================================================== */
+
+@media (max-width: 67.5em) {
+  .site-nav { display: none; }
+  .site-header__inner { justify-content: space-between; }
+}
+@media (max-width: 35em) {
+  .site-header__inner { min-height: 76px; gap: 12px; }
+  .hero { margin-top: -76px; padding-top: 76px; }
+  html { scroll-padding-top: 76px; }
+  .wordmark { font-size: 1.625rem; }
+}
+
+@media (max-width: 60em) {
+  .hero__grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'stage'; grid-template-rows: auto; min-height: 0; row-gap: 32px; padding-block: 40px 48px; }
+  .hero__hint { order: -1; margin: 0 0 16px; }
+  /* Touch-sized screens: the phone faces you from the start, sized to use */
+  .hero__device, .hero.is-engaged .hero__device { --device-w: min(390px, 100%); transform: none; }
+  .hero__device .device__screen { aspect-ratio: auto; height: min(calc(100cqw * 2.06), calc(100svh - 96px)); min-height: 540px; }
+  .noise--card { width: 170px; font-size: 13px; padding: 10px 12px; }
+
+  .places__intro, .people__intro { grid-template-columns: 1fr; }
+  .places__story { display: block; }
+  .places__intro + .passage { padding-block: 56px 16px; }
+  .places__stage { display: none; }
+  .passage { min-height: 0; max-width: 36rem; padding-block: 56px 16px; }
+  .passage__phone { display: block; margin-top: 36px; }
+  .passage__phone .device { --device-w: min(270px, 74vw); margin-inline: auto; }
+
+  .promise { grid-template-columns: 1fr; }
+
+  .owners { grid-template-columns: minmax(0, 30rem); justify-content: center; gap: 28px; }
+
+
+  .closing__grid { grid-template-columns: 1fr; }
+  .closing__house { justify-self: start; --hw: 120px; }
+
+  .site-footer__inner { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 35em) {
+  body { font-size: 1.125rem; }
+  .concept-bar { font-size: 0.9375rem; text-align: left; }
+  .btn { width: 100%; }
+  .btn--sm { width: auto; }
+  .site-header .btn--sm { padding: 0 18px; }
+  .hero__actions { flex-direction: column; }
+}
+
+/* ==========================================================================
+   Reduced motion: same story, no movement
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__device { transition: none; }
+  .hero.is-nudging .hero__device, .hero.is-bouncing .hero__actions .btn--porch { animation: none; }
+  .hero__default, .hero__context { transition: none; }
+  .closing__house span { transition: none !important; }
+  .btn:active { transform: none; }
+}

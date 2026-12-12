@@ -31,6 +31,12 @@ This repo holds outputs of the skill, not the skill itself.
 - `switcher/README.md` is the contract. Every theme includes `switcher/switcher.js` and `switcher/switcher.css` unchanged.
 - Themes may tint it only through `--switcher-bg`, `--switcher-text` and `--switcher-accent`.
 
+## Demos
+
+- `demos/<id>/` holds standalone projects built with the skill, outside the zen garden. Each is self-contained, with its own README, content and assets.
+- Demos do not use the manifesto or the switcher, and the theme rules above do not apply to them.
+- The same rule holds: demos are illustrations, never references for the skill.
+
 ## Records
 
 - Each theme folder `themes/<id>/` holds `BRIEF.md`, `PLAN.md` (the skill's plan), `HANDOFF.md` (the skill's quality gate report) and `ABOUT.md` (skill commit, model, build date, tokens used, and any recorded fixes).
@@ -47,6 +53,7 @@ themes/<id>/BRIEF.md          Each theme's brief
 content/manifesto.md          The single source of every word
 switcher/                     The shared switcher and its contract
 switcher/thumbs/              First-screen thumbnails used by the switcher
+demos/<id>/                   Standalone demos built with the skill
 ```
 
 ## House style for docs

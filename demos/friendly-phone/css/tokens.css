@@ -1,0 +1,89 @@
+/* Friendly brand tokens, shared by the marketing site and the phone UI. */
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../assets/fonts/atkinson-hyperlegible-next-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../assets/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+/* Metric-adjusted fallbacks so text does not jump when the fonts arrive. */
+@font-face {
+  font-family: 'Atkinson Fallback';
+  src: local('Segoe UI'), local('Helvetica Neue'), local('Arial');
+  size-adjust: 104%;
+  ascent-override: 92%;
+}
+/* The display face's key quality is its heavy weight; keep it on fallback. */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Segoe UI Bold'), local('SegoeUI-Bold'), local('Helvetica Neue Bold'), local('HelveticaNeue-Bold'), local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 500 900;
+  size-adjust: 95%;
+  ascent-override: 98%;
+}
+
+:root {
+  /* Fields */
+  --day: #F2F4F1;
+  --day-deep: #E4E9E2;
+  --paper: #FFFFFF;
+  --night: #0D1129;
+  --dusk: #1B2447;
+  --dusk-deep: #121936;
+
+  /* Text */
+  --ink: #15202B;
+  --ink-soft: #46525E;
+  --muted: #5A6672;
+  --on-dark: #F2F4F1;
+  --on-dark-soft: #B9C1E0;
+
+  /* Accent: the porch light */
+  --porch: #FFB238;
+  --porch-deep: #F29A12;
+
+  /* The smile: brand blue, bright enough to hold on the dawn sky */
+  --smile: #4C8DF6;
+  --smile-deep: #2F6FE0;
+
+  /* Dawn: the hero sky, from night to the horizon */
+  --dawn-0: #0E1330;
+  --dawn-1: #1A2350;
+  --dawn-2: #343A72;
+  --dawn-3: #7A5584;
+  --dawn-4: #E08A55;
+
+  /* Wayfinding: one color per place, everywhere */
+  --c-phone: #1D7F46;
+  --c-messages: #2459C2;
+  --c-camera: #3A4350;
+  --c-photos: #B8336A;
+  --c-navigation: #0B7480;
+  --c-weather: #B86E00;
+  --c-games: #6B46C1;
+  --c-music: #C2410C;
+  --c-calendar: #B4233C;
+  --c-ink: #15202B;
+  --alert: #C9302C;
+
+  /* Type */
+  --font-read: 'Atkinson Hyperlegible Next', 'Atkinson Fallback', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Bricolage Fallback', system-ui, sans-serif;
+
+  /* Motion roles */
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-feedback: 140ms;
+  --t-state: 200ms;
+  --t-sheet: 280ms;
+  --t-entrance: 1100ms;
+
+  --focus: #1F4FD1;
+}

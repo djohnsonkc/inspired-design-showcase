@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friendly Phone: Keep it simple. Keep it consistent. (Design concept)</title>
+  <meta name="description" content="Friendly is a design concept for a smartphone built around six things you use every day, always in the same place. Try the interactive demo.">
+  <meta name="theme-color" content="#111735">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Play the intro on every load and refresh, except with reduced motion or
+    // when arriving at a section link. A refresh starts at the top so it's seen.
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash.replace('#top', '')) {
+        d.classList.add('intro');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 32'%3E%3Crect x='1' y='.75' width='26' height='30.5' rx='7' fill='%231B2447'/%3E%3Cg fill='%23F2F4F1'%3E%3Crect x='7' y='4.5' width='6' height='6' rx='1.6' fill='%23FFB238'/%3E%3Crect x='15' y='4.5' width='6' height='6' rx='1.6'/%3E%3Crect x='7' y='12.5' width='6' height='6' rx='1.6'/%3E%3Crect x='15' y='12.5' width='6' height='6' rx='1.6'/%3E%3Crect x='7' y='20.5' width='6' height='6' rx='1.6'/%3E%3Crect x='15' y='20.5' width='6' height='6' rx='1.6'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <aside class="concept-bar" aria-label="Concept notice"><p>Friendly Phone is a design concept. It isn’t a real phone or mobile service.</p></aside>
+
+  <header class="site-header is-dark" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" aria-label="Friendly Phone, back to top">
+        <span class="wordmark" aria-hidden="true"><span class="wordmark__name">Friendly<svg class="wordmark__smile" viewBox="0 0 100 24" focusable="false"><path d="M3 4.5C30 22 70 22 97 4.5C99.2 3 101 5.6 99.2 7.6C72 29 28 29 0.8 7.6C-1 5.6 0.8 3 3 4.5Z"/></svg></span> <span class="wordmark__kind">Phone</span><span class="wordmark__tm">™</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#places">How it works</a></li>
+          <li><a href="#promises">Why it’s simpler</a></li>
+          <li><a href="#people">Who it’s for</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--porch btn--sm site-header__cta" href="#top" data-try>Try the phone</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero: the noise settles into six places, then the phone is yours to use -->
+    <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+      <div class="hero__sky" aria-hidden="true">
+        <div class="hero__sun"></div>
+        <svg class="hero__range" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="range-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6896"/><stop offset=".55" stop-color="#4E4A7E"/><stop offset="1" stop-color="#363A6C"/></linearGradient>
+            <linearGradient id="range-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4A80"/><stop offset="1" stop-color="#262B55"/></linearGradient>
+            <linearGradient id="range-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232A52"/><stop offset="1" stop-color="#121733"/></linearGradient>
+          </defs>
+          <path fill="url(#range-far)" d="M0 150 L70 128 L130 140 L210 98 L290 132 L360 118 L430 150 L520 168 L600 176 L700 190 L800 182 L880 160 L960 150 L1040 118 L1110 104 L1170 70 L1220 86 L1290 112 L1360 98 L1440 120 V320 H0 Z"/>
+          <path fill="url(#range-mid)" d="M0 196 L90 172 L170 186 L250 158 L330 182 L420 200 L520 214 L640 232 L760 236 L860 222 L960 208 L1050 186 L1150 164 L1240 178 L1320 158 L1440 176 V320 H0 Z"/>
+          <path fill="url(#range-near)" d="M0 250 L120 226 L240 244 L360 236 L480 256 L620 270 L760 274 L900 264 L1020 248 L1140 232 L1260 246 L1360 236 L1440 244 V320 H0 Z"/>
+        </svg>
+      </div>
+      <div class="hero__noise" data-noise aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="hero__prelude" aria-hidden="true">Life is complicated enough.</p>
+          <div class="hero__main">
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__line">A simpler phone</span>
+              <span class="hero__line">for everyday life.</span>
+            </h1>
+            <div class="hero__intro">
+              <div class="hero__say">
+                <div class="hero__default" data-say-default>
+                  <p class="hero__lede">The essentials you use most, right where you need&nbsp;them.</p>
+                  <ul class="hero__points">
+                    <li>Easy to use</li>
+                    <li>A clean, consistent layout</li>
+                    <li>Built for all ages</li>
+                  </ul>
+                </div>
+                <p class="hero__lede hero__context" data-lede aria-live="off" hidden></p>
+              </div>
+              <div class="hero__actions">
+                <a class="btn btn--porch" href="#top" data-try>Try the phone</a>
+                <a class="btn btn--line-light" href="#places">See how it works</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stage" data-hero-stage>
+          <div class="device hero__device" data-hero-device>
+            <div class="device__body">
+              <span class="device__edge" style="--i:1"></span><span class="device__edge" style="--i:2"></span><span class="device__edge" style="--i:3"></span><span class="device__edge" style="--i:4"></span><span class="device__edge" style="--i:5"></span><span class="device__edge" style="--i:6"></span><span class="device__edge" style="--i:7"></span><span class="device__edge" style="--i:8"></span>
+              <div class="device__screen">
+                <div data-phone="demo"></div>
+                <div class="crowd crowd--overlay" data-crowd data-crowd-layer aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="hero__floor" aria-hidden="true"></div>
+          <p class="hero__hint" data-hint><span class="hero__hint-dot" aria-hidden="true"></span><span data-hint-text>Move your pointer over the phone to try it.</span></p>
+          <p class="hero__note">A working demo. Nothing is dialed, sent or saved.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The six places, told with a phone that stays put ------------------ -->
+    <section class="places" id="places" aria-labelledby="places-title">
+      <div class="wrap">
+        <div class="places__story">
+          <div class="places__passages">
+            <header class="places__intro">
+              <h2 class="section-title" id="places-title">Everything you need, right where you left it.</h2>
+              <p class="lede">Updates move things around. Menus hide what you need. Friendly gives Phone, Messages, Camera, Photos, Navigation and Weather one place each, and keeps them there.</p>
+            </header>
+
+
+            <article class="passage" data-state='{"view":"phone"}' aria-labelledby="p-phone">
+              <p class="sign" style="--c: var(--c-phone)"><span class="sign__disc" data-icon="phone"></span>Phone</p>
+              <h3 id="p-phone">Call the people you love by their faces.</h3>
+              <p>Your favorite people open first, as big photo cards. Press a face to call. Recent calls and every contact are one tab away, and <strong>Dial a number</strong> is always at the bottom.</p>
+              <div class="passage__phone"><div class="device"><div class="device__body"><div class="device__screen"><div data-phone="passage" data-state='{"view":"phone"}' data-label="The Phone screen: four large photo cards for Sarah, Tom, Emma and Dr. Lin, a Dial a number button, and Favorites, Recent and All tabs."></div></div></div></div></div>
+            </article>
+
+            <article class="passage" data-state='{"view":"messages"}' aria-labelledby="p-messages">
+              <p class="sign" style="--c: var(--c-messages)"><span class="sign__disc" data-icon="messages"></span>Messages</p>
+              <h3 id="p-messages">See who’s written before you open a thing.</h3>
+              <p>Every conversation shows a name, a picture and the latest words. A number tells you how many messages are new, and it clears once you’ve read them. <strong>New message</strong> waits at the bottom.</p>
+              <div class="passage__phone"><div class="device"><div class="device__body"><div class="device__screen"><div data-phone="passage" data-state='{"view":"messages"}' data-label="The Messages screen: a list of conversations with names, pictures, previews and unread counts, and a New message button."></div></div></div></div></div>
+            </article>
+
+            <article class="passage" data-state='{"view":"camera"}' aria-labelledby="p-camera">
+              <p class="sign" style="--c: var(--c-camera)"><span class="sign__disc" data-icon="camera"></span>Camera</p>
+              <h3 id="p-camera">Point. Press. Saved.</h3>
+              <p>One big round button takes the picture. Choose Photo or Video, flip to the front camera, and find your latest picture in the corner. That’s the whole camera.</p>
+              <div class="passage__phone"><div class="device"><div class="device__body"><div class="device__screen"><div data-phone="passage" data-state='{"view":"camera"}' data-label="The Camera screen: a large viewfinder, Photo and Video options, a big shutter button, the last photo and a Flip button."></div></div></div></div></div>
+            </article>
+
+
+            <article class="passage" data-state='{"view":"photos"}' aria-labelledby="p-photos">
+              <p class="sign" style="--c: var(--c-photos)"><span class="sign__disc" data-icon="photos"></span>Photos</p>
+              <h3 id="p-photos">Every new photo of the grandkids, in one place.</h3>
+              <p>Pictures your family sends land in <strong>Shared with me</strong>, sorted by who sent them. Open Sarah’s, and there’s Lily’s birthday. Want to pass one along? One button sends it in a message.</p>
+              <div class="passage__phone"><div class="device"><div class="device__body"><div class="device__screen"><div data-phone="passage" data-state='{"view":"photos"}' data-label="The Photos screen: Shared with me lists photos from Sarah, Tom and Emma, each with a few pictures and a count of new ones, with Shared with me and My photos tabs."></div></div></div></div></div>
+            </article>
+
+            <article class="passage" data-state='{"view":"home"}' data-hl="rest" aria-labelledby="p-rest">
+              <p class="sign" style="--c: var(--c-weather)"><span class="sign__disc" data-icon="weather"></span>The rest</p>
+              <h3 id="p-rest">Everything else stays out of the way.</h3>
+              <p>Navigation and Weather keep their places on the home screen too. Anything more lives behind All Apps, so it never crowds what matters.</p>
+              <div class="passage__phone"><div class="device"><div class="device__body"><div class="device__screen"><div data-phone="passage" data-state='{"view":"home"}' data-hl="rest" data-label="The home screen with Navigation, Weather and All Apps highlighted."></div></div></div></div></div>
+            </article>
+          </div>
+
+          <div class="places__stage" aria-hidden="true">
+            <div class="device places__device"><div class="device__body"><div class="device__screen"><div data-phone="story"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promises ----------------------------------------------------------- -->
+    <section class="promises" id="promises" aria-labelledby="promises-title">
+      <div class="wrap">
+        <h2 class="section-title promises__title" id="promises-title">Four rules the phone never breaks.</h2>
+        <dl class="promises__list">
+          <div class="promise">
+            <dt>Nothing moves unless you move it.</dt>
+            <dd>Updates never rearrange your home screen. The six places stay exactly where you found them.</dd>
+          </div>
+          <div class="promise">
+            <dt>Every button says what it does.</dt>
+            <dd>Words sit with every picture: Call, Home, Dial a number, New message. No guessing what a symbol means.</dd>
+          </div>
+          <div class="promise">
+            <dt>Home is one press away.</dt>
+            <dd>Every place slides in from the side. The same button, in the same corner, takes you back to the home screen.</dd>
+          </div>
+          <div class="promise">
+            <dt>Big enough to read. Big enough to press.</dt>
+            <dd>Large text in a typeface made for easy reading, and buttons sized for fingers, not fingertips.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- People ------------------------------------------------------------- -->
+    <section class="people" id="people" aria-labelledby="people-title">
+      <div class="wrap">
+        <header class="people__intro">
+          <h2 class="section-title" id="people-title">Same simple home. Different people.</h2>
+          <p class="lede">Everyone gets one calm home screen with six large places. Which six is up to them, and once chosen, they stay put.</p>
+        </header>
+
+        <ul class="owners" aria-label="Example owners, invented for this concept">
+          <li class="owner">
+            <img class="owner__photo" src="assets/people/persona-ruth.jpg" width="443" height="165" alt="Ruth, smiling widely as she talks on her phone at home." loading="lazy" decoding="async">
+            <div class="owner__body">
+              <h3 class="owner__name">Ruth, 81</h3>
+              <p>Hears from her family every day, sees each new photo of the grandkids, and never hunts for a button.</p>
+            </div>
+            <div class="device owner__device"><div class="device__body"><div class="device__screen"><div data-phone="persona" data-persona="ruth" data-label="Ruth’s home screen: Phone with 2 missed calls, Messages with 5 unread, Camera, Photos with 3 new, Navigation and Weather."></div></div></div></div>
+          </li>
+          <li class="owner">
+            <img class="owner__photo" src="assets/people/persona-zoe.jpg" width="443" height="165" alt="Zoe, nine, grinning at the phone in her hands on the sofa." loading="lazy" decoding="async">
+            <div class="owner__body">
+              <h3 class="owner__name">Zoe, 9</h3>
+              <p>A first phone with Mom and Dad one press away, plus her music and one game for the ride home.</p>
+            </div>
+            <div class="device owner__device"><div class="device__body"><div class="device__screen"><div data-phone="persona" data-persona="zoe" data-label="Zoe’s home screen: Phone, Messages with 3 unread, Camera, Photos, Music and Games."></div></div></div></div>
+          </li>
+          <li class="owner">
+            <img class="owner__photo" src="assets/people/persona-mark.jpg" width="443" height="165" alt="Mark, in his sixties, smiling at his phone in his living room." loading="lazy" decoding="async">
+            <div class="owner__body">
+              <h3 class="owner__name">Mark, 64</h3>
+              <p>Keeps his calendar, the forecast and the drive to the lake one press away, and nothing else in his way.</p>
+            </div>
+            <div class="device owner__device"><div class="device__body"><div class="device__screen"><div data-phone="persona" data-persona="mark" data-label="Mark’s home screen: Phone with 1 missed call, Messages, Calendar, Navigation, Weather and Music."></div></div></div></div>
+          </li>
+        </ul>
+        <p class="owners__note">Ruth, Zoe and Mark are example owners, invented for this concept. Ruth’s phone is the one at the top of this page.</p>
+      </div>
+    </section>
+
+    <!-- Closing ------------------------------------------------------------ -->
+    <section class="closing" aria-labelledby="closing-title" data-closing>
+      <div class="wrap closing__grid">
+        <div class="closing__house" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="closing__copy">
+          <h2 class="closing__title" id="closing-title">A phone that feels like a phone again.</h2>
+          <p class="closing__text">Fewer things, each in its own place, every time you pick it up. That’s the whole idea.</p>
+          <a class="btn btn--porch" href="#top" data-try>Try the phone</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="brand brand--footer"><span class="sr-only">Friendly Phone</span><span class="wordmark" aria-hidden="true"><span class="wordmark__name">Friendly<svg class="wordmark__smile" viewBox="0 0 100 24" focusable="false"><path d="M3 4.5C30 22 70 22 97 4.5C99.2 3 101 5.6 99.2 7.6C72 29 28 29 0.8 7.6C-1 5.6 0.8 3 3 4.5Z"/></svg></span> <span class="wordmark__kind">Phone</span><span class="wordmark__tm">™</span></span></p>
+      <div class="site-footer__text">
+        <p><strong>Friendly Phone is a conceptual product, not an actual smartphone or mobile service.</strong> Nothing on this page can make calls, send messages or store photos. The people named here are invented.</p>
+        <p>Designed and built with the Inspired Design skill. Type: Bricolage Grotesque and Atkinson Hyperlegible Next, both under the SIL Open Font License. Some icons adapted from Lucide (ISC License).</p>
+        <p class="site-footer__legal">© <span data-year>2026</span> Inspired Effect, LLC. All rights reserved.<br>Friendly Phone™ is a trademark of Inspired Effect, LLC.</p>
+      </div>
+      <a class="site-footer__top" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>
